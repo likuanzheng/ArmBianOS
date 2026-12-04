@@ -44,6 +44,17 @@ function post_family_config_branch_vendor__dshanpi_a1_cm5_kernel_namespace() {
 	declare -g KERNELPATCHDIR="${KERNELPATCHDIR} rk3576-dshanpi-a1-cm5-vendor-6.1"
 }
 
+function extension_prepare_config__dshanpi_a1_cm5_carrier() {
+	case "${CM5_CARRIER:-base-v1}" in
+		base-v1) ;;
+		newbeepi-a7)
+			BOOT_FDT_FILE="rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dtb"
+			EXTRA_IMAGE_SUFFIXES+=("_newbeepi-a7")
+			;;
+		*) exit_with_error "Unsupported DShanPi A1 CM5 carrier" "${CM5_CARRIER}" ;;
+	esac
+}
+
 function custom_kernel_config__dshanpi_a1_cm5_bt_sco() {
 	kernel_config_modifying_hashes+=("CONFIG_SND_SOC_BT_SCO=y")
 	if [[ -f .config ]]; then
@@ -56,7 +67,7 @@ function custom_kernel_config__dshanpi_a1_cm5_bt_sco() {
 function post_config_uboot_target__dshanpi_a1_cm5_dtb() {
 	sed -i \
 		-e 's/^CONFIG_DEFAULT_DEVICE_TREE=.*/CONFIG_DEFAULT_DEVICE_TREE="rk3576-100ask-dshanpi-a1-cm5"/' \
-		-e 's#^CONFIG_ROCKCHIP_EARLY_DISTRO_DTB_PATH=.*#CONFIG_ROCKCHIP_EARLY_DISTRO_DTB_PATH="/boot/dtb/rockchip/rk3576-100ask-dshanpi-a1-cm5.dtb"#' \
+		-e "s#^CONFIG_ROCKCHIP_EARLY_DISTRO_DTB_PATH=.*#CONFIG_ROCKCHIP_EARLY_DISTRO_DTB_PATH=\"/boot/dtb/${BOOT_FDT_FILE}\"#" \
 		.config
 }
 

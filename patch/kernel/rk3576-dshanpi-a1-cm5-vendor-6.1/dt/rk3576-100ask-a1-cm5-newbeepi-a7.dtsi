@@ -1,0 +1,272 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+
+/* The reference carrier uses USB0 Host without the base-v1 HUSB311 graph. */
+/delete-node/ &usbc0;
+
+/ {
+	a7_fan: pwm-fan {
+		compatible = "pwm-fan";
+		#cooling-cells = <2>;
+		cooling-levels = <0 64 128 192 255>;
+		pwms = <&pwm2_8ch_3 0 60000 0>;
+	};
+
+	vcc3v3_pcie_a7: vcc3v3-pcie-a7 {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc3v3_pcie_a7";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		enable-active-high;
+		gpio = <&gpio4 RK_PA1 GPIO_ACTIVE_HIGH>;
+		vin-supply = <&vcc_sys>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&a7_pcie_en>;
+	};
+};
+
+/* GPIO2_B0 carries SDIO D2 on CM5. */
+&hdmi {
+	/delete-property/ enable-gpios;
+};
+
+/* Inherited peripherals specific to the original carrier. */
+&dsi {
+	status = "disabled";
+};
+
+&route_dsi {
+	status = "disabled";
+};
+
+&backlight {
+	status = "disabled";
+};
+
+&pwm1_6ch_1 {
+	status = "disabled";
+};
+
+/* The original LCD regulator claims GPIO0_C6, used for GMAC0 IRQ. */
+&vcc3v3_lcd_n {
+	status = "disabled";
+};
+
+&i2c9 {
+	status = "disabled";
+};
+
+&es8388_sound {
+	status = "disabled";
+};
+
+&es8388 {
+	status = "disabled";
+};
+
+&sai2 {
+	status = "disabled";
+};
+
+/* I2C2 M0 uses GPIO0_C0, the reference board's PCIe1 PERST#. */
+&i2c2 {
+	status = "disabled";
+};
+
+&i2c7 {
+	status = "disabled";
+};
+
+&mipidcphy0 {
+	status = "disabled";
+};
+
+&vcc_pcie_pwr {
+	status = "disabled";
+};
+
+/* GPIO0_C7 is GMAC1 PHY IRQ on A7. GPIO1_C1 supplies USB0 Host. */
+&vcc5v0_host {
+	status = "disabled";
+};
+
+&vbus_usb_fixed {
+	regulator-boot-on;
+	regulator-always-on;
+};
+
+&u2phy0_otg {
+	/delete-property/ rockchip,typec-vbus-det;
+	vbus-supply = <&vbus_usb_fixed>;
+};
+
+&usb_drd0_dwc3 {
+	/delete-property/ usb-role-switch;
+	dr_mode = "host";
+	/delete-node/ port;
+};
+
+&dp0_sound {
+	status = "disabled";
+};
+
+&dp0 {
+	status = "disabled";
+};
+
+&dp {
+	status = "disabled";
+};
+
+&usbdp_phy {
+	/delete-property/ orientation-switch;
+	/delete-property/ svid;
+	/delete-property/ sbu1-dc-gpios;
+	/delete-property/ sbu2-dc-gpios;
+	/delete-node/ port;
+};
+
+&usbdp_phy_dp {
+	status = "disabled";
+};
+
+/* USB1 and PCIe1 share COMBPHY1. */
+&usb_drd1_dwc3 {
+	status = "disabled";
+};
+
+&u2phy1 {
+	status = "disabled";
+};
+
+&u2phy1_otg {
+	/delete-property/ phy-supply;
+	status = "disabled";
+};
+
+&pcie0 {
+	compatible = "rockchip,rk3576-pcie";
+	bus-range = <0x0 0xff>;
+	reset-gpios = <&gpio1 RK_PB7 GPIO_ACTIVE_HIGH>;
+	vpcie3v3-supply = <&vcc3v3_pcie_a7>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&a7_pcie0_perstn>;
+	status = "okay";
+};
+
+&pcie1 {
+	compatible = "rockchip,rk3576-pcie";
+	linux,pci-domain = <1>;
+	bus-range = <0x0 0xff>;
+	max-link-speed = <2>;
+	reset-gpios = <&gpio0 RK_PC0 GPIO_ACTIVE_HIGH>;
+	vpcie3v3-supply = <&vcc3v3_pcie_a7>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&a7_pcie1_perstn &pcie1m1_pins>;
+	status = "okay";
+};
+
+&gmac0 {
+	phy-handle = <&a7_phy0>;
+};
+
+&gmac1 {
+	phy-handle = <&a7_phy1>;
+	snps,clk-csr = <1>;
+};
+
+&mdio0 {
+	/delete-node/ phy@1;
+
+	a7_phy0: ethernet-phy@0 {
+		compatible = "ethernet-phy-ieee802.3-c22";
+		reg = <0>;
+		interrupt-parent = <&gpio0>;
+		interrupts = <RK_PC6 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&a7_gmac0_irq>;
+	};
+};
+
+&mdio1 {
+	/delete-node/ phy@1;
+
+	a7_phy1: ethernet-phy@0 {
+		compatible = "ethernet-phy-ieee802.3-c22";
+		reg = <0>;
+		interrupt-parent = <&gpio0>;
+		interrupts = <RK_PC7 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&a7_gmac1_irq>;
+	};
+};
+
+&sdmmc {
+	no-mmc;
+	no-sdio;
+};
+
+&i2c5 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c5m3_xfer>;
+	status = "okay";
+};
+
+&uart4 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart4m1_xfer>;
+	status = "okay";
+};
+
+&pwm2_8ch_3 {
+	pinctrl-0 = <&pwm2m1_ch3>;
+	status = "okay";
+};
+
+&threshold {
+	temperature = <40000>;
+};
+
+&target {
+	temperature = <60000>;
+};
+
+&little_core_thermal {
+	sustainable-power = <5000>;
+
+	cooling-maps {
+		map3 {
+			trip = <&target>;
+			cooling-device = <&a7_fan THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+			contribution = <8192>;
+		};
+		map4 {
+			trip = <&threshold>;
+			cooling-device = <&a7_fan THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+			contribution = <8192>;
+		};
+	};
+};
+
+&pinctrl {
+	newbeepi-a7 {
+		a7_gmac0_irq: gmac0-irq {
+			rockchip,pins = <0 RK_PC6 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+
+		a7_gmac1_irq: gmac1-irq {
+			rockchip,pins = <0 RK_PC7 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+
+		a7_pcie_en: pcie-en {
+			rockchip,pins = <4 RK_PA1 RK_FUNC_GPIO &pcfg_pull_down>;
+		};
+
+		a7_pcie0_perstn: pcie0-perstn {
+			rockchip,pins = <1 RK_PB7 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+
+		a7_pcie1_perstn: pcie1-perstn {
+			rockchip,pins = <0 RK_PC0 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+};
