@@ -1,0 +1,93 @@
+{
+  "requirement": "REQ-CM5-RT618-010",
+  "candidate": "CM5-A7-618-PREHW-01",
+  "checked_at": "2026-12-05T22:00:05.290185+08:00",
+  "baseline_commit": "921e83205eadf1bc9bb58e991f49ff7c8417bd68",
+  "historical_lock": {
+    "path": "docs/evidence/cm5-a7-618-m0-input-lock-2026-12-04.json",
+    "sha256": "1cbb042456cc34205082d2ced5b4fd64f029891cd993eadd72ac37a8babb78f4",
+    "modified": false
+  },
+  "independent_verification": {
+    "summary": {
+      "PASS": 184,
+      "FAIL": 0
+    },
+    "checks_by_type": {
+      "delivery_policy": 1,
+      "source_identity": 89,
+      "reference_stored_identity": 4,
+      "reference_original_identity": 4,
+      "original_image_identity": 1,
+      "original_deb_hash": 11,
+      "deb_identity": 22,
+      "archived_identity": 14,
+      "artifact_manifest_identity": 1,
+      "artifact_checksums_identity": 1,
+      "generated_uboot_config_identity": 1,
+      "tool_package_identity": 19,
+      "tool_binary_identity": 9,
+      "cross_gcc_version": 1,
+      "cross_ld_version": 1,
+      "cross_compile_probe": 1,
+      "probe_elf_machine": 1,
+      "revision_syntax": 1,
+      "revision_order": 2
+    },
+    "duration_seconds": 7.143,
+    "command_count": 54,
+    "command_failures": 0,
+    "result_path": "output/bsp-0005/m0-verification/results.json",
+    "result_sha256": "36c52bf20f9cd0d7f47c84979ff30b3e360a2dde92d7ac9daff51253f0a8c6d8",
+    "verifier_sha256": "8ba8b0f4184e96cf355f8a32347bb985b7c11d15f5373b4c798757409cb58392",
+    "original_missing_backup_observation_preserved": true
+  },
+  "supplemental_archives": [
+    {
+      "path": "output/baselines/CM5-A7-618-PREHW-01/m0/armbian-inputs-921e83205.tar.gz",
+      "bytes": 77025959,
+      "sha256": "0567b324943a2643da57e630383b54f6fb947853806dbc9f4eb3a81e0d43e03b",
+      "source_commit": "921e83205eadf1bc9bb58e991f49ff7c8417bd68",
+      "tracked_entries": 7551,
+      "archive_tree_check": "PASS",
+      "sample_byte_checks": [
+        ".gitattributes",
+        "config/boards/dshanpi-a1-cm5.csc",
+        "docs/evidence/cm5-a7-618-m0-input-lock-2026-12-04.json"
+      ],
+      "gzip_integrity": "PASS"
+    },
+    {
+      "path": "output/baselines/CM5-A7-618-PREHW-01/m0/linux-6.18.66-2c7bb1d0212c.tar.gz",
+      "bytes": 256795609,
+      "sha256": "764301f05126deae3cebe79de106cf8bc610c910b3ae737e8fa4db9853a0865c",
+      "source_commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+      "tracked_entries": 91273,
+      "archive_tree_check": "PASS",
+      "sample_byte_checks": [
+        "Makefile",
+        "arch/arm64/boot/dts/rockchip/rk3576.dtsi",
+        "drivers/pwm/pwm-rockchip.c"
+      ],
+      "gzip_integrity": "PASS"
+    },
+    {
+      "path": "output/baselines/CM5-A7-618-PREHW-01/m0/armbian-inputs-921e83205.bundle",
+      "bytes": 612354396,
+      "sha256": "00b344ae8ea12626b947b862418e212a1cf06f3fb87939cb90a5759f9ea8c0ec",
+      "source_commit": "921e83205eadf1bc9bb58e991f49ff7c8417bd68",
+      "complete_history": true,
+      "bare_clone_and_connectivity": "PASS"
+    },
+    {
+      "path": "output/baselines/CM5-A7-618-PREHW-01/m0/m0-verification-2026-12-05.tar.gz",
+      "bytes": 17862,
+      "sha256": "6526d968c03d0384827399137cfad68c378741f0caa58112473100dbe146eab8",
+      "contents": "Original executed verification script, results/log and AArch64 probe"
+    }
+  ],
+  "off_host_backup": "NOT-RUN",
+  "remote_write": "NOT-RUN",
+  "linux618_build": "NOT-RUN",
+  "hardware": "NOT-RUN"
+}

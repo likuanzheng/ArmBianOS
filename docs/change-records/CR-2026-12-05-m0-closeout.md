@@ -53,13 +53,15 @@ PDF 和原始参考 DTS 不进行格式化或重写；不改变历史锁定值�
 | static | `python3 tools/check-delivery-policy.py` | PASS | 本轮退出码 0，政策接入检查通过 |
 | static | `bash .agents/skills/guard-dshanpi-a1-cm5/scripts/a1_cm5_gate.sh source "$PWD"` | PASS | 增加 PDF binary 属性后退出码 0，原 A1 四路径、CM5 隔离、Git 空白与语法通过 |
 | documentation | 未提交 Markdown 的尾随空白、围栏、相对链接和证据 JSON 解析 | PASS | M0 报告/状态/计划/迁移文档链接存在，Markdown 围栏闭合，JSON 可解析 |
-| artifact | 旧镜像、11 个 DEB、归档与工具身份独立复核 | NOT-RUN | 测试角色进行中，完成后以新增证据回填 |
-| repository | 审查后提交、hygiene、源码归档与恢复核对 | NOT-RUN | 本轮输入保存后执行并补充结果 |
+| artifact | 旧镜像、11 个 DEB、归档与工具身份独立复核 | PASS | 184 项身份/哈希/版本检查通过；54 条外部命令均退出码 0；原始结果与脚本收入补充归档 |
+| repository | 审查后提交、hygiene、源码归档与恢复核对 | PASS | 输入提交 `921e83205eadf1bc9bb58e991f49ff7c8417bd68`；Git index hygiene、13 份 G14、24 个文档 Bash 块与 Git 空白检查通过；bundle 可独立恢复且对象连接检查通过 |
+| archive | 两个源码 tar 的文件清单、抽样字节、gzip 完整性与 SHA-256 | PASS | ArmBianOS 7,551 与 Linux 91,273 个跟踪条目完全匹配；四个新增归档的大小/哈希见补充清单 |
 | build/hardware | 6.18 内核/headers/镜像与实板 | NOT-RUN | M0 不执行完整构建，当前无设备 |
 
 ## 未完成项
 
-测试角色完成 M0 独立复核后回填结果，保存审查后的本地提交，补齐源码归档并核对其身份。
+M0 输入保存、独立复核与源码恢复检查已完成，补充清单为
+[cm5-a7-618-m0-closeout-2026-12-05.json](../evidence/cm5-a7-618-m0-closeout-2026-12-05.json)。
 M1 通过硬件映射、板级源码和独立 DTB/绑定检查执行；M2–M6 和 H1 后续推进。
 异机备份、远端提交和公开发行未执行，不作为本轮已完成内容。
 

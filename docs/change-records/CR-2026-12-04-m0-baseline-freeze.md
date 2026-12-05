@@ -53,6 +53,9 @@ flowchart TD
 
 ## 测试报告
 
+2026-12-05 对最初未回填的制品、工具和最终静态检查补验；当时缺少的源码归档也已补齐。
+本次补验以新增收尾记录与清单保存，不修改历史输入锁。
+
 | 类型 | 命令/检查 | 结果 | 证据 |
 | --- | --- | --- | --- |
 | static | `python3 tools/check-delivery-policy.py` 与 CM5 source gate | PASS | 开始前原 A1、CM5 隔离、语法和政策通过 |
@@ -60,15 +63,16 @@ flowchart TD
 | software | CPP/DTC 重编 A7 vendor DTB、两种 carrier 与临时 U-Boot Hook、无效 carrier、采集器日志分类 | PASS | DTB SHA-256 为 `b29ff5df2a7ac18437596353e369d5465532bac63641d3315c74f63fde03c3e7`；两种路径、拒绝分支及六类日志测试通过 |
 | source-replay | U-Boot rkcommon/CM5 DTS 补丁重放、25 个 DTS 与 30 个 defconfig 导入对比 | PASS | 缓存中对应源码差异均可由仓库输入复现；不保留缓存私改为正式输入 |
 | source | kernel/U-Boot/rkbin 公开 refs、rkbin 固件与提交内容对照 | PASS | 精确来源提交可查询，三份固件及 rkbin 工具与来源提交字节一致 |
-| artifact | 旧 A7 镜像和 a7.1 DEB 重算 SHA-256、产物归档核对 | NOT-RUN | 检查进行中，完成后回填 |
-| baseline | 工具链实际选择、包版本、revision 排序、输入锁与 Git 维护源核对 | NOT-RUN | 固定文件完成后执行 |
-| static | G14、source gate、hygiene、文档/JSON/链接/语法及空白检查 | NOT-RUN | 提交前执行并回填 |
+| artifact | 旧 A7 镜像和 a7.1 DEB 重算 SHA-256、产物归档核对 | PASS | 2026-12-05 独立复核原镜像、11 个原 DEB、14 个归档及全部包身份；补充清单保存结果摘要与原始结果哈希 |
+| baseline | 工具链实际选择、包版本、revision 排序、输入锁与 Git 维护源核对 | PASS | 2026-12-05 核对 19 个主机包、9 个工具二进制及 AArch64 探针，版本高于两个旧版本；M0 输入保存为 `921e83205` |
+| static | G14、source gate、hygiene、文档/JSON/链接/语法及空白检查 | PASS | 2026-12-05 修正 PDF binary 属性；原 A1/CM5、13 份 G14、24 个 Bash 块、JSON/链接与 Git 空白通过 |
 | build/hardware | 6.18 内核/headers/镜像、实板与 EVL/Jailhouse | NOT-RUN | 本轮止于 M0，后续按计划推进，当前无设备 |
 
 ## 未完成项
 
-M0 冻结清单、产物归档、状态同步与本地提交检查完成后回填结果。
-M1–M6 实现/构建和 H1 实板测试后续执行。根目录镜像与 DEB 归档不由源码 Git 保存，
+M0 冻结清单、制品复核、输入提交和源码归档于 2026-12-05 收尾完成，详见
+[收尾记录](CR-2026-12-05-m0-closeout.md)与[补充清单](../evidence/cm5-a7-618-m0-closeout-2026-12-05.json)。
+M1–M6 实现/构建和 H1 实板测试后续执行。镜像与 DEB 归档不由源码 Git 保存，
 本机包环境与 Git 配置按锁定/交接说明重建；公共备份或发行状态单独记录。
 
 ## 交付影响
