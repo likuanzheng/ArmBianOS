@@ -1,0 +1,1124 @@
+{
+  "started_at": "2026-12-06T00:39:25.987323+08:00",
+  "kernel_base": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "e765869b6cb5b79a9bed8614a45b1ba04c17032c\n"
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "2c7bb1d0212c23234a9f85123eb7a36eecc76776\n"
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "--work-tree=/home/lk/10-DShanPi/linux-6.18",
+        "status",
+        "--short",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--name-only",
+        "3715d9279bb1864e059a2c4ec34a409f44556509",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/.gitattributes\npatch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0000.patching_config.yaml\npatch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0001-pwm-add-rk3576-v4-continuous-output.patch\npatch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0002-dt-bindings-add-cm5-a7-board.patch\npatch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi\npatch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5.dtsi\npatch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts\n"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "fd68764f98aaad538839ff97295a4cd6b4a5e30d:patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/.gitattributes"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 204,
+      "stdout_sha256": "9bdbabaf329c4420cf042ad31fdc871ea6b521d4db278e21fe282c7a736a81a3"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "fd68764f98aaad538839ff97295a4cd6b4a5e30d:patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0000.patching_config.yaml"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 322,
+      "stdout_sha256": "29154e227001c9fd751bdc6c9e6e0bd1dbab5385bba666723ee88408337b5fe7"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "fd68764f98aaad538839ff97295a4cd6b4a5e30d:patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0001-pwm-add-rk3576-v4-continuous-output.patch"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 11102,
+      "stdout_sha256": "7ff58efb782dda4d71c319157197a57b576452b91176ec0f221ac3bb801e9a03"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "fd68764f98aaad538839ff97295a4cd6b4a5e30d:patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0002-dt-bindings-add-cm5-a7-board.patch"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 1424,
+      "stdout_sha256": "2b17633683a4d6d6b1b3c1421b2805b9c6dafddee4280c0d1412e4c37a7dd5a0"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "fd68764f98aaad538839ff97295a4cd6b4a5e30d:patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 4073,
+      "stdout_sha256": "6e664eda1757eaee1b6ff3e929982b60e7ff4609ba7682bcd0ab338062b81997"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "fd68764f98aaad538839ff97295a4cd6b4a5e30d:patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5.dtsi"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 10428,
+      "stdout_sha256": "abdf20c88f63010eb3e4c6c597ba6b42dcf58c2af29637689f6d1aa131036761"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "fd68764f98aaad538839ff97295a4cd6b4a5e30d:patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 365,
+      "stdout_sha256": "088b9c16aeaeb0ccf966be1be4ac135c204770986dea026ed4a249adc44ecf8d"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "3715d9279bb1864e059a2c4ec34a409f44556509:patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/.gitattributes"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 204,
+      "stdout_sha256": "9bdbabaf329c4420cf042ad31fdc871ea6b521d4db278e21fe282c7a736a81a3"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "3715d9279bb1864e059a2c4ec34a409f44556509:patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0000.patching_config.yaml"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 322,
+      "stdout_sha256": "29154e227001c9fd751bdc6c9e6e0bd1dbab5385bba666723ee88408337b5fe7"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "3715d9279bb1864e059a2c4ec34a409f44556509:patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0001-pwm-add-rk3576-v4-continuous-output.patch"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 11102,
+      "stdout_sha256": "7ff58efb782dda4d71c319157197a57b576452b91176ec0f221ac3bb801e9a03"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "3715d9279bb1864e059a2c4ec34a409f44556509:patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0002-dt-bindings-add-cm5-a7-board.patch"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 1424,
+      "stdout_sha256": "2b17633683a4d6d6b1b3c1421b2805b9c6dafddee4280c0d1412e4c37a7dd5a0"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "3715d9279bb1864e059a2c4ec34a409f44556509:patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 3692,
+      "stdout_sha256": "a240f1312b7e442aad389d0d01810ee3ed731900fdd47541f26c6de9951fcc9b"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "3715d9279bb1864e059a2c4ec34a409f44556509:patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5.dtsi"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 10523,
+      "stdout_sha256": "0974f1da1ca03d144e7c29f3245b43c89b32ad1ccf87d08c4a1fb3f5b8376545"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "3715d9279bb1864e059a2c4ec34a409f44556509:patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 365,
+      "stdout_sha256": "088b9c16aeaeb0ccf966be1be4ac135c204770986dea026ed4a249adc44ecf8d"
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "show",
+        "2c7bb1d0212c23234a9f85123eb7a36eecc76776:Documentation/devicetree/bindings/arm/rockchip.yaml"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 38492,
+      "stdout_sha256": "f403b2db1d6bf37e52433d1a0b79e666a916acdab73f5c7561bf25f8c494ea99"
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "show",
+        "2c7bb1d0212c23234a9f85123eb7a36eecc76776:Documentation/devicetree/bindings/vendor-prefixes.yaml"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 54362,
+      "stdout_sha256": "12e75f17beffd586473fc23098953523222ee9299fdbe7a6da0ab8603d036520"
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "show",
+        "2c7bb1d0212c23234a9f85123eb7a36eecc76776:arch/arm64/boot/dts/rockchip/rk3576.dtsi"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 73514,
+      "stdout_sha256": "5e5e64cc53bfc65bbaf1be983864b6c302bf3d5e59a387a54d15167527951699"
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "show",
+        "2c7bb1d0212c23234a9f85123eb7a36eecc76776:drivers/pwm/Kconfig"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 24393,
+      "stdout_sha256": "a6c9324b756b5c313084db2445e50af061c37c56aecb9c4d9e5025c206be5dfa"
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "show",
+        "2c7bb1d0212c23234a9f85123eb7a36eecc76776:drivers/pwm/Makefile"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 3336,
+      "stdout_sha256": "7e3efd2b018bddacbfd9d77fb551438b21f463f47ff494a6d5ca14f69bb0b42a"
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--check",
+        "/tmp/bsp0005-tracking-audit-uhhordoj/0001-pwm-add-rk3576-v4-continuous-output.patch"
+      ],
+      "cwd": "/tmp/bsp0005-tracking-audit-uhhordoj/replay",
+      "exit_code": 0,
+      "stderr": "",
+      "environment_overrides": {
+        "GIT_CEILING_DIRECTORIES": "/tmp/bsp0005-tracking-audit-uhhordoj"
+      },
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "/tmp/bsp0005-tracking-audit-uhhordoj/0001-pwm-add-rk3576-v4-continuous-output.patch"
+      ],
+      "cwd": "/tmp/bsp0005-tracking-audit-uhhordoj/replay",
+      "exit_code": 0,
+      "stderr": "",
+      "environment_overrides": {
+        "GIT_CEILING_DIRECTORIES": "/tmp/bsp0005-tracking-audit-uhhordoj"
+      },
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--check",
+        "/tmp/bsp0005-tracking-audit-uhhordoj/0002-dt-bindings-add-cm5-a7-board.patch"
+      ],
+      "cwd": "/tmp/bsp0005-tracking-audit-uhhordoj/replay",
+      "exit_code": 0,
+      "stderr": "",
+      "environment_overrides": {
+        "GIT_CEILING_DIRECTORIES": "/tmp/bsp0005-tracking-audit-uhhordoj"
+      },
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "/tmp/bsp0005-tracking-audit-uhhordoj/0002-dt-bindings-add-cm5-a7-board.patch"
+      ],
+      "cwd": "/tmp/bsp0005-tracking-audit-uhhordoj/replay",
+      "exit_code": 0,
+      "stderr": "",
+      "environment_overrides": {
+        "GIT_CEILING_DIRECTORIES": "/tmp/bsp0005-tracking-audit-uhhordoj"
+      },
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "--work-tree=/home/lk/10-DShanPi/ArmBianOS/output/bsp-0005/m1-development/linux",
+        "read-tree",
+        "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "environment_overrides": {
+        "GIT_INDEX_FILE": "/tmp/bsp0005-tracking-audit-uhhordoj/index-0"
+      },
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "--work-tree=/home/lk/10-DShanPi/ArmBianOS/output/bsp-0005/m1-development/linux",
+        "diff",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--name-status",
+        "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+        "--"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "environment_overrides": {
+        "GIT_INDEX_FILE": "/tmp/bsp0005-tracking-audit-uhhordoj/index-0"
+      },
+      "stdout": "M\tDocumentation/devicetree/bindings/arm/rockchip.yaml\nM\tDocumentation/devicetree/bindings/vendor-prefixes.yaml\nM\tarch/arm64/boot/dts/rockchip/rk3576.dtsi\nM\tdrivers/pwm/Kconfig\nM\tdrivers/pwm/Makefile\n"
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "--work-tree=/home/lk/10-DShanPi/ArmBianOS/output/bsp-0005/m1-development/linux",
+        "ls-files",
+        "--others",
+        "--exclude-standard"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "environment_overrides": {
+        "GIT_INDEX_FILE": "/tmp/bsp0005-tracking-audit-uhhordoj/index-0"
+      },
+      "stdout": "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml\narch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi\narch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi\narch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts\ndrivers/pwm/pwm-rockchip-v4.c\n"
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "--work-tree=/home/lk/10-DShanPi/ArmBianOS/output/bsp-0005/m1-development/linux",
+        "ls-files",
+        "--others"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "environment_overrides": {
+        "GIT_INDEX_FILE": "/tmp/bsp0005-tracking-audit-uhhordoj/index-0"
+      },
+      "stdout": "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml\narch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi\narch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi\narch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts\ndrivers/pwm/pwm-rockchip-v4.c\n"
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "--work-tree=/home/lk/10-DShanPi/ArmBianOS/output/bsp-0005/m1-validation/run-02/kernel",
+        "read-tree",
+        "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "environment_overrides": {
+        "GIT_INDEX_FILE": "/tmp/bsp0005-tracking-audit-uhhordoj/index-1"
+      },
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "--work-tree=/home/lk/10-DShanPi/ArmBianOS/output/bsp-0005/m1-validation/run-02/kernel",
+        "diff",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--name-status",
+        "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+        "--"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "environment_overrides": {
+        "GIT_INDEX_FILE": "/tmp/bsp0005-tracking-audit-uhhordoj/index-1"
+      },
+      "stdout": "M\tDocumentation/devicetree/bindings/arm/rockchip.yaml\nM\tDocumentation/devicetree/bindings/vendor-prefixes.yaml\nM\tarch/arm64/boot/dts/rockchip/rk3576.dtsi\nM\tdrivers/pwm/Kconfig\nM\tdrivers/pwm/Makefile\n"
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "--work-tree=/home/lk/10-DShanPi/ArmBianOS/output/bsp-0005/m1-validation/run-02/kernel",
+        "ls-files",
+        "--others",
+        "--exclude-standard"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "environment_overrides": {
+        "GIT_INDEX_FILE": "/tmp/bsp0005-tracking-audit-uhhordoj/index-1"
+      },
+      "stdout": "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml\narch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi\narch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi\narch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts\ndrivers/pwm/pwm-rockchip-v4.c\n"
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "--work-tree=/home/lk/10-DShanPi/ArmBianOS/output/bsp-0005/m1-validation/run-02/kernel",
+        "ls-files",
+        "--others"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "environment_overrides": {
+        "GIT_INDEX_FILE": "/tmp/bsp0005-tracking-audit-uhhordoj/index-1"
+      },
+      "stdout": "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml\narch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi\narch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi\narch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts\ndrivers/pwm/pwm-rockchip-v4.c\n"
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "--work-tree=/home/lk/10-DShanPi/ArmBianOS/output/bsp-0005/config-source-validation/run-01/kernel",
+        "read-tree",
+        "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "environment_overrides": {
+        "GIT_INDEX_FILE": "/tmp/bsp0005-tracking-audit-uhhordoj/index-2"
+      },
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "--work-tree=/home/lk/10-DShanPi/ArmBianOS/output/bsp-0005/config-source-validation/run-01/kernel",
+        "diff",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--name-status",
+        "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+        "--"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "environment_overrides": {
+        "GIT_INDEX_FILE": "/tmp/bsp0005-tracking-audit-uhhordoj/index-2"
+      },
+      "stdout": "M\tDocumentation/devicetree/bindings/arm/rockchip.yaml\nM\tDocumentation/devicetree/bindings/vendor-prefixes.yaml\nM\tarch/arm64/boot/dts/rockchip/rk3576.dtsi\nM\tdrivers/pwm/Kconfig\nM\tdrivers/pwm/Makefile\n"
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "--work-tree=/home/lk/10-DShanPi/ArmBianOS/output/bsp-0005/config-source-validation/run-01/kernel",
+        "ls-files",
+        "--others",
+        "--exclude-standard"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "environment_overrides": {
+        "GIT_INDEX_FILE": "/tmp/bsp0005-tracking-audit-uhhordoj/index-2"
+      },
+      "stdout": "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml\narch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi\narch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi\narch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts\ndrivers/pwm/pwm-rockchip-v4.c\n"
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir=/home/lk/10-DShanPi/linux-6.18/.git",
+        "--work-tree=/home/lk/10-DShanPi/ArmBianOS/output/bsp-0005/config-source-validation/run-01/kernel",
+        "ls-files",
+        "--others"
+      ],
+      "cwd": "/home/lk/10-DShanPi",
+      "exit_code": 0,
+      "stderr": "",
+      "environment_overrides": {
+        "GIT_INDEX_FILE": "/tmp/bsp0005-tracking-audit-uhhordoj/index-2"
+      },
+      "stdout": "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml\narch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi\narch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi\narch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts\ndrivers/pwm/pwm-rockchip-v4.c\n"
+    },
+    {
+      "argv": [
+        "git",
+        "check-ignore",
+        "--no-index",
+        "-v",
+        "userpatches/config-example.conf",
+        "userpatches/customize-image.sh",
+        "output/bsp-0005/m1-development/linux/drivers/pwm/pwm-rockchip-v4.c",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/.gitattributes",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0000.patching_config.yaml",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0001-pwm-add-rk3576-v4-continuous-output.patch",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0002-dt-bindings-add-cm5-a7-board.patch",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5.dtsi",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ".gitignore:19:/userpatches\tuserpatches/config-example.conf\n.gitignore:19:/userpatches\tuserpatches/customize-image.sh\n.gitignore:16:/output/\toutput/bsp-0005/m1-development/linux/drivers/pwm/pwm-rockchip-v4.c\n"
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "--",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/.gitattributes",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0000.patching_config.yaml",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0001-pwm-add-rk3576-v4-continuous-output.patch",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0002-dt-bindings-add-cm5-a7-board.patch",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5.dtsi",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/.gitattributes\npatch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0000.patching_config.yaml\npatch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0001-pwm-add-rk3576-v4-continuous-output.patch\npatch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0002-dt-bindings-add-cm5-a7-board.patch\npatch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi\npatch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5.dtsi\npatch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts\n"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "fd68764f98aaad538839ff97295a4cd6b4a5e30d",
+        "3715d9279bb1864e059a2c4ec34a409f44556509",
+        "--",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18"
+      ],
+      "cwd": "/home/lk/10-DShanPi/ArmBianOS",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi\npatch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5.dtsi\n"
+    }
+  ],
+  "checks": [
+    {
+      "name": "original_kernel_head_is_fixed_base",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "original_kernel_checkout_clean",
+      "pass": true,
+      "details": ""
+    },
+    {
+      "name": "formal_layer_has_seven_inputs",
+      "pass": true,
+      "details": [
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/.gitattributes",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0000.patching_config.yaml",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0001-pwm-add-rk3576-v4-continuous-output.patch",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0002-dt-bindings-add-cm5-a7-board.patch",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5.dtsi",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts"
+      ]
+    },
+    {
+      "name": "current_formal_layer_equals_new_commit",
+      "pass": true,
+      "details": {
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/.gitattributes": true,
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0000.patching_config.yaml": true,
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0001-pwm-add-rk3576-v4-continuous-output.patch": true,
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0002-dt-bindings-add-cm5-a7-board.patch": true,
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5.dtsi": true,
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true
+      }
+    },
+    {
+      "name": "driver_and_board_patches_unchanged_between_commits",
+      "pass": true,
+      "details": [
+        "0001-pwm-add-rk3576-v4-continuous-output.patch",
+        "0002-dt-bindings-add-cm5-a7-board.patch"
+      ]
+    },
+    {
+      "name": "m1-development: recorded inputs match commit",
+      "pass": true,
+      "details": {
+        "0002-dt-bindings-add-cm5-a7-board.patch": true,
+        "0001-pwm-add-rk3576-v4-continuous-output.patch": true,
+        "dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "dt/rk3576-100ask-a1-cm5.dtsi": true,
+        "dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true,
+        "0000.patching_config.yaml": true
+      }
+    },
+    {
+      "name": "m1-development: seven patched paths byte match replay",
+      "pass": true,
+      "details": {
+        "Documentation/devicetree/bindings/arm/rockchip.yaml": true,
+        "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml": true,
+        "Documentation/devicetree/bindings/vendor-prefixes.yaml": true,
+        "arch/arm64/boot/dts/rockchip/rk3576.dtsi": true,
+        "drivers/pwm/Kconfig": true,
+        "drivers/pwm/Makefile": true,
+        "drivers/pwm/pwm-rockchip-v4.c": true
+      }
+    },
+    {
+      "name": "m1-development: three imported DTs byte match commit",
+      "pass": true,
+      "details": {
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi": true,
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true
+      }
+    },
+    {
+      "name": "m1-development: no extra modified or deleted base files",
+      "pass": true,
+      "details": [
+        "M\tDocumentation/devicetree/bindings/arm/rockchip.yaml",
+        "M\tDocumentation/devicetree/bindings/vendor-prefixes.yaml",
+        "M\tarch/arm64/boot/dts/rockchip/rk3576.dtsi",
+        "M\tdrivers/pwm/Kconfig",
+        "M\tdrivers/pwm/Makefile"
+      ]
+    },
+    {
+      "name": "m1-development: no extra untracked or ignored files",
+      "pass": true,
+      "details": [
+        "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts",
+        "drivers/pwm/pwm-rockchip-v4.c"
+      ]
+    },
+    {
+      "name": "m1-validation-run-02: recorded inputs match commit",
+      "pass": true,
+      "details": {
+        "0000.patching_config.yaml": true,
+        "0001-pwm-add-rk3576-v4-continuous-output.patch": true,
+        "0002-dt-bindings-add-cm5-a7-board.patch": true,
+        "dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "dt/rk3576-100ask-a1-cm5.dtsi": true,
+        "dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true
+      }
+    },
+    {
+      "name": "m1-validation-run-02: input snapshot equals commit",
+      "pass": true,
+      "details": {
+        "0000.patching_config.yaml": true,
+        "0001-pwm-add-rk3576-v4-continuous-output.patch": true,
+        "0002-dt-bindings-add-cm5-a7-board.patch": true,
+        "dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "dt/rk3576-100ask-a1-cm5.dtsi": true,
+        "dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true
+      }
+    },
+    {
+      "name": "m1-validation-run-02: seven patched paths byte match replay",
+      "pass": true,
+      "details": {
+        "Documentation/devicetree/bindings/arm/rockchip.yaml": true,
+        "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml": true,
+        "Documentation/devicetree/bindings/vendor-prefixes.yaml": true,
+        "arch/arm64/boot/dts/rockchip/rk3576.dtsi": true,
+        "drivers/pwm/Kconfig": true,
+        "drivers/pwm/Makefile": true,
+        "drivers/pwm/pwm-rockchip-v4.c": true
+      }
+    },
+    {
+      "name": "m1-validation-run-02: three imported DTs byte match commit",
+      "pass": true,
+      "details": {
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi": true,
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true
+      }
+    },
+    {
+      "name": "m1-validation-run-02: no extra modified or deleted base files",
+      "pass": true,
+      "details": [
+        "M\tDocumentation/devicetree/bindings/arm/rockchip.yaml",
+        "M\tDocumentation/devicetree/bindings/vendor-prefixes.yaml",
+        "M\tarch/arm64/boot/dts/rockchip/rk3576.dtsi",
+        "M\tdrivers/pwm/Kconfig",
+        "M\tdrivers/pwm/Makefile"
+      ]
+    },
+    {
+      "name": "m1-validation-run-02: no extra untracked or ignored files",
+      "pass": true,
+      "details": [
+        "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts",
+        "drivers/pwm/pwm-rockchip-v4.c"
+      ]
+    },
+    {
+      "name": "config-source-run-01: recorded inputs match commit",
+      "pass": true,
+      "details": {
+        ".gitattributes": true,
+        "0000.patching_config.yaml": true,
+        "0001-pwm-add-rk3576-v4-continuous-output.patch": true,
+        "0002-dt-bindings-add-cm5-a7-board.patch": true,
+        "dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "dt/rk3576-100ask-a1-cm5.dtsi": true,
+        "dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true
+      }
+    },
+    {
+      "name": "config-source-run-01: input snapshot equals commit",
+      "pass": true,
+      "details": {
+        ".gitattributes": true,
+        "0000.patching_config.yaml": true,
+        "0001-pwm-add-rk3576-v4-continuous-output.patch": true,
+        "0002-dt-bindings-add-cm5-a7-board.patch": true,
+        "dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "dt/rk3576-100ask-a1-cm5.dtsi": true,
+        "dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true
+      }
+    },
+    {
+      "name": "config-source-run-01: seven patched paths byte match replay",
+      "pass": true,
+      "details": {
+        "Documentation/devicetree/bindings/arm/rockchip.yaml": true,
+        "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml": true,
+        "Documentation/devicetree/bindings/vendor-prefixes.yaml": true,
+        "arch/arm64/boot/dts/rockchip/rk3576.dtsi": true,
+        "drivers/pwm/Kconfig": true,
+        "drivers/pwm/Makefile": true,
+        "drivers/pwm/pwm-rockchip-v4.c": true
+      }
+    },
+    {
+      "name": "config-source-run-01: three imported DTs byte match commit",
+      "pass": true,
+      "details": {
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi": true,
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true
+      }
+    },
+    {
+      "name": "config-source-run-01: no extra modified or deleted base files",
+      "pass": true,
+      "details": [
+        "M\tDocumentation/devicetree/bindings/arm/rockchip.yaml",
+        "M\tDocumentation/devicetree/bindings/vendor-prefixes.yaml",
+        "M\tarch/arm64/boot/dts/rockchip/rk3576.dtsi",
+        "M\tdrivers/pwm/Kconfig",
+        "M\tdrivers/pwm/Makefile"
+      ]
+    },
+    {
+      "name": "config-source-run-01: no extra untracked or ignored files",
+      "pass": true,
+      "details": [
+        "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts",
+        "drivers/pwm/pwm-rockchip-v4.c"
+      ]
+    },
+    {
+      "name": "userpatches contains only two unmodified templates",
+      "pass": true,
+      "details": {
+        "files": [
+          "userpatches/config-example.conf",
+          "userpatches/customize-image.sh"
+        ],
+        "directories": 46,
+        "symlinks": [],
+        "template_matches": {
+          "config-example.conf": true,
+          "customize-image.sh": true
+        }
+      }
+    },
+    {
+      "name": "formal seven inputs not ignored",
+      "pass": true,
+      "details": [
+        ".gitignore:19:/userpatches\tuserpatches/config-example.conf",
+        ".gitignore:19:/userpatches\tuserpatches/customize-image.sh",
+        ".gitignore:16:/output/\toutput/bsp-0005/m1-development/linux/drivers/pwm/pwm-rockchip-v4.c"
+      ]
+    },
+    {
+      "name": "formal seven inputs tracked",
+      "pass": true,
+      "details": [
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/.gitattributes",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0000.patching_config.yaml",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0001-pwm-add-rk3576-v4-continuous-output.patch",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0002-dt-bindings-add-cm5-a7-board.patch",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5.dtsi",
+        "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts"
+      ]
+    },
+    {
+      "name": "git committed source selection changes only two dtsi files",
+      "pass": true,
+      "details": null
+    }
+  ],
+  "trees": [
+    {
+      "name": "m1-development",
+      "path": "/home/lk/10-DShanPi/ArmBianOS/output/bsp-0005/m1-development/linux",
+      "historical_input_commit": "fd68764f98aaad538839ff97295a4cd6b4a5e30d",
+      "recorded_results": "m1-development/development-results.json",
+      "recorded_dtb": {
+        "path": "output/bsp-0005/m1-development/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dtb",
+        "bytes": 175216,
+        "sha256": "47ca468b639ab61b303cb6cb2b38ef0c1605932174c50cc5953a014a9e7c99c8"
+      },
+      "kernel_directory_has_git_metadata": true,
+      "recorded_source_manifest_matches_commit": {
+        "0002-dt-bindings-add-cm5-a7-board.patch": true,
+        "0001-pwm-add-rk3576-v4-continuous-output.patch": true,
+        "dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "dt/rk3576-100ask-a1-cm5.dtsi": true,
+        "dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true,
+        "0000.patching_config.yaml": true
+      },
+      "patched_sources_match_reconstruction": {
+        "Documentation/devicetree/bindings/arm/rockchip.yaml": true,
+        "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml": true,
+        "Documentation/devicetree/bindings/vendor-prefixes.yaml": true,
+        "arch/arm64/boot/dts/rockchip/rk3576.dtsi": true,
+        "drivers/pwm/Kconfig": true,
+        "drivers/pwm/Makefile": true,
+        "drivers/pwm/pwm-rockchip-v4.c": true
+      },
+      "imported_dts_match_commit": {
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi": true,
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true
+      },
+      "all_tracked_changes_against_base": [
+        "M\tDocumentation/devicetree/bindings/arm/rockchip.yaml",
+        "M\tDocumentation/devicetree/bindings/vendor-prefixes.yaml",
+        "M\tarch/arm64/boot/dts/rockchip/rk3576.dtsi",
+        "M\tdrivers/pwm/Kconfig",
+        "M\tdrivers/pwm/Makefile"
+      ],
+      "all_untracked_paths_including_ignored": [
+        "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts",
+        "drivers/pwm/pwm-rockchip-v4.c"
+      ],
+      "ignored_untracked_paths": []
+    },
+    {
+      "name": "m1-validation-run-02",
+      "path": "/home/lk/10-DShanPi/ArmBianOS/output/bsp-0005/m1-validation/run-02/kernel",
+      "historical_input_commit": "fd68764f98aaad538839ff97295a4cd6b4a5e30d",
+      "recorded_results": "m1-validation/run-02/results.json",
+      "recorded_dtb": {
+        "path": "output/bsp-0005/m1-validation/run-02/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dtb",
+        "bytes": 175216,
+        "sha256": "47ca468b639ab61b303cb6cb2b38ef0c1605932174c50cc5953a014a9e7c99c8"
+      },
+      "kernel_directory_has_git_metadata": false,
+      "recorded_source_manifest_matches_commit": {
+        "0000.patching_config.yaml": true,
+        "0001-pwm-add-rk3576-v4-continuous-output.patch": true,
+        "0002-dt-bindings-add-cm5-a7-board.patch": true,
+        "dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "dt/rk3576-100ask-a1-cm5.dtsi": true,
+        "dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true
+      },
+      "input_snapshot_matches_commit": {
+        "0000.patching_config.yaml": true,
+        "0001-pwm-add-rk3576-v4-continuous-output.patch": true,
+        "0002-dt-bindings-add-cm5-a7-board.patch": true,
+        "dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "dt/rk3576-100ask-a1-cm5.dtsi": true,
+        "dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true
+      },
+      "patched_sources_match_reconstruction": {
+        "Documentation/devicetree/bindings/arm/rockchip.yaml": true,
+        "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml": true,
+        "Documentation/devicetree/bindings/vendor-prefixes.yaml": true,
+        "arch/arm64/boot/dts/rockchip/rk3576.dtsi": true,
+        "drivers/pwm/Kconfig": true,
+        "drivers/pwm/Makefile": true,
+        "drivers/pwm/pwm-rockchip-v4.c": true
+      },
+      "imported_dts_match_commit": {
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi": true,
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true
+      },
+      "all_tracked_changes_against_base": [
+        "M\tDocumentation/devicetree/bindings/arm/rockchip.yaml",
+        "M\tDocumentation/devicetree/bindings/vendor-prefixes.yaml",
+        "M\tarch/arm64/boot/dts/rockchip/rk3576.dtsi",
+        "M\tdrivers/pwm/Kconfig",
+        "M\tdrivers/pwm/Makefile"
+      ],
+      "all_untracked_paths_including_ignored": [
+        "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts",
+        "drivers/pwm/pwm-rockchip-v4.c"
+      ],
+      "ignored_untracked_paths": []
+    },
+    {
+      "name": "config-source-run-01",
+      "path": "/home/lk/10-DShanPi/ArmBianOS/output/bsp-0005/config-source-validation/run-01/kernel",
+      "historical_input_commit": "3715d9279bb1864e059a2c4ec34a409f44556509",
+      "recorded_results": "config-source-validation/run-01/results.json",
+      "recorded_dtb": {
+        "path": "output/bsp-0005/config-source-validation/run-01/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dtb",
+        "bytes": 174955,
+        "sha256": "9093d78e770d122a2f96e735121f88ff5a8f2d847b4eb0808370b2f689112f2f"
+      },
+      "kernel_directory_has_git_metadata": false,
+      "recorded_source_manifest_matches_commit": {
+        ".gitattributes": true,
+        "0000.patching_config.yaml": true,
+        "0001-pwm-add-rk3576-v4-continuous-output.patch": true,
+        "0002-dt-bindings-add-cm5-a7-board.patch": true,
+        "dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "dt/rk3576-100ask-a1-cm5.dtsi": true,
+        "dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true
+      },
+      "input_snapshot_matches_commit": {
+        ".gitattributes": true,
+        "0000.patching_config.yaml": true,
+        "0001-pwm-add-rk3576-v4-continuous-output.patch": true,
+        "0002-dt-bindings-add-cm5-a7-board.patch": true,
+        "dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "dt/rk3576-100ask-a1-cm5.dtsi": true,
+        "dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true
+      },
+      "patched_sources_match_reconstruction": {
+        "Documentation/devicetree/bindings/arm/rockchip.yaml": true,
+        "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml": true,
+        "Documentation/devicetree/bindings/vendor-prefixes.yaml": true,
+        "arch/arm64/boot/dts/rockchip/rk3576.dtsi": true,
+        "drivers/pwm/Kconfig": true,
+        "drivers/pwm/Makefile": true,
+        "drivers/pwm/pwm-rockchip-v4.c": true
+      },
+      "imported_dts_match_commit": {
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": true,
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi": true,
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": true
+      },
+      "all_tracked_changes_against_base": [
+        "M\tDocumentation/devicetree/bindings/arm/rockchip.yaml",
+        "M\tDocumentation/devicetree/bindings/vendor-prefixes.yaml",
+        "M\tarch/arm64/boot/dts/rockchip/rk3576.dtsi",
+        "M\tdrivers/pwm/Kconfig",
+        "M\tdrivers/pwm/Makefile"
+      ],
+      "all_untracked_paths_including_ignored": [
+        "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi",
+        "arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts",
+        "drivers/pwm/pwm-rockchip-v4.c"
+      ],
+      "ignored_untracked_paths": []
+    }
+  ],
+  "armbian_head_at_start": "e765869b6cb5b79a9bed8614a45b1ba04c17032c",
+  "kernel_head_at_start": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+  "expected_modified_paths": [
+    "Documentation/devicetree/bindings/arm/rockchip.yaml",
+    "Documentation/devicetree/bindings/vendor-prefixes.yaml",
+    "arch/arm64/boot/dts/rockchip/rk3576.dtsi",
+    "drivers/pwm/Kconfig",
+    "drivers/pwm/Makefile"
+  ],
+  "expected_new_paths": [
+    "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml",
+    "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi",
+    "arch/arm64/boot/dts/rockchip/rk3576-100ask-a1-cm5.dtsi",
+    "arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts",
+    "drivers/pwm/pwm-rockchip-v4.c"
+  ],
+  "committed_input_sha256": {
+    "fd68764f98aaad538839ff97295a4cd6b4a5e30d": {
+      ".gitattributes": "9bdbabaf329c4420cf042ad31fdc871ea6b521d4db278e21fe282c7a736a81a3",
+      "0000.patching_config.yaml": "29154e227001c9fd751bdc6c9e6e0bd1dbab5385bba666723ee88408337b5fe7",
+      "0001-pwm-add-rk3576-v4-continuous-output.patch": "7ff58efb782dda4d71c319157197a57b576452b91176ec0f221ac3bb801e9a03",
+      "0002-dt-bindings-add-cm5-a7-board.patch": "2b17633683a4d6d6b1b3c1421b2805b9c6dafddee4280c0d1412e4c37a7dd5a0",
+      "dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": "6e664eda1757eaee1b6ff3e929982b60e7ff4609ba7682bcd0ab338062b81997",
+      "dt/rk3576-100ask-a1-cm5.dtsi": "abdf20c88f63010eb3e4c6c597ba6b42dcf58c2af29637689f6d1aa131036761",
+      "dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": "088b9c16aeaeb0ccf966be1be4ac135c204770986dea026ed4a249adc44ecf8d"
+    },
+    "3715d9279bb1864e059a2c4ec34a409f44556509": {
+      ".gitattributes": "9bdbabaf329c4420cf042ad31fdc871ea6b521d4db278e21fe282c7a736a81a3",
+      "0000.patching_config.yaml": "29154e227001c9fd751bdc6c9e6e0bd1dbab5385bba666723ee88408337b5fe7",
+      "0001-pwm-add-rk3576-v4-continuous-output.patch": "7ff58efb782dda4d71c319157197a57b576452b91176ec0f221ac3bb801e9a03",
+      "0002-dt-bindings-add-cm5-a7-board.patch": "2b17633683a4d6d6b1b3c1421b2805b9c6dafddee4280c0d1412e4c37a7dd5a0",
+      "dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi": "a240f1312b7e442aad389d0d01810ee3ed731900fdd47541f26c6de9951fcc9b",
+      "dt/rk3576-100ask-a1-cm5.dtsi": "0974f1da1ca03d144e7c29f3245b43c89b32ad1ccf87d08c4a1fb3f5b8376545",
+      "dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts": "088b9c16aeaeb0ccf966be1be4ac135c204770986dea026ed4a249adc44ecf8d"
+    }
+  },
+  "reconstructed_source_sha256": {
+    "Documentation/devicetree/bindings/arm/rockchip.yaml": "88a32aa2279d87d125e8e534c92ba3d822a3c8b3581ba749cb1b7324f434a742",
+    "Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml": "0d21e8b2b16dad0dd2324191e06bfc78a964176781ffbedaf9b85799644353b8",
+    "Documentation/devicetree/bindings/vendor-prefixes.yaml": "519b52c312a8e912d2670b3284e8415f902eba2ab398a4eaccc816865a4bfe0b",
+    "arch/arm64/boot/dts/rockchip/rk3576.dtsi": "a287755a7e403c4e2893419ae17d2c4dc58760cb8d86e41ad32dcaf9e3976c73",
+    "drivers/pwm/Kconfig": "9daf488f5a1f0eafed02c495a73ac37fd75751355c74bc5010703d60e46a9a2a",
+    "drivers/pwm/Makefile": "79c4989ba78a9f7cde5d7dcf0af0519db563c39f4f5b821cbb57fa7d73fa13fa",
+    "drivers/pwm/pwm-rockchip-v4.c": "d7292f6a0f6da9ad46d38119b820c0662cdec0c9f6b9424117c04324212ecaa5"
+  },
+  "userpatches": {
+    "files": [
+      "userpatches/config-example.conf",
+      "userpatches/customize-image.sh"
+    ],
+    "directories": 46,
+    "symlinks": [],
+    "template_matches": {
+      "config-example.conf": true,
+      "customize-image.sh": true
+    }
+  },
+  "ignore_probe": [
+    ".gitignore:19:/userpatches\tuserpatches/config-example.conf",
+    ".gitignore:19:/userpatches\tuserpatches/customize-image.sh",
+    ".gitignore:16:/output/\toutput/bsp-0005/m1-development/linux/drivers/pwm/pwm-rockchip-v4.c"
+  ],
+  "status": "PASS",
+  "finished_at": "2026-12-06T00:40:21.166393+08:00"
+}

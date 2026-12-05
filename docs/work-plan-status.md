@@ -29,6 +29,12 @@ Armbian 接入、内核/headers 与镜像构建尚未开始。
 核对还发现PMIC低压阈值/关断序列和CPU PVTM/DVFS未达到原版行为等价，保持为迁移项，
 不随DTB/schema通过关闭。历史M1完成记录保留，规则见[配置来源](cm5-a7-config-sources.md)。
 
+2026-12-06 进度保存与Git跟踪核对：本轮开始时实现/证据已保存到 `e765869b6`，
+专属层7份输入、维护检查器及必要参考/摘要均有提交；原 `linux-6.18` 工作树干净。
+本轮补齐11份验证/审计脚本及探针的原样Git快照，26项临时源码审计通过；三树改动均可由已提交的补丁/DT重建。
+正式代码位于ArmBianOS，内核fork本身尚无板级适配提交；两仓需要配套保留。
+详见[跟踪与保存报告](cm5-a7-618-code-tracking.md)。当前继续保留M1兼容项和M2待办，不启动新构建。
+
 | 项目 | 当前记录 |
 | --- | --- |
 | 目标硬件 | DShanPi A1 CM5 / RK3576 ＋ NewBeePi A7；目前无设备 |
@@ -56,6 +62,7 @@ Armbian 接入、内核/headers 与镜像构建尚未开始。
   [验证摘要](evidence/cm5-a7-618-m1-validation-2026-12-05.json)：实现输入、DTB/对象哈希与 M2 要求。
 - [配置采纳原则及审计](cm5-a7-config-sources.md)：器件位置与来源、原版参数恢复及剩余迁移差异。
 - [来源修正验证](testing/cm5-a7-config-source-validation.md)与[新证据摘要](evidence/cm5-a7-config-source-validation-2026-12-06.json)：本轮选定参数的软件验证及原版行为未完成项。
+- [代码跟踪与保存](cm5-a7-618-code-tracking.md)及[文件清单](evidence/cm5-a7-618-code-tracking-2026-12-06.json)：源码/补丁/验证脚本的Git归属及输出目录边界。
 - [当前来源与准备情况](evidence/rk3576-linux618-prehardware-readiness-2026-12-04.json)：自有来源、工程输入和实际缺口。
 - [6.18 开发基线证据](evidence/rk3576-linux618-development-baseline-2026-12-04.json)：首次建立分支时的版本与检查结果。
 - [工程交接](development-handoff.md)与[交付政策](../DELIVERY_POLICY.md)：源码归属、验证和包交付要求。
@@ -105,6 +112,8 @@ Armbian 接入、内核/headers 与镜像构建尚未开始。
 | 对象 | 保存方式与边界 |
 | --- | --- |
 | 源码、文档、必要参考输入、输入锁与状态维护源 | 在 ArmBianOS 内以本地 Git 提交保存；当前尚未 push |
+| 6.18内核仓库与专属补丁层 | linux-6.18保存固定来源；当前适配代码在ArmBianOS专属层，不能仅保存其中一个仓库 |
+| 历史验证过程代码 | 原始输出脚本/探针及本轮审计的11份文本快照和哈希保存在docs/evidence/cm5-a7-618-script-snapshots/；维护检查器在tools/ |
 | 根目录状态与工作区 docs 阅读副本 | 仓库外派生副本；分别从 `ArmBianOS/docs/` 的维护源同步 |
 | 原始参考 DTS/原理图/手册 | 不可变副本已进入 `ArmBianOS/docs/reference/`，原始哈希已核对 |
 | `cache/`、`.tmp/`、`userpatches/` | 被 Git 忽略；当前 userpatches 只有两个与正式模板相同的文件，后续专属改动需回收到正式输入 |
@@ -154,3 +163,4 @@ Armbian 接入、内核/headers 与镜像构建尚未开始。
 | 2026-12-05 | 主 Agent | M0 收尾提交 `df2ab82e1` 后创建 `bsp/cm5-a7-mainline618`，派发硬件映射、板级实现与测试准备；Git 与主状态由主 Agent 独占维护 | M1 进行中，M2–M6 未开始 | BSP-0005，硬件/源码/测试独立报告完成后汇总 |
 | 2026-12-05 | 主 Agent、硬件/嵌入式/测试角色 | 完成 M1 实现 `fd68764f9`；落实 UART0、RK806、S3 eMMC、YT8521S 和 A7 参考外设；独立 DTB/schema、12 契约、5 拒绝用例、四对象与隔离门禁通过 | M1 软件验收完成，M2 待开始；全部实板项目 NOT-RUN | [M1 验证摘要](evidence/cm5-a7-618-m1-validation-2026-12-05.json) |
 | 2026-12-05 | 用户、主Agent、嵌入式/测试角色 | 确定按器件位置采纳配置；实现 `3715d9279` 恢复CM5 eMMC HS400、A7 SD SDR104/nativePWREN和RK806 reset-mode；独立新DTB/schema/12契约/5拒绝通过 | 新规则与可对应参数已落实；PMIC低压/关断及PVTM/DVFS等价迁移仍待处理 | [配置采纳与差异](cm5-a7-config-sources.md) |
+| 2026-12-06 | 主Agent、嵌入式审计角色 | 保存进度，核对专属代码/内核工作树/临时实现；26项审计通过，补齐11份验证/审计过程源码的原样快照和文件跟踪清单 | 代码及进度本地保存；M1原版兼容项和M2正式配置/接入待处理 | [跟踪报告](cm5-a7-618-code-tracking.md) |

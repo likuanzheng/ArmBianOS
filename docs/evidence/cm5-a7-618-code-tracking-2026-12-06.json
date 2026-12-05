@@ -1,0 +1,239 @@
+{
+  "requirement": "REQ-CM5-RT618-012",
+  "checked_at": "2026-12-06T00:45:39.903164+08:00",
+  "scope": "Implemented Linux 6.18 board source, patches, checker, validation/audit source snapshots and saved progress; no new adaptation/build",
+  "armbian": {
+    "branch": "bsp/cm5-a7-mainline618",
+    "audited_head": "e765869b6cb5b79a9bed8614a45b1ba04c17032c",
+    "remote_push_this_session": "NOT-RUN",
+    "upstream": null
+  },
+  "kernel": {
+    "path": "../linux-6.18",
+    "branch": "work/cm5-a7-618",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+    "version": "6.18.66",
+    "worktree_clean": true,
+    "board_adaptation_changes_in_this_checkout": false,
+    "adaptation_source_repository": "ArmBianOS"
+  },
+  "committed_code_inputs": [
+    {
+      "path": "config/boards/dshanpi-a1-cm5.csc",
+      "bytes": 7079,
+      "sha256": "8e1a2c2e76b8285edbe91b62f089fcce1e6ce670fae2d6b0454c0bdce44bb05f",
+      "tracked": true,
+      "matches_head": true,
+      "last_change_commit": "22418c43e45cb040990a98d1cc40324053b7499e"
+    },
+    {
+      "path": "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/.gitattributes",
+      "bytes": 204,
+      "sha256": "9bdbabaf329c4420cf042ad31fdc871ea6b521d4db278e21fe282c7a736a81a3",
+      "tracked": true,
+      "matches_head": true,
+      "last_change_commit": "fd68764f98aaad538839ff97295a4cd6b4a5e30d"
+    },
+    {
+      "path": "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0000.patching_config.yaml",
+      "bytes": 322,
+      "sha256": "29154e227001c9fd751bdc6c9e6e0bd1dbab5385bba666723ee88408337b5fe7",
+      "tracked": true,
+      "matches_head": true,
+      "last_change_commit": "fd68764f98aaad538839ff97295a4cd6b4a5e30d"
+    },
+    {
+      "path": "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0001-pwm-add-rk3576-v4-continuous-output.patch",
+      "bytes": 11102,
+      "sha256": "7ff58efb782dda4d71c319157197a57b576452b91176ec0f221ac3bb801e9a03",
+      "tracked": true,
+      "matches_head": true,
+      "last_change_commit": "fd68764f98aaad538839ff97295a4cd6b4a5e30d"
+    },
+    {
+      "path": "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/0002-dt-bindings-add-cm5-a7-board.patch",
+      "bytes": 1424,
+      "sha256": "2b17633683a4d6d6b1b3c1421b2805b9c6dafddee4280c0d1412e4c37a7dd5a0",
+      "tracked": true,
+      "matches_head": true,
+      "last_change_commit": "fd68764f98aaad538839ff97295a4cd6b4a5e30d"
+    },
+    {
+      "path": "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi",
+      "bytes": 3692,
+      "sha256": "a240f1312b7e442aad389d0d01810ee3ed731900fdd47541f26c6de9951fcc9b",
+      "tracked": true,
+      "matches_head": true,
+      "last_change_commit": "3715d9279bb1864e059a2c4ec34a409f44556509"
+    },
+    {
+      "path": "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-a1-cm5.dtsi",
+      "bytes": 10523,
+      "sha256": "0974f1da1ca03d144e7c29f3245b43c89b32ad1ccf87d08c4a1fb3f5b8376545",
+      "tracked": true,
+      "matches_head": true,
+      "last_change_commit": "3715d9279bb1864e059a2c4ec34a409f44556509"
+    },
+    {
+      "path": "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18/dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts",
+      "bytes": 365,
+      "sha256": "088b9c16aeaeb0ccf966be1be4ac135c204770986dea026ed4a249adc44ecf8d",
+      "tracked": true,
+      "matches_head": true,
+      "last_change_commit": "fd68764f98aaad538839ff97295a4cd6b4a5e30d"
+    },
+    {
+      "path": "tools/check-cm5-mainline618-dtb.py",
+      "bytes": 21016,
+      "sha256": "8a811fb7ae699dd50a6160d17eb15cffc7d737d2119150238cd7f0d004ffb48b",
+      "tracked": true,
+      "matches_head": true,
+      "last_change_commit": "e765869b6cb5b79a9bed8614a45b1ba04c17032c"
+    },
+    {
+      "path": "tools/collect-rk3576-el2-psci.sh",
+      "bytes": 4430,
+      "sha256": "8e37e06051757cd6e10b6a5c93c2a0bd187c676b6dd0380711d0cc408156f5cf",
+      "tracked": true,
+      "matches_head": true,
+      "last_change_commit": "61be4261d6d059e702c08b4f8abccd246a1a44e9"
+    }
+  ],
+  "verifier_source_snapshots": [
+    {
+      "original_path": "output/bsp-0005/config-source-validation/previous-checker.py",
+      "snapshot_path": "docs/evidence/cm5-a7-618-script-snapshots/config-source-validation/previous-checker.py",
+      "bytes": 19628,
+      "sha256": "b413d3c91da8795cf040144fa4f0b03ea92d7ba0797fcdd76e3e994c69b20198",
+      "classification": "historical-executed-script; restore to original path before use; not the maintained implementation"
+    },
+    {
+      "original_path": "output/bsp-0005/config-source-validation/reject_wrong_sources.py",
+      "snapshot_path": "docs/evidence/cm5-a7-618-script-snapshots/config-source-validation/reject_wrong_sources.py",
+      "bytes": 5281,
+      "sha256": "5b4487f22a2c43909ccb92b8e8372c85eddda222f0dcb2b2d33633bc33dd35d2",
+      "classification": "historical-executed-script; restore to original path before use; not the maintained implementation"
+    },
+    {
+      "original_path": "output/bsp-0005/config-source-validation/run-01/check-cm5-mainline618-dtb.py",
+      "snapshot_path": "docs/evidence/cm5-a7-618-script-snapshots/config-source-validation/run-01/check-cm5-mainline618-dtb.py",
+      "bytes": 21016,
+      "sha256": "8a811fb7ae699dd50a6160d17eb15cffc7d737d2119150238cd7f0d004ffb48b",
+      "classification": "historical-executed-script; restore to original path before use; not the maintained implementation"
+    },
+    {
+      "original_path": "output/bsp-0005/config-source-validation/verify_config_sources.py",
+      "snapshot_path": "docs/evidence/cm5-a7-618-script-snapshots/config-source-validation/verify_config_sources.py",
+      "bytes": 8176,
+      "sha256": "09d577b765db5a9eadeb97adb5c48206250128a25ef95335663a10eed16ee2ba",
+      "classification": "historical-executed-script; restore to original path before use; not the maintained implementation"
+    },
+    {
+      "original_path": "output/bsp-0005/m0-verification/aarch64_probe.c",
+      "snapshot_path": "docs/evidence/cm5-a7-618-script-snapshots/m0-verification/aarch64_probe.c",
+      "bytes": 70,
+      "sha256": "1c168c2c0b86a6c7c147e3e79ed12947fc35eae84d7772e28e517fd55178b823",
+      "classification": "historical-executed-script; restore to original path before use; not the maintained implementation"
+    },
+    {
+      "original_path": "output/bsp-0005/m0-verification/verify_m0.py",
+      "snapshot_path": "docs/evidence/cm5-a7-618-script-snapshots/m0-verification/verify_m0.py",
+      "bytes": 8847,
+      "sha256": "8ba8b0f4184e96cf355f8a32347bb985b7c11d15f5373b4c798757409cb58392",
+      "classification": "historical-executed-script; restore to original path before use; not the maintained implementation"
+    },
+    {
+      "original_path": "output/bsp-0005/m1-validation/baseline_schema.py",
+      "snapshot_path": "docs/evidence/cm5-a7-618-script-snapshots/m1-validation/baseline_schema.py",
+      "bytes": 1779,
+      "sha256": "883628507a1cfafec44e57febd3b2c69de540072f97f8a099bbfd608a5e723c9",
+      "classification": "historical-executed-script; restore to original path before use; not the maintained implementation"
+    },
+    {
+      "original_path": "output/bsp-0005/m1-validation/compile_m1.py",
+      "snapshot_path": "docs/evidence/cm5-a7-618-script-snapshots/m1-validation/compile_m1.py",
+      "bytes": 3479,
+      "sha256": "ae045b91d21b6c3e9d57b67f5d5c12318e21ce0e1ec15c59b1ab5bef257b2995",
+      "classification": "historical-executed-script; restore to original path before use; not the maintained implementation"
+    },
+    {
+      "original_path": "output/bsp-0005/m1-validation/rejection_checks.py",
+      "snapshot_path": "docs/evidence/cm5-a7-618-script-snapshots/m1-validation/rejection_checks.py",
+      "bytes": 3876,
+      "sha256": "f35a7034dac6bc138329f69726bfbf85fec1cdf65b5b0f19799271f8fd6fead9",
+      "classification": "historical-executed-script; restore to original path before use; not the maintained implementation"
+    },
+    {
+      "original_path": "output/bsp-0005/m1-validation/replay_m1.py",
+      "snapshot_path": "docs/evidence/cm5-a7-618-script-snapshots/m1-validation/replay_m1.py",
+      "bytes": 5852,
+      "sha256": "2692963c3a31f2c218df6b2132e7f1c1b1ce32647a9bd9c1788cb178307901ab",
+      "classification": "historical-executed-script; restore to original path before use; not the maintained implementation"
+    },
+    {
+      "original_path": "output/bsp-0005/tracking-audit/audit_source_tracking.py",
+      "snapshot_path": "docs/evidence/cm5-a7-618-script-snapshots/tracking-audit/audit_source_tracking.py",
+      "bytes": 13349,
+      "sha256": "eeaf49329622b2838bc012d1e0278783b454876edbf06422236975a8b1c8ab25",
+      "classification": "read-only tracking audit source snapshot; restore to original path before use"
+    }
+  ],
+  "independent_temporary_tree_audit": {
+    "path": "docs/evidence/cm5-a7-618-tracking-audit-2026-12-06.json",
+    "bytes": 46653,
+    "sha256": "9ef2b6153f40e0e31adfa3ea132dfed430806c9a9ee0c3e9d983bf715908d6c4",
+    "status": "PASS",
+    "checks": 26,
+    "commands": 42,
+    "trees": 3,
+    "unexpected_or_unique_temporary_source": false
+  },
+  "workspace_handoff_snapshot": {
+    "path": "docs/evidence/cm5-a7-618-workspace-handoff-2026-12-06.tar.gz",
+    "bytes": 15569,
+    "sha256": "004e4cabc75718aa1d75b2b46d0bdf428b97f6003e63d01627ce5acedccebdbb",
+    "source_workspace_paths": [
+      "docs/bsp/README.md",
+      "docs/bsp/status.md",
+      "docs/bsp/tasks/BSP-0005.md",
+      "docs/bsp/testing/BSP-0005-code-tracking-audit.md"
+    ],
+    "byte_comparison": "PASS",
+    "reason": "Workspace docs/bsp is outside a Git repository; original records retained and this checkpoint is committed with the source progress record."
+  },
+  "test_config_and_generated_outputs": {
+    "formal_mainline618_config_exists": false,
+    "formal_route": "NOT-IMPLEMENTED; M2",
+    "generated_config": "Test evidence only; retained in the previously recorded M1 output/archive",
+    "ignored_paths": [
+      "output/",
+      "cache/",
+      ".tmp/",
+      "userpatches/"
+    ],
+    "userpatches": {
+      "files": [
+        "userpatches/config-example.conf",
+        "userpatches/customize-image.sh"
+      ],
+      "directories": 46,
+      "symlinks": [],
+      "template_matches": {
+        "config-example.conf": true,
+        "customize-image.sh": true
+      }
+    },
+    "off_host_backup": "NOT-RUN",
+    "build_artifacts_in_source_git": false
+  },
+  "current_progress": {
+    "M0": "complete",
+    "M1_initial_software": "PASS",
+    "config_source_correction": "PASS; implementation 3715d9279",
+    "original_pmic_shutdown_and_cpu_pvtm_dvfs_equivalence": "not complete",
+    "M2": "not started",
+    "M3_M6": "not started",
+    "hardware": "NOT-RUN"
+  },
+  "result": "PASS: implementation is committed; historical verification/audit code and current handoff are preserved by this save commit."
+}
