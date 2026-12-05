@@ -12,12 +12,15 @@
 目标用户空间为 Ubuntu Noble arm64 CLI。NPU 和 AI 排除在验收外。
 普通 6.18 基础系统完成后，分别适配 Xenomai 4/EVL 和 Jailhouse，再评估组合运行。
 
-**当前阶段：M0 已完成，M1 待开始。** 自有内核、A7 原有修改、引导固件、工具链和候选
+**当前阶段：M0、M1 已完成，M2 待开始。** 自有内核、A7 原有修改、引导固件、工具链和候选
 revision 已固定，输入/资料/历史证据保存为 `921e83205`。2026-12-05 补齐 PDF binary 属性、
 184 项独立身份/哈希/版本检查、源码归档和 Git bundle 恢复检查，源码门禁通过。
 此前“M0 已完成”的超前结论已更正并以实际复核闭环，详见收尾记录及补充清单。
-后续实现从 `bsp/cm5-a7-mainline618` 分支开始；精确来源在 M2 接入实际构建。
-6.18 板级移植、Armbian 接入、内核/headers 与镜像构建尚未开始。
+实现分支 `bsp/cm5-a7-mainline618` 已从 M0 收尾提交 `df2ab82e1` 创建；精确来源在 M2 接入实际构建。
+M1 实现为 `fd68764f9`：核心板/底板 DTS、PWM v4 连续输出及配套 binding 已保存。
+独立重放的 DTB、12 组硬件/配置契约、5 个拒绝用例、全量/定向 schema 和四对象 W=1 编译通过。
+软件验收保留 5 条上游 DTC 告警及 checkpatch 的 4 条风格提示，全部实板项目仍为 NOT-RUN。
+Armbian 接入、内核/headers 与镜像构建尚未开始。
 
 | 项目 | 当前记录 |
 | --- | --- |
@@ -26,12 +29,12 @@ revision 已固定，输入/资料/历史证据保存为 `921e83205`。2026-12-0
 | 开发分支 | `work/cm5-a7-618`，跟踪 `origin/work/cm5-a7-618`；本轮本地核对工作树干净 |
 | 固定内核基线 | Linux 6.18.66，`2c7bb1d0212c23234a9f85123eb7a36eecc76776` |
 | 官方来源 | `source/linux-6.18.y` 跟踪 `upstream/linux-6.18.y` |
-| ArmBianOS | A7 源码 `22418c43e45cb040990a98d1cc40324053b7499e`；采集器 `61be4261d6d059e702c08b4f8abccd246a1a44e9`；M0 输入 `921e83205eadf1bc9bb58e991f49ff7c8417bd68`；后续实现分支 `bsp/cm5-a7-mainline618` |
+| ArmBianOS | 当前 `bsp/cm5-a7-mainline618`；M0 输入 `921e83205`、收尾 `df2ab82e1`；M1 实现 `fd68764f98aaad538839ff97295a4cd6b4a5e30d`；原有 A7 源码和采集器分别保留历史提交 |
 | 新构建路线 | 拟新增 `BRANCH=mainline618`，尚未实现；内核 Git 分支与 Armbian 路线分别管理 |
 | 6.18 镜像 | 尚未生成；当前没有 6.18 构建 UUID 或镜像哈希 |
 | 外部包输入 | dshanpi-build、dspi-config checkout 和候选客户端/元包尚未准备 |
 | 候选 revision | `25.11.0-trunk+rt618.prehw.1`，已核对高于本地旧包版本 |
-| 本轮完成项 | M0 输入提交、PDF binary 属性、184 项独立复核、补充源码归档及 bundle 恢复检查；状态同步与 M1 交接 |
+| 本轮完成项 | M0 收尾；M1 硬件映射、DTS/驱动/绑定实现、独立重放与软件验收；状态同步与 M2 交接 |
 
 ## 计划与证据入口
 
@@ -41,6 +44,9 @@ revision 已固定，输入/资料/历史证据保存为 `921e83205`。2026-12-0
 - [M0 执行记录](change-records/CR-2026-12-04-m0-baseline-freeze.md)。
 - [M0 收尾记录](change-records/CR-2026-12-05-m0-closeout.md)：实际复核、更正和本地归档交接。
 - [M0 收尾清单](evidence/cm5-a7-618-m0-closeout-2026-12-05.json)：独立复核摘要、输入提交与新增归档哈希。
+- [M1 硬件映射](hardware/cm5-a7-mainline618-mapping.md)：真实 CM5 电路、A7 参考推断及待实测项。
+- [M1 移植交接](cm5-a7-mainline618-port.md)、[独立验证](testing/cm5-a7-mainline618-validation.md)及
+  [验证摘要](evidence/cm5-a7-618-m1-validation-2026-12-05.json)：实现输入、DTB/对象哈希与 M2 要求。
 - [当前来源与准备情况](evidence/rk3576-linux618-prehardware-readiness-2026-12-04.json)：自有来源、工程输入和实际缺口。
 - [6.18 开发基线证据](evidence/rk3576-linux618-development-baseline-2026-12-04.json)：首次建立分支时的版本与检查结果。
 - [工程交接](development-handoff.md)与[交付政策](../DELIVERY_POLICY.md)：源码归属、验证和包交付要求。
@@ -51,9 +57,9 @@ revision 已固定，输入/资料/历史证据保存为 `921e83205`。2026-12-0
 
 | 阶段 | 状态 | 已完成/当前证据 | 剩余工作与下一步 | 完成条件 |
 | --- | --- | --- | --- | --- |
-| M0 固定输入 | 已完成 | 输入提交 `921e83205`；184 项独立复核 PASS；源码归档清单/gzip 和 bundle 恢复 PASS；PDF binary、源码门禁及记录通过 | 从完成的基线创建实现分支，按输入锁进入 M1；远端 push 与异机备份未执行 | 来源可取回，清单包含精确提交、配置/补丁、固件和工具版本，必要输入有可恢复提交 |
-| M1 板级移植 | 待开始 | 已有 6.18 参考 DTS 和结构诊断证据 | 在实际 6.18.66 基线上移植 CM5/A7 DTS、串口、供电、存储、网络与 PWM/温控 | 必需驱动/binding 配套，目标 DTB 编译与属性/schema 检查完成 |
-| M2 Armbian 接入 | 待开始 | 目前 CM5 只支持 vendor；6.18 专属配置/补丁目录不存在 | 实现 mainline618 Hook/config/DT 导入，处理旧扩展、服务、profile 与引导路径 | 配置导出正确；原 A1 与 CM5 vendor 隔离要求通过 |
+| M0 固定输入 | 已完成 | 输入提交 `921e83205`；184 项独立复核 PASS；源码归档清单/gzip 和 bundle 恢复 PASS；PDF binary、源码门禁及记录通过 | 实现分支已从收尾 `df2ab82e1` 创建；远端 push 与异机备份未执行 | 来源可取回，清单包含精确提交、配置/补丁、固件和工具版本，必要输入有可恢复提交 |
+| M1 板级移植 | 已完成（软件） | 实现 `fd68764f9`；目标 DTB/schema、12 组契约、5 拒绝用例、四驱动对象 W=1 及隔离门禁通过；无新增 DTC 告警 | 接续 M2；GMAC0/USB/风扇底板电路及全部实板项目留待 H1 | 必需驱动/binding 配套，目标 DTB 编译与属性/schema 检查完成 |
+| M2 Armbian 接入 | 待开始 | 目前 CM5 只支持 vendor；M1 已建立 6.18 专属板级补丁层，构建路线/内核配置尚未实现 | 实现 mainline618 Hook/config/DT 导入，处理旧扩展、服务、profile 与引导路径 | 配置导出正确；原 A1 与 CM5 vendor 隔离要求通过 |
 | M3 内核与 headers | 待开始 | 6.18 构建 NOT-RUN | 构建内核/DTB/modules/headers DEB，安装实际 headers 包并编译外部模块 | 包身份、版本、Module.symvers、build 链接及 vermagic 配套 |
 | M4 精确系统包集 | 待开始 | 外部 checkout 与候选包输入缺失 | 准备 dspi-config、BSP/profile、源/公钥、CLI 元包和精确依赖 | arm64 可安装完整包集，元包锁定本次 6.18；无跨板混装 |
 | M5 CLI 镜像 | 待开始 | 6.18 镜像 NOT-RUN | 组装镜像，增加新路线适用的只读内容检查 | 分区、启动文件、目标 DTB、包集及服务检查通过 |
@@ -65,10 +71,10 @@ revision 已固定，输入/资料/历史证据保存为 `921e83205`。2026-12-0
 
 | 顺序 | 任务 | 状态 | 输出/检查 |
 | --- | --- | --- | --- |
-| 1 | 从固定的 6.18.66 基线梳理 CM5/A7 必需设备和驱动/binding | 待执行 | 串口、PMIC/供电、SD/eMMC、GMAC 和基础 USB 映射 |
-| 2 | 解决 PWM/风扇与热保护的目标版本差异 | 待执行 | 可追溯驱动/设备树适配与 thermal/cooling 关系 |
-| 3 | 编译目标 DTB 并核对 schema/属性 | 待执行 | 必需节点、pinctrl/供电与驱动配套报告 |
-| 4 | 接入 mainline618，消费 M0 的精确内核/U-Boot/rkbin 输入 | 待执行 | 配置导出、自有来源、专属补丁/包空间与 A7 DTB 路径 |
+| 1 | 接入 mainline618，消费 M0 的精确内核/U-Boot/rkbin 输入 | 待执行 | BOARD Hook/BRANCH 选择、配置导出、自有来源与补丁/包空间 |
+| 2 | 固定普通 6.18 配置与启动依赖 | 待执行 | PWM v4、MOTORCOMM_PHY、RK806/I2C、存储/USB、cpufreq/thermal，根文件系统与 initramfs 驱动配套 |
+| 3 | 对齐 UART0 与 A7 引导路径，隔离 vendor 扩展及 profile | 待执行 | ttyS0/getty、BOOTDIR/DTB、旧多媒体/相机/AIC8800 服务及 EXTRAWIFI |
+| 4 | 导出配置并回归原 A1/CM5 vendor | 待执行 | 最终配置和来源正确，原板行为/命名空间保留，进入 M3 包构建 |
 
 后续依 M3–M6 推进。M4 的仓库/工具准备可提前，版本元包在 M3 包身份确定后冻结。
 
@@ -76,7 +82,7 @@ revision 已固定，输入/资料/历史证据保存为 `921e83205`。2026-12-0
 
 | 项目 | 当前情况 | 处理路径 | 影响阶段 |
 | --- | --- | --- | --- |
-| PWM/风扇与温控 | 旧 DTS 标签与上游 SoC 描述有差异；此前删减风扇的 DTB 仅用于诊断 | 审查控制器驱动/binding、极性频率和 cooling 关系，补齐可追溯修改 | M1、M5、H1 |
+| PWM/风扇与温控 | M1 已补连续 PWM v4、binding 与 cooling；实际风扇电路/供电未知，驱动解绑不保证保持输出 | M2 配置内建所需驱动；H1 验证波形、起转/失效状态和温控，保留所有保护 | M2、M5、H1 |
 | 串口与引导文件 | 新路线的家族默认控制台及 BOOTDIR 需核对 | 统一接线、aliases/stdout-path、SERIALCON/getty 和 DTB 加载路径 | M1、M2、M5 |
 | vendor 扩展/服务 | 无 GUI 设置仍会继承板级多媒体/相机/AIC8800 行为 | 按路线处理扩展、自动加载、蓝牙服务、EXTRAWIFI 和 profile | M2、M4 |
 | 包输入缺失 | 外部来源和候选客户端/元包尚未准备 | 按三仓职责取得、固定并验证精确本地包集 | M4、M5 |
@@ -103,6 +109,7 @@ revision 已固定，输入/资料/历史证据保存为 `921e83205`。2026-12-0
 | --- | --- | --- |
 | 自有内核 Git 基线 | PASS | 上述 6.18.66 精确提交；跟踪 origin 同名开发分支 |
 | 计划、工程政策和 CM5 source gate | PASS（文档/静态） | [计划记录](change-records/CR-2026-12-04-linux618-prehardware-plan.md)及本轮跟踪文档记录 |
+| M1 板级 DTB 与相关驱动局部编译 | PASS（软件） | 175216 字节，SHA-256 `47ca468b639ab61b303cb6cb2b38ef0c1605932174c50cc5953a014a9e7c99c8`；独立 schema/契约与四对象通过 |
 | 6.18 内核/DTB/headers DEB | NOT-RUN | 后续记录包名、版本、架构、kernel release、大小和 SHA-256 |
 | headers 安装与外部模块编译 | NOT-RUN | 后续记录 arm64 安装日志、模块构建与 vermagic |
 | 6.18 PREHW-01 镜像 | NOT-RUN | 后续记录路径、大小、SHA-256、UUID 和镜像检查报告 |
@@ -133,3 +140,5 @@ revision 已固定，输入/资料/历史证据保存为 `921e83205`。2026-12-0
 | 2026-12-04 | Codex | 完成 M0：A7 源码复验/本地提交、参考输入纳管、引导固件/工具链/revision 锁定和旧制品归档；提醒 Git 不覆盖的本机及制品状态 | M0 已完成；下一步 M1 板级移植 | [M0 报告](cm5-a7-618-m0-baseline.md)、[执行记录](change-records/CR-2026-12-04-m0-baseline-freeze.md) |
 | 2026-12-05 | 主 Agent | 复核后更正此前完成结论：资料/证据未提交，报告宣称的源码归档缺失；修正 PDF binary 属性，源码门禁通过；开始独立制品复核和 M0 收尾 | M0 收尾，M1 待开始 | [收尾记录](change-records/CR-2026-12-05-m0-closeout.md) |
 | 2026-12-05 | 主 Agent、测试角色 | 保存 M0 输入提交 `921e83205`，184 项独立复核通过；补齐 ArmBianOS bundle、两份源码 tar 和复核原始归档；独立恢复、清单/抽样字节及 gzip 检查通过 | M0 已完成；下一步创建实现分支并进入 M1 | [收尾清单](evidence/cm5-a7-618-m0-closeout-2026-12-05.json) |
+| 2026-12-05 | 主 Agent | M0 收尾提交 `df2ab82e1` 后创建 `bsp/cm5-a7-mainline618`，派发硬件映射、板级实现与测试准备；Git 与主状态由主 Agent 独占维护 | M1 进行中，M2–M6 未开始 | BSP-0005，硬件/源码/测试独立报告完成后汇总 |
+| 2026-12-05 | 主 Agent、硬件/嵌入式/测试角色 | 完成 M1 实现 `fd68764f9`；落实 UART0、RK806、S3 eMMC、YT8521S 和 A7 参考外设；独立 DTB/schema、12 契约、5 拒绝用例、四对象与隔离门禁通过 | M1 软件验收完成，M2 待开始；全部实板项目 NOT-RUN | [M1 验证摘要](evidence/cm5-a7-618-m1-validation-2026-12-05.json) |

@@ -1,0 +1,254 @@
+{
+  "task": "BSP-0005",
+  "milestone": "M1",
+  "verified_at": "2026-12-05T22:48:04.149493+08:00",
+  "software_status": "PASS",
+  "hardware_status": "NOT_RUN",
+  "kernel_commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+  "armbian_baseline": "df2ab82e153b88446586bfbdd0a93ab81e454e46",
+  "input_manifest": [
+    {
+      "path": ".gitattributes",
+      "bytes": 204,
+      "sha256": "9bdbabaf329c4420cf042ad31fdc871ea6b521d4db278e21fe282c7a736a81a3"
+    },
+    {
+      "path": "0000.patching_config.yaml",
+      "bytes": 322,
+      "sha256": "29154e227001c9fd751bdc6c9e6e0bd1dbab5385bba666723ee88408337b5fe7"
+    },
+    {
+      "path": "0001-pwm-add-rk3576-v4-continuous-output.patch",
+      "bytes": 11102,
+      "sha256": "7ff58efb782dda4d71c319157197a57b576452b91176ec0f221ac3bb801e9a03"
+    },
+    {
+      "path": "0002-dt-bindings-add-cm5-a7-board.patch",
+      "bytes": 1424,
+      "sha256": "2b17633683a4d6d6b1b3c1421b2805b9c6dafddee4280c0d1412e4c37a7dd5a0"
+    },
+    {
+      "path": "dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi",
+      "bytes": 4073,
+      "sha256": "6e664eda1757eaee1b6ff3e929982b60e7ff4609ba7682bcd0ab338062b81997"
+    },
+    {
+      "path": "dt/rk3576-100ask-a1-cm5.dtsi",
+      "bytes": 10428,
+      "sha256": "abdf20c88f63010eb3e4c6c597ba6b42dcf58c2af29637689f6d1aa131036761"
+    },
+    {
+      "path": "dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts",
+      "bytes": 365,
+      "sha256": "088b9c16aeaeb0ccf966be1be4ac135c204770986dea026ed4a249adc44ecf8d"
+    }
+  ],
+  "dtb": {
+    "path": "output/bsp-0005/m1-validation/run-02/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dtb",
+    "bytes": 175216,
+    "sha256": "47ca468b639ab61b303cb6cb2b38ef0c1605932174c50cc5953a014a9e7c99c8"
+  },
+  "property_checks": [
+    {
+      "check": "board-identity",
+      "status": "PASS",
+      "detail": "DShanPi A1 CM5 with NewBeePi A7 carrier"
+    },
+    {
+      "check": "console-uart0-m0",
+      "status": "PASS",
+      "detail": "serial0:1500000n8"
+    },
+    {
+      "check": "stable-aliases",
+      "status": "PASS",
+      "detail": "SD/eMMC and GMAC numbering follows the hardware handoff"
+    },
+    {
+      "check": "pmic-i2c1-m0-irq",
+      "status": "PASS",
+      "detail": "/soc/i2c@2ac40000/pmic@23"
+    },
+    {
+      "check": "cpu-supply-opp-ranges",
+      "status": "PASS",
+      "detail": "All CPU supplies resolve and cover the described OPP voltages"
+    },
+    {
+      "check": "storage-supplies-detect",
+      "status": "PASS",
+      "detail": "4-bit SD and 8-bit eMMC, supply graph and native detect/power are preserved"
+    },
+    {
+      "check": "gmac0-phy-wiring",
+      "status": "PASS",
+      "detail": "/soc/ethernet@2a220000/mdio/ethernet-phy@0; carrier connection from reference DTS"
+    },
+    {
+      "check": "gmac1-phy-wiring",
+      "status": "PASS",
+      "detail": "/soc/ethernet@2a230000/mdio/ethernet-phy@0; on-module YT8521S"
+    },
+    {
+      "check": "usb-vbus-resource-exclusion",
+      "status": "PASS",
+      "detail": "USB0 VBUS mapping and COMBPHY1 resource exclusion match the handoff"
+    },
+    {
+      "check": "fan-pwm-v4",
+      "status": "PASS",
+      "detail": "/soc/pwm@2ade3000; reference waveform and supply behavior require H1 measurement"
+    },
+    {
+      "check": "thermal-protection",
+      "status": "PASS",
+      "detail": "CPU 40/60 C fan maps, all CPU passive cooling and six upstream critical trips are present"
+    },
+    {
+      "check": "required-driver-config",
+      "status": "PASS",
+      "detail": "Required static driver selections enabled; module availability/initramfs remain M3/M5 checks"
+    }
+  ],
+  "rejection_checks": [
+    {
+      "case": "disabled-fan",
+      "status": "PASS",
+      "rejected_check": "fan-pwm-v4",
+      "checker_exit_code": 1
+    },
+    {
+      "case": "lost-package-critical",
+      "status": "PASS",
+      "rejected_check": "thermal-protection",
+      "checker_exit_code": 1
+    },
+    {
+      "case": "emmc-wrong-s0-supply",
+      "status": "PASS",
+      "rejected_check": "storage-supplies-detect",
+      "checker_exit_code": 1
+    },
+    {
+      "case": "usb-phy-irq-conflict",
+      "status": "PASS",
+      "rejected_check": "usb-vbus-resource-exclusion",
+      "checker_exit_code": 1
+    },
+    {
+      "case": "missing-pwm-driver",
+      "status": "PASS",
+      "rejected_check": "required-driver-config",
+      "checker_exit_code": 1
+    }
+  ],
+  "baseline_dtc_warnings": [
+    "(interrupt_provider): /pinctrl/gpio@27320000: Missing #address-cells in interrupt provider",
+    "(interrupt_provider): /pinctrl/gpio@2ae10000: Missing #address-cells in interrupt provider",
+    "(interrupt_provider): /pinctrl/gpio@2ae20000: Missing #address-cells in interrupt provider",
+    "(interrupt_provider): /pinctrl/gpio@2ae30000: Missing #address-cells in interrupt provider",
+    "(interrupt_provider): /pinctrl/gpio@2ae40000: Missing #address-cells in interrupt provider"
+  ],
+  "target_dtc_warnings": [
+    "(interrupt_provider): /pinctrl/gpio@27320000: Missing #address-cells in interrupt provider",
+    "(interrupt_provider): /pinctrl/gpio@2ae10000: Missing #address-cells in interrupt provider",
+    "(interrupt_provider): /pinctrl/gpio@2ae20000: Missing #address-cells in interrupt provider",
+    "(interrupt_provider): /pinctrl/gpio@2ae30000: Missing #address-cells in interrupt provider",
+    "(interrupt_provider): /pinctrl/gpio@2ae40000: Missing #address-cells in interrupt provider"
+  ],
+  "new_dtc_warnings": [],
+  "schema_diagnostics": [],
+  "compiled_outputs": [
+    {
+      "path": "output/bsp-0005/m1-validation/run-02/build/.config",
+      "bytes": 314887,
+      "sha256": "cacedb6b137d920880dde0418d95b6cfc8a0a647944c5d559fe00af6f6722b63"
+    },
+    {
+      "path": "output/bsp-0005/m1-validation/run-02/build/drivers/pwm/pwm-rockchip-v4.o",
+      "bytes": 33584,
+      "sha256": "9753e9300762aa0f47ef9789c5d30d3b0e8675811dad129dbfe36de818ce10f2"
+    },
+    {
+      "path": "output/bsp-0005/m1-validation/run-02/build/drivers/pwm/pwm-rockchip.o",
+      "bytes": 39808,
+      "sha256": "aad0e8315b8cde6afff236fbf1580da89776031ad19b7f315dd94ef122ec4e76"
+    },
+    {
+      "path": "output/bsp-0005/m1-validation/run-02/build/drivers/hwmon/pwm-fan.o",
+      "bytes": 64864,
+      "sha256": "4156bc33a28bbdb0de48f74857a17f882acdbdfee853f795961597a4c2cb4ae8"
+    },
+    {
+      "path": "output/bsp-0005/m1-validation/run-02/build/drivers/thermal/rockchip_thermal.o",
+      "bytes": 95024,
+      "sha256": "e5f395ed37fd3dabe5cdf1a9a094eb418e3510db33c29e46289cd8bd79c8f514"
+    }
+  ],
+  "command_records": [
+    {
+      "path": "output/bsp-0005/m1-validation/run-02/results.json",
+      "bytes": 11117,
+      "sha256": "022aeb48e2e3008f307048fe32bf057ad03039269affce1d7d22517c9a9babb1"
+    },
+    {
+      "path": "output/bsp-0005/m1-validation/run-02/compile-results.json",
+      "bytes": 4978,
+      "sha256": "102716184f2bf78b5eb690b93510461e2e555fce3533269a9c763b449ecef8f6"
+    },
+    {
+      "path": "output/bsp-0005/m1-validation/run-02/source-whitespace-results.json",
+      "bytes": 8906,
+      "sha256": "5d3ceb394669740fa7d9412452964d1fb6fb0c52b8ba80ca91683d06e40e4ac7"
+    },
+    {
+      "path": "output/bsp-0005/m1-validation/run-02/final-properties.json",
+      "bytes": 2261,
+      "sha256": "df228b4dcffa8e2044d7edcc7094ef6f1fb4b15fb7e0369919f580dc2a94f827"
+    },
+    {
+      "path": "output/bsp-0005/m1-validation/run-02/rejection-checks/results.json",
+      "bytes": 5572,
+      "sha256": "556db71163b41bac25f42efaba72a87e56617a88a654205617ad4a6127794e3a"
+    }
+  ],
+  "checker": {
+    "path": "tools/check-cm5-mainline618-dtb.py",
+    "bytes": 19628,
+    "sha256": "b413d3c91da8795cf040144fa4f0b03ea92d7ba0797fcdd76e3e994c69b20198"
+  },
+  "hardware_report": {
+    "path": "docs/hardware/cm5-a7-mainline618-mapping.md",
+    "bytes": 19589,
+    "sha256": "13519068a6179fadd0e83925bbaa12d847ee70e55f7a788dc40b8b4abea7b67d"
+  },
+  "limitations": [
+    "M2 route and production kernel config are not implemented or verified here.",
+    "No full kernel, headers package, rootfs or image build.",
+    "No electrical or physical-board validation."
+  ],
+  "armbian_implementation_commit": "fd68764f98aaad538839ff97295a4cd6b4a5e30d",
+  "source_whitespace": {
+    "status": "PASS",
+    "patch_check_exit_codes": [
+      0,
+      0
+    ],
+    "new_source_check_exit_codes": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "no_index_exit_code_interpretation": "git diff --no-index implies --exit-code; exit1 reports the deliberate /dev/null-versus-new-file difference. All new-source commands emitted no whitespace diagnostics, and direct source line checks also passed."
+  },
+  "evidence_archive": {
+    "path": "output/bsp-0005/m1-evidence-fd68764f9.tar.gz",
+    "bytes": 3078726,
+    "sha256": "b6be95b0b34bf8d17c33490454f274298354c80b62e328bf06d6388b78218074",
+    "file_count": 142,
+    "manifest_and_source_identity_check": "PASS",
+    "contents": "Executed scripts, baseline/final result records and logs, schemas, final DTB/config/four objects, rejected inputs, development evidence, exact source layer and reports; excludes generated kernel trees."
+  }
+}

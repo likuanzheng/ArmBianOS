@@ -55,3 +55,10 @@ M0 输入冻结见 [基线报告](cm5-a7-618-m0-baseline.md) 和
 [机器可读锁定](evidence/cm5-a7-618-m0-input-lock-2026-12-04.json)。旧镜像与 DEB 归档在
 `output/baselines/CM5-A7-618-PREHW-01/m0/`，该目录被 Git 忽略，需单独保留。
 后续实现分支使用 `bsp/cm5-a7-mainline618`，M1 从实际 6.18.66 的最小板级层开始。
+
+2026-12-05 已完成 M0 收尾 `df2ab82e1` 和 M1 实现 `fd68764f9`。
+M1 [移植说明](cm5-a7-mainline618-port.md)、[硬件映射](hardware/cm5-a7-mainline618-mapping.md)和
+[独立验证](testing/cm5-a7-mainline618-validation.md)记录正式板级层、PWM v4 及软件验收。
+当前接续 M2：消费 M0 精确 kernel/U-Boot/rkbin，接入 mainline618 的 Hook/配置/DTB，
+统一 ttyS0 启动链，隔离 vendor 扩展/profile，并核对 MOTORCOMM_PHY、PWM v4 与必要电源/存储
+驱动的内建或模块配套。完整内核/headers/DEB、镜像和实板功能均未随 M1 完成。

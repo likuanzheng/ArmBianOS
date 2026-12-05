@@ -10,6 +10,10 @@
 | `cm5/cm5-schematic.pdf` | `DShanPi-CM5原理图.pdf` | `5207e2d92887658c6b813e96cd271209887850d5a5f807613ba0efd157f64236` |
 | `cm5/cm5-datasheet.pdf` | `RP-008180-DS-7-cm5-datasheet.pdf` | `80070fefd8db6e8abc6e146c8b7b5fb318ba129cc1e28826936d547fde79c863` |
 
+2026-12-05 识别：cm5-datasheet.pdf 的内容属于 Raspberry Pi Compute Module 5，不能作为
+DShanPi/RK3576 核心板电气规格。DShanPi 电路依据使用 cm5-schematic.pdf；树莓派资料仅作为
+连接器编号及兼容目标的参考，不能据此推断 DShanPi 电源、接口电平或芯片实现。
+
 6.1 DTS 使用固定 mtime 的 gzip 保存原始字节，包括原文件的空白；解压后的哈希如上。
 6.18 DTS 和两份 PDF 与原文件逐字节相同。未导入 Windows Zone.Identifier 元数据。
 参考 DTS 带原始 SPDX/Copyright，PDF 保留原样；来源为用户提供的本地资料，未核实

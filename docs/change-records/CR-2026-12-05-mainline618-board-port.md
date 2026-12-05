@@ -59,16 +59,19 @@ flowchart TD
 | --- | --- | --- | --- |
 | baseline | M0 的身份、源码归档和门禁 | PASS | 输入 `921e83205`、收尾 `df2ab82e1`，见 M0 补充清单 |
 | hardware-review | CM5 图纸和 A7 参考连接映射 | PASS | [硬件矩阵](../hardware/cm5-a7-mainline618-mapping.md)核对 PMIC、串口、S3 eMMC、YT8521S、SD 反相及 PWM 引出；A7 外部电路仍明确待测 |
-| build/schema | 两个补丁独立重放、CPP/DTC、目标 DTB/schema 与驱动匹配 | PASS | 独立 run-02 的 DTB 与开发结果一致：175216 字节，SHA-256 `47ca468b639ab61b303cb6cb2b38ef0c1605932174c50cc5953a014a9e7c99c8`；11 组契约、dt-doc、全量/定向 schema 通过，无 schema 诊断；仅 5 条基线已存在的 GPIO DTC 告警 |
+| build/schema | 两个补丁独立重放、CPP/DTC、目标 DTB/schema 与驱动匹配 | PASS | 独立 run-02 的 DTB 与开发结果一致：175216 字节，SHA-256 `47ca468b639ab61b303cb6cb2b38ef0c1605932174c50cc5953a014a9e7c99c8`；12 组属性/配置契约、dt-doc、全量/定向 schema 通过，无 schema 诊断；仅 5 条基线已存在的 GPIO DTC 告警 |
 | compile | `make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- ... W=1` 编译新旧 PWM、pwm-fan 与 rockchip_thermal 四对象 | PASS | 独立测试所需配置契约和对象交叉编译通过，编译 stderr 为空；不代表完整 Image/modules/DEB 已构建 |
 | style-review | 固定内核 checkpatch 对新 PWM 补丁检查 | FAIL | 退出码 1，0 errors/4 warnings：提交描述行宽、MAINTAINERS 核对、驱动与 binding 补丁拆分提示；本地移植保留此结果，不宣称上游风格验收通过 |
-| negative | 错误板型、disabled fan、丢 critical、eMMC S0、GPIO 冲突及缺驱动配置的拒绝检查 | NOT-RUN | 测试角色正在收紧直接 S3 供电检查并汇总最终拒绝用例结果 |
+| negative | 错误板型、disabled fan、丢 critical、eMMC S0、GPIO 冲突及缺驱动配置的拒绝检查 | PASS | 上游 Sige5 作为错误板型被拒绝；五项定向失败输入均被对应检查项拒绝，正确 DTB 字节保持不变；eMMC 检查已收紧为直接 S3 引用 |
 | static | 政策、source gate、G14、hygiene 与空白 | PASS | 暂存正式输入后 source gate、14 份 G14、Git index hygiene 和 cached whitespace 全部退出 0；原 A1 四路径一致，应用后源码空白由独立测试通过 |
 | build/hardware | 完整内核/headers/镜像及实板功能 | NOT-RUN | 本轮 M1 不交付完整镜像，当前无设备 |
 
 ## 未完成项
 
-板级源码和编译/schema 已完成，最终拒绝用例和提交门禁进行中。
+M1 软件验收已完成，实现提交为 `fd68764f98aaad538839ff97295a4cd6b4a5e30d`。
+硬件矩阵、[独立测试报告](../testing/cm5-a7-mainline618-validation.md)与小型证据随证据提交保存。
+[机器摘要](../evidence/cm5-a7-618-m1-validation-2026-12-05.json)关联实现提交、全部七份输入和制品哈希，
+并记录原始脚本/日志/schema/DTB/配置/四对象的142文件归档，归档内输入清单及哈希复核通过。
 PWM 首版只支持连续输出，时钟在驱动生命周期常开，非默认固件时钟/运行模式会拒绝接管；
 解绑或 probe 失败不能保证风扇持续输出。细节见[移植说明](../cm5-a7-mainline618-port.md)。
 M1 软件验收后按 M2 接入构建，M3–M6 和 H1 分别完成包、镜像及实板验证。
