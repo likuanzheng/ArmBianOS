@@ -35,3 +35,23 @@ git diff --check
 新增内核/headers 内容必须提高发行版本，验证干净安装、外部模块 ABI 和匹配实板。
 镜像自动 GitHub Release 流水线、各板完整硬件验收与新版 headers 发布仍分别追踪，
 本次 main 合并和源码检查不替代这些验收。
+
+## CM5/A7 的 6.18 硬件前候选
+
+2026-12-04 的 [PREHW-01 工作计划](rk3576-linux618-prehardware-plan.md) 固定首版目标为
+自有 `likuanzheng/linux-6.18` 来源、普通 Linux 6.18.66 和 Noble CLI。
+开发分支 `work/cm5-a7-618` 已跟踪自有 origin，同步提交为
+`2c7bb1d0212c23234a9f85123eb7a36eecc76776`。
+来源核对完成；`mainline618` 构建路线、板级层、headers/包集与镜像仍待实施。
+计划按 M0–M6 形成内部候选，硬件到货后进入 H1，再分别适配 EVL 和 Jailhouse。
+NPU 和 AI 不进入本轮验收范围，原 A1 与 CM5 vendor 路线继续保留。
+
+动态进度维护源为 [work-plan-status.md](work-plan-status.md)，根目录
+`10-DShanPi/work-plan-status.md` 保留链接重定位后的同步副本。
+接续任务前读取该表，阶段开始、完成、失败/中断和交接时同步状态、证据与下一步。
+详细方案由 PREHW-01 计划维护，执行记录引用所属仓库的 G14 文件。
+
+M0 输入冻结见 [基线报告](cm5-a7-618-m0-baseline.md) 和
+[机器可读锁定](evidence/cm5-a7-618-m0-input-lock-2026-12-04.json)。旧镜像与 DEB 归档在
+`output/baselines/CM5-A7-618-PREHW-01/m0/`，该目录被 Git 忽略，需单独保留。
+后续实现分支使用 `bsp/cm5-a7-mainline618`，M1 从实际 6.18.66 的最小板级层开始。

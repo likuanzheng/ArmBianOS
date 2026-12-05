@@ -1,0 +1,56 @@
+{
+  "requirement": "REQ-CM5-RT618-006",
+  "collected_at_utc": "2026-12-04T06:21:01+00:00",
+  "repository": "/home/lk/10-DShanPi/linux-6.18",
+  "git_version": "git version 2.34.1",
+  "current_branch": "work/cm5-a7-618",
+  "refs": {
+    "HEAD": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+    "source/linux-6.18.y": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+    "upstream/linux-6.18.y": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+    "master": "fe6ff8d5d675c01793b9f051d16055dd4aa75244",
+    "origin/master": "fe6ff8d5d675c01793b9f051d16055dd4aa75244"
+  },
+  "remotes": {
+    "origin": {
+      "url": "https://github.com/likuanzheng/linux-6.18.git",
+      "fetch_refspecs": [
+        "+refs/heads/*:refs/remotes/origin/*"
+      ]
+    },
+    "upstream": {
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
+      "fetch_refspecs": [
+        "+refs/heads/linux-6.18.y:refs/remotes/upstream/linux-6.18.y"
+      ]
+    }
+  },
+  "source_tracking": "upstream/linux-6.18.y",
+  "development_branch_tracking": null,
+  "default_push_remote": "origin",
+  "push_default": "current",
+  "makefile_version": {
+    "VERSION": "6",
+    "PATCHLEVEL": "18",
+    "SUBLEVEL": "66",
+    "EXTRAVERSION": ""
+  },
+  "makefile_sha256": "989af1c84b8f023575013ed4af841096beb3299db2365fa0859e0de22f9f9e9f",
+  "tracked_files": 91273,
+  "worktree_clean": true,
+  "shallow": false,
+  "alternates_exists": false,
+  "ahead_behind_upstream": [
+    0,
+    0
+  ],
+  "validation": {
+    "refs_and_makefile": "PASS",
+    "checkout_status": "PASS",
+    "remote_upstream_ls_remote": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+    "object_connectivity": "PASS",
+    "remote_write": "NOT-RUN",
+    "kernel_build": "NOT-RUN",
+    "hardware": "NOT-RUN"
+  }
+}

@@ -1,0 +1,996 @@
+{
+  "schema_version": 1,
+  "requirement": "REQ-CM5-RT618-009",
+  "frozen_at_utc": "2026-12-04T09:54:34+00:00",
+  "candidate": "CM5-A7-618-PREHW-01",
+  "scope": "M0 source contract; mainline618 route and lock enforcement will be implemented in M2.",
+  "candidate_parameters": {
+    "BOARD": "dshanpi-a1-cm5",
+    "CM5_CARRIER": "newbeepi-a7",
+    "BRANCH": "mainline618",
+    "RELEASE": "noble",
+    "ARCH": "arm64",
+    "BUILD_DESKTOP": "no",
+    "BUILD_MINIMAL": "no",
+    "PREFER_DOCKER": "no",
+    "KERNEL_CONFIGURE": "no",
+    "REVISION": "25.11.0-trunk+rt618.prehw.1",
+    "KERNELSOURCE": "https://github.com/likuanzheng/linux-6.18.git",
+    "KERNELBRANCH": "commit:2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+    "KERNEL_MAJOR_MINOR": "6.18",
+    "LINUXFAMILY": "rk3576-dshanpi-a1-cm5",
+    "LINUXCONFIG": "linux-rk3576-dshanpi-a1-cm5-mainline618",
+    "KERNELPATCHDIR": "rk3576-dshanpi-a1-cm5-mainline-6.18",
+    "SKIP_EXTERNAL_TOOLCHAINS": "yes",
+    "KERNEL_COMPILER": "aarch64-linux-gnu-",
+    "UBOOT_COMPILER": "aarch64-linux-gnu-",
+    "KERNEL_BTF": "yes"
+  },
+  "git_sources": {
+    "linux": {
+      "url": "https://github.com/likuanzheng/linux-6.18.git",
+      "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+      "version": "6.18.66",
+      "development_branch": "work/cm5-a7-618",
+      "tracking": "origin/work/cm5-a7-618",
+      "worktree_clean": true,
+      "remote_ref_verified": true
+    },
+    "uboot": {
+      "url": "https://github.com/radxa/u-boot.git",
+      "commit": "39cd993e5d6296635438e84f4576b3a9bf76f86e",
+      "upstream_branch_at_freeze": "next-dev-v2024.10",
+      "makefile_version": "2017.09",
+      "remote_ref_verified": true,
+      "patch_directory": "patch/u-boot/legacy/u-boot-radxa-rk35xx",
+      "board_patch_subdir": "board_dshanpi-a1-cm5",
+      "defconfig": "dshanpi-a1-rk3576_defconfig",
+      "control_dt": "rk3576-100ask-dshanpi-a1-cm5",
+      "early_linux_dtb": "/boot/dtb/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dtb",
+      "generated_config_observation": {
+        "path": "output/baselines/CM5-A7-618-PREHW-01/m0/uboot-a7-generated.config",
+        "sha256": "332fb2345b64f155f1d2ebc71d57a4c4b9034bce3d2df6f87834df7058b20a20",
+        "reproduction": "CM5 board hook applied to tracked shared defconfig; generated file is evidence only."
+      }
+    },
+    "rkbin": {
+      "url": "https://github.com/armbian/rkbin.git",
+      "commit": "98f106532c684c1741c10d027566bfd3662a4698",
+      "branch_at_freeze": "master",
+      "remote_ref_verified": true,
+      "files": [
+        {
+          "repository_path": "rk35/rk3576_ddr_lp4_2112MHz_lp5_2736MHz_v1.09.bin",
+          "bytes": 75936,
+          "sha256": "79bdf7eb259274eec83ea2f6330214b0c0035255bc5563746871f6f8ce7cf089"
+        },
+        {
+          "repository_path": "rk35/rk3576_bl31_v1.20.elf",
+          "bytes": 283496,
+          "sha256": "34f875f6cc4fd2a633e08dcbe9f4f031ddf95a1bf6d5eaeb7621ac750d997cac"
+        },
+        {
+          "repository_path": "rk35/rk3576_bl32_v1.06.bin",
+          "bytes": 440656,
+          "sha256": "4f2fb58a31041d25e2a69e80e546128b56619a050aff29ac87311831a6e3cb87"
+        },
+        {
+          "repository_path": "tools/loaderimage",
+          "bytes": 30756,
+          "sha256": "bcb8cb9e1b4d21289b9c00897940926410f2dbaa6a73d696051e801db1679a53"
+        },
+        {
+          "repository_path": "tools/trust_merger",
+          "bytes": 53474,
+          "sha256": "30fdf4aa715b1bedb8d0e0a84c6024366c4f655b934ef514166be7380ad483f1"
+        },
+        {
+          "repository_path": "tools/boot_merger",
+          "bytes": 2563608,
+          "sha256": "30c5ae87038b77117fa27fb4c39d697e835492386f96f9553f57f343cee9f4dc"
+        }
+      ],
+      "pinning_note": "Current extension accepts a branch variable only; M2 must consume this commit through a CM5-specific hook or source-ref support before fetching."
+    },
+    "armbian_baseline": {
+      "parent": "5a8a000b98b6783a3fc6dabf9ce9d2845395c779",
+      "a7_implementation_commit": "22418c43e45cb040990a98d1cc40324053b7499e",
+      "collector_commit": "61be4261d6d059e702c08b4f8abccd246a1a44e9",
+      "implementation_branch_planned": "bsp/cm5-a7-mainline618",
+      "local_only": true
+    }
+  },
+  "source_file_manifest": [
+    {
+      "path": "config/boards/dshanpi-a1-cm5.csc",
+      "bytes": 7079,
+      "sha256": "8e1a2c2e76b8285edbe91b62f089fcce1e6ce670fae2d6b0454c0bdce44bb05f"
+    },
+    {
+      "path": "config/kernel/linux-rk35xx-vendor.config",
+      "bytes": 66208,
+      "sha256": "59bcccdb1e4ca37812fd166f93be84b6c6d8e6e22fe57b73ed2770b4db6276d9"
+    },
+    {
+      "path": "config/sources/arm64.conf",
+      "bytes": 2393,
+      "sha256": "4f1d5a1c78323bb989f87ea28adda999df919261008b93c03d8777c7bb9834f3"
+    },
+    {
+      "path": "config/sources/common.conf",
+      "bytes": 9272,
+      "sha256": "a4a610d254c82c2178f833316ed08c168322e9ac07757d833fc7b91e1a22f1a0"
+    },
+    {
+      "path": "config/sources/families/include/rockchip64_common.inc",
+      "bytes": 17772,
+      "sha256": "87eb7a5b70952af0f5d83da33052671ab3a6921971831efe6f6d5a1fa0f2fe44"
+    },
+    {
+      "path": "config/sources/families/rk35xx.conf",
+      "bytes": 1590,
+      "sha256": "8b53a0675b371e2f0348d24f65f95efdbacf467da9a45fe6a8138696f884aa10"
+    },
+    {
+      "path": "extensions/rkbin-tools.sh",
+      "bytes": 807,
+      "sha256": "dfa7b78bdb6c9fce047c5cf270d18bc8b1cb261171314e9a8623912fb3d33718"
+    },
+    {
+      "path": "lib/functions/compilation/kernel-make.sh",
+      "bytes": 5815,
+      "sha256": "277b2c02d7bacc8dcd41290c55a9699c9698f5534e708f3e19712b2959b7f02a"
+    },
+    {
+      "path": "lib/functions/compilation/utils-compilation.sh",
+      "bytes": 5764,
+      "sha256": "7d5c2674943027a8e0abe606ffd5a9167754971eba4f4d988d49b4c0d2a16e2c"
+    },
+    {
+      "path": "patch/kernel/rk3576-dshanpi-a1-cm5-vendor-6.1/010-add-dshanpi-a1-cm5-pcie1-overlay.patch",
+      "bytes": 2213,
+      "sha256": "a33f827981c33730f4f67581fbec1dec88e61c97432b24a9251e3ba1a8d21e4a"
+    },
+    {
+      "path": "patch/kernel/rk3576-dshanpi-a1-cm5-vendor-6.1/dt/rk3576-100ask-a1-cm5-1024-768-mipi.dtsi",
+      "bytes": 3626,
+      "sha256": "9a326107f00d1cb9c511fe65c7011267c0f753ae3eaa9a306bf8dac88b7ed7a4"
+    },
+    {
+      "path": "patch/kernel/rk3576-dshanpi-a1-cm5-vendor-6.1/dt/rk3576-100ask-a1-cm5-base-v1.dtsi",
+      "bytes": 3722,
+      "sha256": "5fe7793bab8d110365d7819277c9ab7a02b189aac00df6770659335cf13356ac"
+    },
+    {
+      "path": "patch/kernel/rk3576-dshanpi-a1-cm5-vendor-6.1/dt/rk3576-100ask-a1-cm5-common.dtsi",
+      "bytes": 29751,
+      "sha256": "76cbf3c08d17c291c6d315e7ccad3199cd0d270de66549402c829a099f6461b1"
+    },
+    {
+      "path": "patch/kernel/rk3576-dshanpi-a1-cm5-vendor-6.1/dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi",
+      "bytes": 4633,
+      "sha256": "30a4a2c26c8b6031b90a3e3df153a059030a1958b660ed050d9182488b54d2e8"
+    },
+    {
+      "path": "patch/kernel/rk3576-dshanpi-a1-cm5-vendor-6.1/dt/rk3576-100ask-a1-cm5-ov13850-3cam.dtsi",
+      "bytes": 6998,
+      "sha256": "78c2f41696dd6dca576d22d9842d6fd60fac2b5c928f2b426cd468007d886492"
+    },
+    {
+      "path": "patch/kernel/rk3576-dshanpi-a1-cm5-vendor-6.1/dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts",
+      "bytes": 382,
+      "sha256": "e60754b1a00a180f6070f29fea717203db267044d45c629c1c5f733460e61391"
+    },
+    {
+      "path": "patch/kernel/rk3576-dshanpi-a1-cm5-vendor-6.1/dt/rk3576-100ask-dshanpi-a1-cm5.dts",
+      "bytes": 2389,
+      "sha256": "c83f1ef901b68d88f6e6b28e69140f12db880daecfebb75aef7e4fdb85cdc712"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/0000.patching_config.yaml",
+      "bytes": 289,
+      "sha256": "20b0e6df48d476dad0677f2f7d1f1ed63c0463eb3334302daa3dc793509e69d7"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/board_armsom-sige3/add-u-boot-pd-negotiation-support.patch",
+      "bytes": 1429,
+      "sha256": "15986713ff110caf4d156308b25480895270c6c471cdc7105845411093e60b7d"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/board_armsom-sige5/add-u-boot-pd-negotiation-support.patch",
+      "bytes": 1414,
+      "sha256": "e849d548cc38b834854310dfde9ab9848f78132fff75f0d9792750bd7e8dfde8"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/board_armsom-sige7/add-u-boot-pd-negotiation-support.patch",
+      "bytes": 1414,
+      "sha256": "51bffa6573d7182268bf4e85ab561ef53e962928244c7e58e96ec890f7ee12cb"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/board_dshanpi-a1-cm5/u-boot-add-dshanpi-a1-rk3576-dts.patch",
+      "bytes": 458,
+      "sha256": "fddef23623ddf11be6cd10720b4a4bcf8dea9ecc60aa4a75bae326aef7089aeb"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/board_dshanpi-a1/u-boot-add-dshanpi-a1-rk3576-dts.patch",
+      "bytes": 450,
+      "sha256": "d5a5b413fb51538f38d9bd6d5f93b2d23ea69cf653e510644544c752d397f077"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/board_firefly-itx-3588j/board-firefly-itx-3588j-config.patch",
+      "bytes": 747,
+      "sha256": "54676e955f91ab63341e4d1c0c74c4a5155ec4e565e8036662433a8b0850fc69"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/board_hinlink-h88k/uboot-hinlink-h88k-config.patch",
+      "bytes": 758,
+      "sha256": "139b02622687ed460a2b8251c520cb031e333675833bb0a8167e44e75d66166a"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/board_mekotronics-r58x-pro/5000-use-serial-as-base-for-MAC-address-find-serial-first-then-ethaddr-add-a-lot-of-debugging.patch",
+      "bytes": 6215,
+      "sha256": "c5b29ef56fea637eeb0e608c4154d28ea16d14b07dc8c727ecd593989bfa0669"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/board_mekotronics-r58x-pro/5001-boot_rkimg-don-t-try-rockchip_u2phy_vbus_detect-when-RECOVERY-button-pressed.patch",
+      "bytes": 1771,
+      "sha256": "c4fa87a2a119d35abbb7675c3172647113062f32c6d2464e8351495f02d6a9a9"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/board_mixtile-blade3/5000-Fixed-restart-issues-with-pd-adapter.patch",
+      "bytes": 27741,
+      "sha256": "600c17d276b619e851492b0ac129c3045ee6cc3f4e59a0a834b55426909295da"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/board_mixtile-blade3/5001-fix-power_delivery-driver-affects-adb-to-enter-loader-mode.patch",
+      "bytes": 925,
+      "sha256": "8751e37a5d36d93cd6f6c0d50cf5d96618b6fd5847f246bc6b309d51cbeabf0a"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/board_mixtile-blade3/5002-use-serial-as-base-for-MAC-address-find-serial-first-then-ethaddr-add-a-lot-of-debugging-adapted-for-Mixtile.patch",
+      "bytes": 6229,
+      "sha256": "ecf576667ee2a248281b0291fe3eb559de30720d125682750c62b9aea5570522"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/board_rock-3a/add-trust-ini.patch",
+      "bytes": 3939,
+      "sha256": "2b176c696bf3ae7b4e4709edbfa55a5fbda8802c6900845f271e0460680ea968"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/board_rock-5c/reopen_disabled_nodes.patch",
+      "bytes": 6111,
+      "sha256": "30f5a3b62be7926eca068069ce2e0ada2cfa180590ba8cad1ee37ea3dd0efe50"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/armsom-aim7-io-rk3588_defconfig",
+      "bytes": 5499,
+      "sha256": "538d03ca1780dccf6c8426b81575820d7950cd97c355641ed4d5299e8ff7f248"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/armsom-cm5-io-rk3576_defconfig",
+      "bytes": 5898,
+      "sha256": "864a2d7637ea6a39ffe348d2bc5ed66eafd7a14cc39136752008b584e98f468a"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/armsom-cm5-rpi-cm4-io-rk3576_defconfig",
+      "bytes": 5906,
+      "sha256": "5cec06d003632ef31983c6e54df5eceda3248fc9a6703f3995c691d9c56423d5"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/armsom-sige3-rk3568_defconfig",
+      "bytes": 5911,
+      "sha256": "7f4571954f5616df6824622b117d3666371475ad2384080cf98b713befae644d"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/armsom-sige5-rk3576_defconfig",
+      "bytes": 5965,
+      "sha256": "67e55f79eedf243f33fee0362221f4e521c59d308c6c68a00fa75cb3ce2a56d0"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/armsom-sige7-rk3588_defconfig",
+      "bytes": 5804,
+      "sha256": "815b6551babf5a5584299ebbd54ba8e65a6b85630793f6a1a1de4992dbe2293e"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/armsom-w3-rk3588_defconfig",
+      "bytes": 5551,
+      "sha256": "93d0f17854fad1d84ec496451f502af7dcf89ce8a1c23241ec1e4e56cb289e5b"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/blade3_defconfig",
+      "bytes": 6198,
+      "sha256": "78c6fb7ec4e3115612dcdb9a37ecaed67b2567e220bbb99a78e12c8ef21d41e7"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/blade3_sata_defconfig",
+      "bytes": 6228,
+      "sha256": "28ae6a57d88570ec3095584c3532774ef2f8896d872faf1d63d7ed72360d52f7"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/dshanpi-a1-rk3576_defconfig",
+      "bytes": 5975,
+      "sha256": "9b4bf56b98b0a4faf0d3f47e670b7405fda3505c2b09e319ac68d258fc2a1044"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/hinlink_rk3528_defconfig",
+      "bytes": 4962,
+      "sha256": "b0d10f66b41bffd900a7abd0e616c521c3528d6a00bd5763358ffc9554d882e9"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/imb3588_defconfig",
+      "bytes": 5629,
+      "sha256": "6b389a2c970bdc54d191622996e5af809d84197e957aa09815ac6894ced48096"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/mekotronics_r58-rk3588_defconfig",
+      "bytes": 6047,
+      "sha256": "79db6d5bfc4ee141b14b861c7fbd553e1a3a57357315c0f0f65c91f4290323cd"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/mekotronics_r58x-rk3588_defconfig",
+      "bytes": 6281,
+      "sha256": "081ded163eb866a97a612d03678d0c801f48f4d0d6c60319b9a5802e27cbdb33"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/mixtile-edge2-rk3568_defconfig",
+      "bytes": 5912,
+      "sha256": "38e5e125dc47b2d40c400bb1a10dd1e36656a241d63964a5e81dcdc0e9ff43b2"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/nanopc_t6_defconfig",
+      "bytes": 5635,
+      "sha256": "f5f08621be69b65a7213730f8a3d70e6e0cde472c3ec9cc43a38136bfa555fac"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/nanopi-m6-rk3588s_defconfig",
+      "bytes": 5752,
+      "sha256": "abf9abcf595b901e1c462f7f46fea4de6e22e9e97fd47ad1cf5dfd1895474083"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/nanopi-m6-spi-rk3588s_defconfig",
+      "bytes": 5778,
+      "sha256": "55a31ecd0f26321b1d1b478211d9c8a5072cb8830c1c5a24e07ca4e13f0b144d"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/nanopi-r6s-rk3588s_defconfig",
+      "bytes": 5555,
+      "sha256": "cfbd5315ef7094f4c93561577c76b7911d0257a54e40859f07fa477f199b6f64"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/orangepi-5-max-rk3588_defconfig",
+      "bytes": 6487,
+      "sha256": "bdf97ae671b3cad9572ff4cf2f439510cdb48f4b27b7a30846a3b14a08f49830"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/orangepi-5-plus-rk3588_defconfig",
+      "bytes": 6488,
+      "sha256": "fe1fe29d63b67b8353cac3c812a61d3f1607110e2ee445f59d2e1259d7b11523"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/orangepi-5-rk3588s_defconfig",
+      "bytes": 6451,
+      "sha256": "2f7aeb2c939fe39f758d607c64178567ff22f52ee1668c508f21fa21d04c5fd6"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/orangepi-5-sata-rk3588s_defconfig",
+      "bytes": 6456,
+      "sha256": "71410733c2d7a1be273a34f79c1e808f272d34b118c60a6deaff333b149005f5"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/orangepi-5-ultra-rk3588_defconfig",
+      "bytes": 5716,
+      "sha256": "e8c42312d478325117a98e5fdb8db3362ed4d8efbe17ec70a2e653b33f48e374"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/orangepi-5b-rk3588s_defconfig",
+      "bytes": 6452,
+      "sha256": "e4a766f04d322c57c27de4bde6005b2550974baf83650f81d50d9b54f943bbfc"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/radxa_e20c_rk3528_defconfig",
+      "bytes": 5123,
+      "sha256": "b4d98f786d0094be0442a528b55efd90e87f0370366ed099059bf686394127c1"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/retro-lite-cm5-rk3588s_defconfig",
+      "bytes": 5682,
+      "sha256": "09b31dbe135b8d501126786d962465651c10fdfb8b070022a91c56659c463a60"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/rk3588-cyber-aib_defconfig",
+      "bytes": 5539,
+      "sha256": "6b5a38419f2739a4af9e747c86715b768c4b166ec754db84d7b4ce3d509be332"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/roc-pc-rk3588s_defconfig",
+      "bytes": 5666,
+      "sha256": "7b0ab059dd77761f01986f097cada3a9fef7c99000dd381f250136839ee662e4"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/defconfig/yy3568-rk3568_defconfig",
+      "bytes": 5747,
+      "sha256": "5a7f45d61280c8b70c59dab9e8aba9e4d5a01564bcc7bb75b9fc2f7e31584381"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3528-hinlink-h28k.dts",
+      "bytes": 613,
+      "sha256": "358919b9be8e62a1f759bba952e23e9de4ff1aa45776e65b88ffb62f32c17966"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3568-armsom-sige3.dts",
+      "bytes": 12026,
+      "sha256": "5d477fc4c78b41153d1ad1f88aeebc021f7fa8a419ee3f10275f3a164c8d83ef"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3568-mixtile-edge2.dts",
+      "bytes": 14619,
+      "sha256": "1c3b32627a7c295c66996405ae79017811e2940e60a7433aef8f5580f8967a5a"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3568-yy3568.dts",
+      "bytes": 11182,
+      "sha256": "4e6e081e122888bff8760177c76e5de8900532088b8090a44b00f16a095f008f"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3576-armsom-cm5-io.dts",
+      "bytes": 291,
+      "sha256": "8b074c585f2bba953f999e53feb87cdd5f4630e702b1e725a003bdb070042f71"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3576-armsom-sige5.dts",
+      "bytes": 289,
+      "sha256": "d65214be7b13fb1330bcc1a7d732f9f42716ab88095686429d2f8b1023c5f9c0"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588-armsom-aim7-io.dts",
+      "bytes": 1169,
+      "sha256": "afc94ef926d3d5e437bc76c867155e90f6114e07e8009f6e01f653b8f49606cd"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588-armsom-sige7.dts",
+      "bytes": 3163,
+      "sha256": "1eb0b5681bb9cf9b2f6e07e295ccc6bbeb1901ecc4fca3ac80d11b2de8624bb3"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588-armsom-w3.dts",
+      "bytes": 1967,
+      "sha256": "a2f2dcfc5a6b8f2ddf67ca0af40baba5e31995aa22523c6aa3ed1ed47dff521f"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588-blade3-sata.dts",
+      "bytes": 381,
+      "sha256": "7666b69dab41a2a991579d042c4610e024e4d9a223ca69c6161bc147eef34070"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588-blade3.dts",
+      "bytes": 2466,
+      "sha256": "44a343278fbe5909821a94fe9c3c7548eb9786c9a3ae2b1b9b7f5de75d6ea511"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588-blueberry-edge-v12.dts",
+      "bytes": 3511,
+      "sha256": "a20459a15be2d47bbdf61b0119ce084311ae6b66cdcbe6cb6a40d2e39146594b"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588-cyber-aib.dts",
+      "bytes": 3981,
+      "sha256": "c84dcc86911438b384011a9b2ae1e1b89a31e34e37599f28c9f7006fbd7cbc70"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588-nanopc-t6.dts",
+      "bytes": 3238,
+      "sha256": "b99fcd387432a8bc750aa8f75dc07aab587235755334205a57f73a6ff5c774cf"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588-orangepi-5-max.dts",
+      "bytes": 4181,
+      "sha256": "8a8670604e0e044ec30ab8ea4ad1c530cc4a115e6f4a6af5e6af230870de5c83"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588-orangepi-5-plus.dts",
+      "bytes": 5458,
+      "sha256": "1fbba252f789641225f5a2465e632fcd50d5719dcb466ed39459bd76e68a094c"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588-orangepi-5-ultra.dts",
+      "bytes": 3717,
+      "sha256": "3c0f8c1d3e77968274948661eb7af224ee2bd7e834c216ec12c8f7cb8fc7b4b6"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588s-nanopi-m6-spi.dts",
+      "bytes": 856,
+      "sha256": "9ac603664e764c57123bb64491e4845cc6599abab8e80c04ab06bddd153bd535"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588s-nanopi-m6.dts",
+      "bytes": 4019,
+      "sha256": "1cc9fc007118c80a29da4532033ddc7e0e335880408fbc8be5c47e82c04c888f"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588s-nanopi-r6s.dts",
+      "bytes": 2547,
+      "sha256": "b7486e2a89421cdaabe637e1ef9119aa43bd26e5a3d6f97c253fb61b28b29906"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588s-orangepi-5-sata.dts",
+      "bytes": 487,
+      "sha256": "0e1d291b74864fa4cb08c449594b9e75b2b77b12332c6b15fa94a9db795b43da"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588s-orangepi-5.dts",
+      "bytes": 3888,
+      "sha256": "fdc72e42b712834532e9294ea4c83a7de29a44db653e38b920184d2d72fb8d74"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588s-orangepi-5b.dts",
+      "bytes": 395,
+      "sha256": "c77255ace902add8a9081b6b32a1944c9486da2f3cefada5c287d0b3ab1cf2e3"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588s-retro-lite-cm5.dts",
+      "bytes": 2344,
+      "sha256": "6b7c71b9a82eae65886fc6712afc67efe21129e745ac84a15d48c726fe8b582a"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/dt/rk3588s-roc-pc.dts",
+      "bytes": 3435,
+      "sha256": "aa67c80cb3cee8dfd446f74d83166194d24852cc6df1d3d6776289b926ac39b7"
+    },
+    {
+      "path": "patch/u-boot/legacy/u-boot-radxa-rk35xx/rk3566-Add-rk3566-to-soc-name.patch",
+      "bytes": 864,
+      "sha256": "401967909576e4ee36a814116b2dac4fb34a4bb1921a14770b8b4ab0bb31affa"
+    },
+    {
+      "path": "tools/collect-rk3576-el2-psci.sh",
+      "bytes": 4430,
+      "sha256": "8e37e06051757cd6e10b6a5c93c2a0bd187c676b6dd0380711d0cc408156f5cf"
+    }
+  ],
+  "immutable_reference_files": [
+    {
+      "source_name": "6.18内核rk3576-newbeepi-a7.dts",
+      "repository_file": "docs/reference/newbeepi-a7/linux-6.18-reference.dts",
+      "storage": "raw",
+      "source_bytes": 25045,
+      "source_sha256": "0fcc860f03d3017ab31596839d0a7e47ebc120e5226855ef25d5e2f65dad3978",
+      "stored_bytes": 25045,
+      "stored_sha256": "0fcc860f03d3017ab31596839d0a7e47ebc120e5226855ef25d5e2f65dad3978"
+    },
+    {
+      "source_name": "6.1内核rk3576-newbeepi-a7.dts",
+      "repository_file": "docs/reference/newbeepi-a7/linux-6.1-reference.dts.gz",
+      "storage": "gzip",
+      "source_bytes": 15871,
+      "source_sha256": "5628165658767afa68fba7cc1af88196797e8159daba50300191f582264b4cee",
+      "stored_bytes": 4560,
+      "stored_sha256": "6816e838e90b339a103aa17a5a178570e1166ce210681cbe1ec2e0d5a4b82d5a"
+    },
+    {
+      "source_name": "DShanPi-CM5原理图.pdf",
+      "repository_file": "docs/reference/cm5/cm5-schematic.pdf",
+      "storage": "raw",
+      "source_bytes": 1682659,
+      "source_sha256": "5207e2d92887658c6b813e96cd271209887850d5a5f807613ba0efd157f64236",
+      "stored_bytes": 1682659,
+      "stored_sha256": "5207e2d92887658c6b813e96cd271209887850d5a5f807613ba0efd157f64236"
+    },
+    {
+      "source_name": "RP-008180-DS-7-cm5-datasheet.pdf",
+      "repository_file": "docs/reference/cm5/cm5-datasheet.pdf",
+      "storage": "raw",
+      "source_bytes": 7705648,
+      "source_sha256": "80070fefd8db6e8abc6e146c8b7b5fb318ba129cc1e28826936d547fde79c863",
+      "stored_bytes": 7705648,
+      "stored_sha256": "80070fefd8db6e8abc6e146c8b7b5fb318ba129cc1e28826936d547fde79c863"
+    }
+  ],
+  "toolchain": {
+    "selection": "System /usr/bin via find_toolchain when SKIP_EXTERNAL_TOOLCHAINS=yes",
+    "cross_gcc_version": "11.4.0",
+    "cross_binutils_version": "GNU ld (GNU Binutils for Ubuntu) 2.38",
+    "kernel_minimum_gcc": "8.1.0",
+    "kernel_minimum_binutils": "2.30.0",
+    "packages": [
+      {
+        "package": "gcc-aarch64-linux-gnu",
+        "version": "4:11.2.0-1ubuntu1",
+        "architecture": "amd64"
+      },
+      {
+        "package": "gcc-11-aarch64-linux-gnu",
+        "version": "11.4.0-1ubuntu1~22.04.3cross1",
+        "architecture": "amd64"
+      },
+      {
+        "package": "gcc-11-aarch64-linux-gnu-base:amd64",
+        "version": "11.4.0-1ubuntu1~22.04.3cross1",
+        "architecture": "amd64"
+      },
+      {
+        "package": "binutils-aarch64-linux-gnu",
+        "version": "2.38-4ubuntu2.14",
+        "architecture": "amd64"
+      },
+      {
+        "package": "gcc",
+        "version": "4:11.2.0-1ubuntu1",
+        "architecture": "amd64"
+      },
+      {
+        "package": "gcc-11",
+        "version": "11.4.0-1ubuntu1~22.04.3",
+        "architecture": "amd64"
+      },
+      {
+        "package": "binutils",
+        "version": "2.38-4ubuntu2.14",
+        "architecture": "amd64"
+      },
+      {
+        "package": "make",
+        "version": "4.3-4.1build1",
+        "architecture": "amd64"
+      },
+      {
+        "package": "bison",
+        "version": "2:3.8.2+dfsg-1ubuntu0.22.04.1",
+        "architecture": "amd64"
+      },
+      {
+        "package": "flex",
+        "version": "2.6.4-8build2",
+        "architecture": "amd64"
+      },
+      {
+        "package": "libssl-dev:amd64",
+        "version": "3.0.2-0ubuntu1.31",
+        "architecture": "amd64"
+      },
+      {
+        "package": "libelf-dev:amd64",
+        "version": "0.186-1ubuntu0.2",
+        "architecture": "amd64"
+      },
+      {
+        "package": "device-tree-compiler",
+        "version": "1.6.1-1",
+        "architecture": "amd64"
+      },
+      {
+        "package": "pahole",
+        "version": "1.25-0ubuntu1~22.04.2",
+        "architecture": "amd64"
+      },
+      {
+        "package": "dwarves",
+        "version": "1.25-0ubuntu1~22.04.2",
+        "architecture": "all"
+      },
+      {
+        "package": "qemu-user-static",
+        "version": "1:6.2+dfsg-2ubuntu6.31",
+        "architecture": "amd64"
+      },
+      {
+        "package": "ccache",
+        "version": "4.5.1-1",
+        "architecture": "amd64"
+      },
+      {
+        "package": "git",
+        "version": "1:2.34.1-1ubuntu1.20",
+        "architecture": "amd64"
+      },
+      {
+        "package": "python3",
+        "version": "3.10.6-1~22.04.1",
+        "architecture": "amd64"
+      }
+    ],
+    "binaries": [
+      {
+        "path": "/usr/bin/aarch64-linux-gnu-gcc-11",
+        "bytes": 1298960,
+        "sha256": "70a2d6626629079a8d94b97184b121d4e3a1bfe880c44e7db30670bb73e4028e"
+      },
+      {
+        "path": "/usr/bin/aarch64-linux-gnu-as",
+        "bytes": 857944,
+        "sha256": "eab336185490290ff4ab7c2dd96f0f6b28bb5f5e4854500ea4f6400eaf934c1d"
+      },
+      {
+        "path": "/usr/bin/aarch64-linux-gnu-ld.bfd",
+        "bytes": 1661664,
+        "sha256": "9e5d364ba1bc9d1147a1cc582e4ff3bddff04fc0925571205409842ca2023c98"
+      },
+      {
+        "path": "/usr/bin/x86_64-linux-gnu-gcc-11",
+        "bytes": 928584,
+        "sha256": "821af3c74506283c179ca413bb33e6b528805a4dd8a5c09df125e5ad560a9e89"
+      },
+      {
+        "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "bytes": 1736184,
+        "sha256": "368d3dde114da59ee3344e4b96d5cdbfc39a363f6ede0abd16921af3c7cd9c16"
+      },
+      {
+        "path": "/usr/bin/dtc",
+        "bytes": 140536,
+        "sha256": "7dc0f6b40a991e029b54dea4f5cdae15adccfa246fc156eef96ec27b525f5ea2"
+      },
+      {
+        "path": "/usr/bin/pahole",
+        "bytes": 519872,
+        "sha256": "62e941c02ed8450426ae58a394997a9d3634a0bf372055ca063d38f769573508"
+      },
+      {
+        "path": "/usr/bin/make",
+        "bytes": 255696,
+        "sha256": "92f646030615cd98490a68a94c0aefd87b552be3158b941c02e43b0bfdb576db"
+      },
+      {
+        "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/11/cc1",
+        "bytes": 27909560,
+        "sha256": "263c734633f987417a8df4127cfe4facc8f98b6add20254de11932f90d1a9fb6"
+      }
+    ],
+    "freestanding_aarch64_compile": "PASS",
+    "probe_output_elf_machine": "AArch64",
+    "full_kernel_build": "NOT-RUN"
+  },
+  "host_observation": {
+    "architecture": "x86_64",
+    "cpu_count": 16,
+    "memory": {
+      "MemTotal": "20481908 kB",
+      "MemAvailable": "19297344 kB",
+      "SwapTotal": "16777216 kB"
+    },
+    "free_disk_gib": 208.4,
+    "btf_min_memory_mib": 6451,
+    "btf_note": "BTF policy remains enabled for this candidate; recheck available RAM and target headers package dependencies in M3."
+  },
+  "local_unversioned_inputs": {
+    "workspace_status": {
+      "canonical_source": "docs/work-plan-status.md",
+      "workspace_copy": "../work-plan-status.md",
+      "handling": "Commit canonical source; workspace copy generated with relocated relative links."
+    },
+    "workspace_docs": {
+      "handling": "Plans maintained under ArmBianOS/docs; ../docs copies are derived reading copies."
+    },
+    "userpatches": [
+      {
+        "ignored_path": "userpatches/customize-image.sh",
+        "tracked_template": "config/templates/customize-image.sh.template",
+        "sha256": "0c1ec0c75d62a1e206ca1751827aab331e5b1766ba61faff19e71c4336cb67a5",
+        "matches_template": true
+      },
+      {
+        "ignored_path": "userpatches/config-example.conf",
+        "tracked_template": "config/templates/config-example.conf.template",
+        "sha256": "d22efa6aab7aa5b91731f667da78c25e23c423ddba660b0dbb1540dc00bf8262",
+        "matches_template": true
+      }
+    ],
+    "git_config": {
+      "handling": "Do not commit credentials/proxy/identity. Record only required remote URLs/refspecs in baseline docs; inspect before fetch."
+    },
+    "rkbin_host_tools": {
+      "loaderimage_matches_source": true,
+      "trust_merger_matches_source": true
+    },
+    "cache_worktrees": {
+      "uboot_replay": "PASS: tracked rkcommon and CM5 DTS patches plus all 25 DTS and 30 defconfig overlays match cache",
+      "handling": "Rebuild from source manifest; never preserve generated cache edits as the authoritative source."
+    }
+  },
+  "previous_vendor_artifacts": {
+    "image": {
+      "path": "output/images/Armbian-unofficial_25.11.0-trunk+a7.1_Dshanpi-a1-cm5_noble_vendor_6.1.115_newbeepi-a7.img",
+      "bytes": 3909091328,
+      "sha256": "c0e2f93bb1b561e82c26d5009904e55a7abc8b7480252cc6b4eb77b68bc870a9",
+      "sha256_rechecked_this_turn": true,
+      "boot_test": "NOT-RUN"
+    },
+    "packages": [
+      {
+        "path": "output/debs/armbian-bsp-cli-dshanpi-a1-cm5-vendor_25.11.0-trunk+a7.1_arm64__1-PC9b3f-Vd6f4-Hda5e-B1e5d-Rf36a.deb",
+        "Package": "armbian-bsp-cli-dshanpi-a1-cm5-vendor",
+        "Version": "25.11.0-trunk+a7.1",
+        "Architecture": "arm64",
+        "Installed-Size": "1414",
+        "bytes": 1587392,
+        "sha256": "d4c15d5688fc73079a190dad071d8525c6c5b2f1df4d9f29b3b756fbc7ed8c34"
+      },
+      {
+        "path": "output/debs/armbian-bsp-cli-dshanpi-a1-cm5_25.11.0-trunk+a7.1_arm64__1-PC9b3f-Vd6f4-Hda5e-B1e5d-Rf36a.deb",
+        "Package": "armbian-bsp-cli-dshanpi-a1-cm5",
+        "Version": "25.11.0-trunk+a7.1",
+        "Architecture": "arm64",
+        "Installed-Size": "1",
+        "bytes": 20672,
+        "sha256": "601b600650c9bf6cb5d788d249892f20153888d574fe299d458316d614d4f9ad"
+      },
+      {
+        "path": "output/debs/armbian-firmware_25.11.0-trunk+a7.1_all__1-SA8552-B6c7f-R448a.deb",
+        "Package": "armbian-firmware",
+        "Version": "25.11.0-trunk+a7.1",
+        "Architecture": "all",
+        "Installed-Size": "536749",
+        "bytes": 550686912,
+        "sha256": "0df44459195be42e1219a3b361bb777913ad1c9b877b01073b2bc57e0d8a2b5d"
+      },
+      {
+        "path": "output/debs/armbian-plymouth-theme_25.11.0-trunk+a7.1_all__1-Ba6a4-R448a.deb",
+        "Package": "armbian-plymouth-theme",
+        "Version": "25.11.0-trunk+a7.1",
+        "Architecture": "all",
+        "Installed-Size": "135",
+        "bytes": 112148,
+        "sha256": "7b87c269d9efdc55cee610e0e6ce7f0c1ed0c396f3a14d515040738342d33d77"
+      },
+      {
+        "path": "output/debs/armbian-zsh_25.11.0-trunk+a7.1_all__1-SAbfee-B6e0d-R448a.deb",
+        "Package": "armbian-zsh",
+        "Version": "25.11.0-trunk+a7.1",
+        "Architecture": "all",
+        "Installed-Size": "16441",
+        "bytes": 11819452,
+        "sha256": "b43af804b0c906344bfcf0262601777bf90a920b909c603c907d5ef62e5dee45"
+      },
+      {
+        "path": "output/debs/fake-ubuntu-advantage-tools_25.11.0-trunk+a7.1_all__1-B34ac-R448a.deb",
+        "Package": "fake-ubuntu-advantage-tools",
+        "Version": "25.11.0-trunk+a7.1",
+        "Architecture": "all",
+        "Installed-Size": "1",
+        "bytes": 1364,
+        "sha256": "a0c03459f93162776a61ab975fc7374335b18914a2b9811c3e312eac88f9db41"
+      },
+      {
+        "path": "output/debs/linux-dtb-vendor-rk3576-dshanpi-a1-cm5_25.11.0-trunk+a7.1_arm64__6.1.115-S710b-D0b5d-P5124-C2265H72c0-HK01ba-Vc222-B1fdb-R448a.deb",
+        "Package": "linux-dtb-vendor-rk3576-dshanpi-a1-cm5",
+        "Version": "25.11.0-trunk+a7.1",
+        "Architecture": "arm64",
+        "Installed-Size": "84368",
+        "bytes": 87111872,
+        "sha256": "1b187789fedcc610803b8b263c3e92a913ed774dc4614d7f19fea4b2fa8ee261"
+      },
+      {
+        "path": "output/debs/linux-headers-vendor-rk3576-dshanpi-a1-cm5_25.11.0-trunk+a7.1_arm64__6.1.115-S710b-D0b5d-P5124-C2265H72c0-HK01ba-Vc222-B1fdb-R448a.deb",
+        "Package": "linux-headers-vendor-rk3576-dshanpi-a1-cm5",
+        "Version": "25.11.0-trunk+a7.1",
+        "Architecture": "arm64",
+        "Installed-Size": "74915",
+        "bytes": 99051712,
+        "sha256": "8952e88144d2e8ec6de2a951f3c4081e0e7a98c5950a9510c9f24368384a3e8a"
+      },
+      {
+        "path": "output/debs/linux-image-vendor-rk3576-dshanpi-a1-cm5_25.11.0-trunk+a7.1_arm64__6.1.115-S710b-D0b5d-P5124-C2265H72c0-HK01ba-Vc222-B1fdb-R448a.deb",
+        "Package": "linux-image-vendor-rk3576-dshanpi-a1-cm5",
+        "Version": "25.11.0-trunk+a7.1",
+        "Architecture": "arm64",
+        "Installed-Size": "263953",
+        "bytes": 273612992,
+        "sha256": "c0718b9946dc35cda9691243944c6a3b249d294cef341e15286592ffee99719a"
+      },
+      {
+        "path": "output/debs/linux-libc-dev-vendor-rk3576-dshanpi-a1-cm5_25.11.0-trunk+a7.1_arm64__6.1.115-S710b-D0b5d-P5124-C2265H72c0-HK01ba-Vc222-B1fdb-R448a.deb",
+        "Package": "linux-libc-dev-vendor-rk3576-dshanpi-a1-cm5",
+        "Version": "25.11.0-trunk+a7.1",
+        "Architecture": "arm64",
+        "Installed-Size": "6497",
+        "bytes": 7506112,
+        "sha256": "2340fbd904c8ab03c7d2109473db3795f45639bddf4f65e313a0be35691958fd"
+      },
+      {
+        "path": "output/debs/linux-u-boot-dshanpi-a1-cm5-vendor_25.11.0-trunk+a7.1_arm64__2017.09-S39cd-P7362-Hed8d-V2817-Bb703-R448a.deb",
+        "Package": "linux-u-boot-dshanpi-a1-cm5-vendor",
+        "Version": "25.11.0-trunk+a7.1",
+        "Architecture": "arm64",
+        "Installed-Size": "1844",
+        "bytes": 1915072,
+        "sha256": "9a4f0b5a699f081594de5fc72f77745814a493781ae3ed91ba8382f31940f704"
+      }
+    ],
+    "build_uuid": "5b555c8f-f17b-4c8d-b8ae-5d98cb252bf9",
+    "build_log": "output/logs/log-build-5b555c8f-f17b-4c8d-b8ae-5d98cb252bf9.log",
+    "artifact_archive": "output/baselines/CM5-A7-618-PREHW-01/m0/artifacts",
+    "archive_git_status": "ignored; retain independently of Git",
+    "off_host_backup": "NOT-RUN",
+    "archived_files": [
+      {
+        "path": "artifacts/Armbian-unofficial_25.11.0-trunk+a7.1_Dshanpi-a1-cm5_noble_vendor_6.1.115_newbeepi-a7.img",
+        "bytes": 3909091328,
+        "sha256": "c0e2f93bb1b561e82c26d5009904e55a7abc8b7480252cc6b4eb77b68bc870a9"
+      },
+      {
+        "path": "artifacts/Armbian-unofficial_25.11.0-trunk+a7.1_Dshanpi-a1-cm5_noble_vendor_6.1.115_newbeepi-a7.img.sha",
+        "bytes": 155,
+        "sha256": "3c2194a29f23def34302a0a9021329ff3345352742f7bcb0d1e4f1b5e10f9ce2"
+      },
+      {
+        "path": "artifacts/armbian-bsp-cli-dshanpi-a1-cm5-vendor_25.11.0-trunk+a7.1_arm64__1-PC9b3f-Vd6f4-Hda5e-B1e5d-Rf36a.deb",
+        "bytes": 1587392,
+        "sha256": "d4c15d5688fc73079a190dad071d8525c6c5b2f1df4d9f29b3b756fbc7ed8c34"
+      },
+      {
+        "path": "artifacts/armbian-bsp-cli-dshanpi-a1-cm5_25.11.0-trunk+a7.1_arm64__1-PC9b3f-Vd6f4-Hda5e-B1e5d-Rf36a.deb",
+        "bytes": 20672,
+        "sha256": "601b600650c9bf6cb5d788d249892f20153888d574fe299d458316d614d4f9ad"
+      },
+      {
+        "path": "artifacts/armbian-firmware_25.11.0-trunk+a7.1_all__1-SA8552-B6c7f-R448a.deb",
+        "bytes": 550686912,
+        "sha256": "0df44459195be42e1219a3b361bb777913ad1c9b877b01073b2bc57e0d8a2b5d"
+      },
+      {
+        "path": "artifacts/armbian-plymouth-theme_25.11.0-trunk+a7.1_all__1-Ba6a4-R448a.deb",
+        "bytes": 112148,
+        "sha256": "7b87c269d9efdc55cee610e0e6ce7f0c1ed0c396f3a14d515040738342d33d77"
+      },
+      {
+        "path": "artifacts/armbian-zsh_25.11.0-trunk+a7.1_all__1-SAbfee-B6e0d-R448a.deb",
+        "bytes": 11819452,
+        "sha256": "b43af804b0c906344bfcf0262601777bf90a920b909c603c907d5ef62e5dee45"
+      },
+      {
+        "path": "artifacts/fake-ubuntu-advantage-tools_25.11.0-trunk+a7.1_all__1-B34ac-R448a.deb",
+        "bytes": 1364,
+        "sha256": "a0c03459f93162776a61ab975fc7374335b18914a2b9811c3e312eac88f9db41"
+      },
+      {
+        "path": "artifacts/linux-dtb-vendor-rk3576-dshanpi-a1-cm5_25.11.0-trunk+a7.1_arm64__6.1.115-S710b-D0b5d-P5124-C2265H72c0-HK01ba-Vc222-B1fdb-R448a.deb",
+        "bytes": 87111872,
+        "sha256": "1b187789fedcc610803b8b263c3e92a913ed774dc4614d7f19fea4b2fa8ee261"
+      },
+      {
+        "path": "artifacts/linux-headers-vendor-rk3576-dshanpi-a1-cm5_25.11.0-trunk+a7.1_arm64__6.1.115-S710b-D0b5d-P5124-C2265H72c0-HK01ba-Vc222-B1fdb-R448a.deb",
+        "bytes": 99051712,
+        "sha256": "8952e88144d2e8ec6de2a951f3c4081e0e7a98c5950a9510c9f24368384a3e8a"
+      },
+      {
+        "path": "artifacts/linux-image-vendor-rk3576-dshanpi-a1-cm5_25.11.0-trunk+a7.1_arm64__6.1.115-S710b-D0b5d-P5124-C2265H72c0-HK01ba-Vc222-B1fdb-R448a.deb",
+        "bytes": 273612992,
+        "sha256": "c0718b9946dc35cda9691243944c6a3b249d294cef341e15286592ffee99719a"
+      },
+      {
+        "path": "artifacts/linux-libc-dev-vendor-rk3576-dshanpi-a1-cm5_25.11.0-trunk+a7.1_arm64__6.1.115-S710b-D0b5d-P5124-C2265H72c0-HK01ba-Vc222-B1fdb-R448a.deb",
+        "bytes": 7506112,
+        "sha256": "2340fbd904c8ab03c7d2109473db3795f45639bddf4f65e313a0be35691958fd"
+      },
+      {
+        "path": "artifacts/linux-u-boot-dshanpi-a1-cm5-vendor_25.11.0-trunk+a7.1_arm64__2017.09-S39cd-P7362-Hed8d-V2817-Bb703-R448a.deb",
+        "bytes": 1915072,
+        "sha256": "9a4f0b5a699f081594de5fc72f77745814a493781ae3ed91ba8382f31940f704"
+      },
+      {
+        "path": "artifacts/log-build-5b555c8f-f17b-4c8d-b8ae-5d98cb252bf9.log",
+        "bytes": 1981580,
+        "sha256": "fd127423a537fee2630d73697883830a98de7e3a981700e0299048a84067df1c"
+      }
+    ],
+    "archive_manifest_sha256": "c4a0b93ea509c56e9d197f54aa19333a274d8fa5bd474b78da9acdbd7da72618",
+    "archive_checksums_sha256": "5da0815d3d2a5b7d4b182c845158cf4836a61fccf155295366fe6983bd57477c"
+  },
+  "validation_status": {
+    "a7_dtb_replay": "PASS",
+    "carrier_and_uboot_hooks": "PASS",
+    "collector_classification": "PASS",
+    "uboot_source_replay": "PASS",
+    "firmware_commit_byte_comparison": "PASS",
+    "revision_comparison": "PASS",
+    "references_original_byte_comparison": "PASS",
+    "artifact_copy_byte_comparison": "PASS",
+    "m1_to_m6": "NOT-RUN",
+    "hardware": "NOT-RUN",
+    "remote_write": "NOT-RUN"
+  },
+  "deferred_to_m2": [
+    "Implement the mainline618 route and consume KERNELBRANCH/BOOTBRANCH exact commits.",
+    "Consume exact rkbin commit before source fetching; current branch variable alone does not freeze it.",
+    "Export and validate final effective config plus route-specific config/BSP/patch inputs."
+  ]
+}

@@ -1,0 +1,2 @@
+# Preserve immutable CM5 reference PDFs byte for byte and diff them as binary.
+docs/reference/cm5/*.pdf binary

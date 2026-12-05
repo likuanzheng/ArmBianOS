@@ -1,0 +1,67 @@
+--- a/a7-no-npu.dts
++++ b/a7-minimal-diagnostic.dts
+@@ -43,9 +43 @@
+-	fan0: pwm-fan {
+-		status = "okay";
+-		compatible = "pwm-fan";
+-		#cooling-cells = <2>;
+-		cooling-levels = <0 100 125 150 200 255>;
+-		pwms = <&pwm2_8ch_3 0 60000 0>;
+-	};
+-
+-	/*
++/*
+@@ -76,9 +68 @@
+-				map1 {
+-					trip = <&bigcore_fan_low>;
+-					cooling-device = <&fan0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+-				};
+-
+-				map2 {
+-					trip = <&bigcore_fan_high>;
+-					cooling-device = <&fan0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+-				};
++
+@@ -106,9 +90 @@
+-				map1 {
+-					trip = <&littlecore_fan_low>;
+-					cooling-device = <&fan0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+-				};
+-
+-				map2 {
+-					trip = <&littlecore_fan_high>;
+-					cooling-device = <&fan0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+-				};
++
+@@ -134,9 +110 @@
+-				map1 {
+-					trip = <&gpu_fan_low>;
+-					cooling-device = <&fan0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+-				};
+-
+-				map2 {
+-					trip = <&gpu_fan_high>;
+-					cooling-device = <&fan0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+-				};
++
+@@ -1076,20 +1043,0 @@
+-&pwm2_8ch_3 {
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&pwm2m1_ch3>;
+-	status = "okay";
+-};
+-
+-&pwm0_2ch_0 {
+-	status = "disabled";
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&pwm0m0_ch0>;
+-};
+-
+-&vdec {
+-	status = "okay";
+-};
+-
+-&vdec_mmu {
+-	status = "okay";
+-};
+-

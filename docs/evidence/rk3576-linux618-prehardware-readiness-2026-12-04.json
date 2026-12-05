@@ -1,0 +1,79 @@
+{
+  "requirement": "REQ-CM5-RT618-007",
+  "checked_at_utc": "2026-12-04T07:33:10+00:00",
+  "scope": "Plan and readiness audit for the first pre-hardware Noble CLI candidate; no 6.18 implementation/build this turn.",
+  "kernel": {
+    "directory": "/home/lk/10-DShanPi/linux-6.18",
+    "branch": "work/cm5-a7-618",
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+    "tracking": "origin/work/cm5-a7-618",
+    "origin": "https://github.com/likuanzheng/linux-6.18.git",
+    "remote_branch_verified": {
+      "reference": "refs/heads/work/cm5-a7-618",
+      "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+      "method": "git ls-remote --heads origin"
+    },
+    "http_makefile_verified": true,
+    "makefile_sha256": "989af1c84b8f023575013ed4af841096beb3299db2365fa0859e0de22f9f9e9f",
+    "worktree_clean": true
+  },
+  "armbian": {
+    "head": "5a8a000b98b6783a3fc6dabf9ce9d2845395c779",
+    "branch": "bsp/newbeepi-a7-vendor-6.1",
+    "working_tree_has_prior_changes": true,
+    "kernel_target_current": "vendor",
+    "planned_input_exists": {
+      "config/kernel/linux-rk3576-dshanpi-a1-cm5-mainline618.config": false,
+      "patch/kernel/rk3576-dshanpi-a1-cm5-mainline-6.18": false
+    },
+    "reviewed_source_sha256": {
+      "config/boards/dshanpi-a1-cm5.csc": "8e1a2c2e76b8285edbe91b62f089fcce1e6ce670fae2d6b0454c0bdce44bb05f",
+      "config/sources/families/rk35xx.conf": "8b53a0675b371e2f0348d24f65f95efdbacf467da9a45fe6a8138696f884aa10",
+      "config/sources/families/include/rockchip64_common.inc": "87eb7a5b70952af0f5d83da33052671ab3a6921971831efe6f6d5a1fa0f2fe44",
+      ".agents/skills/guard-dshanpi-a1-cm5/scripts/inspect-cm5-image.sh": "4b3c640f2b6cee84998a7ed540e92cc87a222d9d38c6c712b9084016a9d3657a",
+      "packages/bsp/dshanpi-a1-cm5/overlays.tsv": "23bfe96cf6741670ab8a8c052d8f7aee655a449d48ef3b997acc3aa94252faf3",
+      "lib/functions/general/git-ref2info.sh": "2a092faf2d7bf8f18d7e9e725abba000690fa205a68d2eda0a626b942b2e5ff5"
+    }
+  },
+  "reference_dts": {
+    "file": "/home/lk/10-DShanPi/docs/sch/6.18内核rk3576-newbeepi-a7.dts",
+    "sha256": "0fcc860f03d3017ab31596839d0a7e47ebc120e5226855ef25d5e2f65dad3978",
+    "companion_npu_dtsi_found": false
+  },
+  "prior_probe_note": "6.18.65 EVL diagnostic only; repeat the board port checks on the selected 6.18.66 base. Fan removal diagnostic is not a flash candidate.",
+  "external_inputs": {
+    "dshanpi_build_checkout_present": false,
+    "dspi_config_checkout_present": false,
+    "candidate_client_meta_debs": []
+  },
+  "host": {
+    "architecture": "x86_64",
+    "cpus": 16,
+    "free_disk_gib": 264.3,
+    "cross_gcc": "aarch64-linux-gnu-gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "tools": {
+      "dtc": "/usr/bin/dtc",
+      "cpp": "/usr/bin/cpp",
+      "qemu-aarch64-static": "/usr/bin/qemu-aarch64-static",
+      "pahole": "/usr/bin/pahole",
+      "shellcheck": null
+    }
+  },
+  "current_gaps": [
+    "CM5 mainline618 route, hooks and kernel config are not implemented.",
+    "A7 DTS must be ported to upstream bindings, including serial console and thermal/fan support.",
+    "Vendor multimedia/camera/AIC8800 services, EXTRAWIFI and overlay profile need route-specific treatment.",
+    "Existing vendor-only image inspector requires a distinct route-aware validation path.",
+    "Exact local client/meta cohort and matching headers installation/module build validation are not ready."
+  ],
+  "validation_status": {
+    "kernel_git_and_http_source_audit": "PASS",
+    "cm5_source_gate": "PASS",
+    "linux618_kernel_build": "NOT-RUN",
+    "linux618_headers_module_build": "NOT-RUN",
+    "linux618_image_build": "NOT-RUN",
+    "physical_board": "NOT-RUN",
+    "external_publication": "NOT-RUN"
+  }
+}

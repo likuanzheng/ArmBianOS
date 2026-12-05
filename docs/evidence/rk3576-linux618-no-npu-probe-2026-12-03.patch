@@ -1,0 +1,14 @@
+--- a/reference-a7-6.18.dts
++++ b/a7-no-npu.dts
+@@ -16 +15,0 @@
+-#include "rk3576-newbeepi-npu.dtsi"
+@@ -1097,9 +1095,0 @@
+-&rknpu {
+-	rknpu-supply = <&vdd_npu_s0>;
+-	status = "okay";
+-};
+-
+-&rknpu_mmu {
+-	status = "okay";
+-};
+-

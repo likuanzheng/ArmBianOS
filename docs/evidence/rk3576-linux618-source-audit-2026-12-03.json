@@ -1,0 +1,127 @@
+{
+  "requirement": "REQ-CM5-RT618-001",
+  "checked_at_utc": "2026-12-03T10:08:42.275201+00:00",
+  "scope": "Public-source reference and static compatibility audit; no kernel build or board test",
+  "references": {
+    "rockchip-heads": {
+      "command": [
+        "git",
+        "ls-remote",
+        "--heads",
+        "https://github.com/rockchip-linux/kernel.git"
+      ],
+      "refs": {
+        "refs/heads/develop-4.19": "f39b590ea11da2d897644e42119ba5099b2eefc8",
+        "refs/heads/develop-4.19-rt104": "117703ed36fe701167f8cc8f0036fec7ea32d549",
+        "refs/heads/develop-4.19-rt87": "9b4ca23f63bc3be618410fa5b3b6193d1265d522",
+        "refs/heads/develop-4.4": "9ead5f3cbd6e0abd0ac70002205993c953c227ea",
+        "refs/heads/develop-4.4-rt": "12829b49ca46b63580b365f979fcff3fcbd9fa87",
+        "refs/heads/develop-4.4-rt176": "a63ea94fe2513830f709559d5c294f67fedd2c96",
+        "refs/heads/develop-5.10": "95a3ad83f7f90e0e672b9c99b0858b4964318667",
+        "refs/heads/develop-5.10-rt53": "cbaedd4be381bca40d03e85829f9d9b6692e41cf",
+        "refs/heads/develop-6.1": "77168c8d5ab82399f65a80e9f807b50ba37cf483",
+        "refs/heads/develop-6.12": "470f9dccbdc42e7b8a824d0a5c5640a10e9457d2",
+        "refs/heads/develop-6.6": "1ba51b059f25533c5529b7f68186190b47d6a7b3",
+        "refs/heads/others/kylin/brillo": "1746094a4021bbce614c990fad7a7a525b57797e",
+        "refs/heads/others/miniarm": "c277ad70c74befc76dee289414b9c7f2aacfc927",
+        "refs/heads/others/multi-os": "02055be1ee819140761127f701a9b68a2425939a",
+        "refs/heads/release-3.10": "6c04d006ae881944d32c19e68b992d0bd5ab4fde",
+        "refs/heads/release-3.14": "a5bb31b08ba542bdd6a49adc935575cd79803d41",
+        "refs/heads/release-4.4": "27f039b43ada8d0301867505ce9a91d8b5c604bc"
+      }
+    },
+    "evl-618-head": {
+      "command": [
+        "git",
+        "ls-remote",
+        "--heads",
+        "https://gitlab.com/xenomai/xenomai4/linux-evl.git",
+        "refs/heads/v6.18.y-evl-rebase"
+      ],
+      "refs": {
+        "refs/heads/v6.18.y-evl-rebase": "666329d71c1157faacd86ca5b41f7937c10136f8"
+      }
+    },
+    "libevl-master": {
+      "command": [
+        "git",
+        "ls-remote",
+        "--heads",
+        "https://gitlab.com/xenomai/xenomai4/libevl.git",
+        "refs/heads/master"
+      ],
+      "refs": {
+        "refs/heads/master": "0479e9831c92316a60282b36f7f20f016c53fb0b"
+      }
+    },
+    "jailhouse-heads": {
+      "command": [
+        "git",
+        "ls-remote",
+        "--heads",
+        "https://github.com/siemens/jailhouse.git",
+        "refs/heads/master",
+        "refs/heads/next"
+      ],
+      "refs": {
+        "refs/heads/master": "e57d1eff6d55aeed5f977fe4e2acfb6ccbdd7560",
+        "refs/heads/next": "d6e64f901e6d1e70c42201b860ca035cf44992ff"
+      }
+    },
+    "nxp-jailhouse-618": {
+      "command": [
+        "git",
+        "ls-remote",
+        "--heads",
+        "https://github.com/nxp-imx/imx-jailhouse.git",
+        "*6.18*"
+      ],
+      "refs": {
+        "refs/heads/lf-6.18.20_2.0.0": "8d6d397f7f88f4bd0d9f99933a13163266d09099",
+        "refs/heads/lf-6.18.2_1.0.0": "cda912777c91efb02494cc2c6900113e79f36fdf",
+        "refs/heads/lf-6.18.37_2.1.0": "8ce492bb2c69e486b8afb655f87d8b4708c79d89"
+      }
+    }
+  },
+  "stable_baseline": {
+    "tag": "v6.18.65",
+    "commit": "4700e3adf3b24b39dd4929e9c6d62811ba3ccea8",
+    "source": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git"
+  },
+  "evl": {
+    "version": "6.18.65",
+    "commit": "666329d71c1157faacd86ca5b41f7937c10136f8",
+    "kernel_abi_base": 44,
+    "kernel_abi_level": 47,
+    "libevl_commit": "0479e9831c92316a60282b36f7f20f016c53fb0b",
+    "libevl_abi_prereq": 47,
+    "abi_range_check": "PASS",
+    "irq_controller": "arm,gic-400 (GICv2)",
+    "gic_pipeline_flag": "IRQCHIP_PIPELINE_SAFE",
+    "timer_pipeline_flag": "CLOCK_EVT_FEAT_PIPELINE"
+  },
+  "jailhouse": {
+    "inspected_commit": "d6e64f901e6d1e70c42201b860ca035cf44992ff",
+    "rk3576_config_matches": [],
+    "linux618_build": "NOT-RUN",
+    "board_test": "NOT-RUN"
+  },
+  "local_gaps": [
+    "6.18 NewBeePi A7 DTS lacks paired source revision and rk3576-newbeepi-npu.dtsi",
+    "No integrated CM5 mainline618/evl618 build route in this checkout",
+    "EL2/PSCI and actual memory layout require target-board verification"
+  ],
+  "source_file_sha256": {
+    "evl-makefile.txt": "f175876b3928b8b219627d3fab0bdcb48e9df9734e37a06d39cf3160d0dc7ab7",
+    "evl-core-kconfig.txt": "da1a4afebd9e4616b70a0b7206ce0df6dcd0530e4822656abccdf686fb0a3d91",
+    "evl-dovetail-kconfig.txt": "3c821fe140949dab4198e7b3b2df3935a6028ffb4836362bacfd3cc661428628",
+    "evl-arm64-kconfig.txt": "30a97c1033b6b935311633c85a587c899086895304579f52688d7aaaca987863",
+    "evl-gic-v2.txt": "f7a79450d375332f01695532e75ad9ff6fd3ec9be96f883fdfcc41db35b29c16",
+    "evl-arch-timer.txt": "8d35012a1821ac8b327dfe957d94e8e844638252f2efe01957308640fcfa8396",
+    "evl-rk3576.txt": "5e5e64cc53bfc65bbaf1be983864b6c302bf3d5e59a387a54d15167527951699",
+    "evl-control-abi.txt": "03a7d2a0e281dbd567d7ca6f5ec7229f812127b5aecb8b5282d0d8b85b336aa7",
+    "evl-driver-kconfig.txt": "2fb14ca37903f2729a06c30c231556f12d4c2f2d3abc97b1f896b5dbea77c269",
+    "libevl-meson.txt": "3c16fef26d4586fe9fe3bbbf9eee9424d2fb848a9fbc3c9957180620727593d9",
+    "libevl-meson-options.txt": "23030415f5de7b9933caee6f6a814e9fb41825eb999f07b874c057aeab36033e"
+  }
+}

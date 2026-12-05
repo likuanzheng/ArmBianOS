@@ -1,0 +1,106 @@
+{
+  "requirement": "REQ-CM5-RT618-003",
+  "checked_at_utc": "2026-12-03T12:21:22.041289+00:00",
+  "scope": "static baseline package/config audit and read-only collector; target-board runtime pending",
+  "image": {
+    "file": "output/images/Armbian-unofficial_25.11.0-trunk+a7.1_Dshanpi-a1-cm5_noble_vendor_6.1.115_newbeepi-a7.img",
+    "bytes": 3909091328,
+    "sha256": "c0e2f93bb1b561e82c26d5009904e55a7abc8b7480252cc6b4eb77b68bc870a9",
+    "sha256_check": "PASS",
+    "build_uuid": "5b555c8f-f17b-4c8d-b8ae-5d98cb252bf9",
+    "build_log": "output/logs/log-build-5b555c8f-f17b-4c8d-b8ae-5d98cb252bf9.log",
+    "boot_test": "NOT-RUN"
+  },
+  "dtb_package_check": {
+    "package": "output/debs/linux-dtb-vendor-rk3576-dshanpi-a1-cm5_25.11.0-trunk+a7.1_arm64__6.1.115-S710b-D0b5d-P5124-C2265H72c0-HK01ba-Vc222-B1fdb-R448a.deb",
+    "archive_path": "./boot/dtb-6.1.115-vendor-rk3576-dshanpi-a1-cm5/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dtb",
+    "dtb_sha256": "b29ff5df2a7ac18437596353e369d5465532bac63641d3315c74f63fde03c3e7",
+    "/psci:compatible": "arm,psci-1.0",
+    "/psci:method": "smc",
+    "cpu_enable_methods": {
+      "cpu@0": "psci",
+      "cpu@1": "psci",
+      "cpu@2": "psci",
+      "cpu@3": "psci",
+      "cpu@100": "psci",
+      "cpu@101": "psci",
+      "cpu@102": "psci",
+      "cpu@103": "psci"
+    },
+    "package_sha256": "1b187789fedcc610803b8b263c3e92a913ed774dc4614d7f19fea4b2fa8ee261"
+  },
+  "kernel_package_check": {
+    "package": "output/debs/linux-image-vendor-rk3576-dshanpi-a1-cm5_25.11.0-trunk+a7.1_arm64__6.1.115-S710b-D0b5d-P5124-C2265H72c0-HK01ba-Vc222-B1fdb-R448a.deb",
+    "package_sha256": "c0718b9946dc35cda9691243944c6a3b249d294cef341e15286592ffee99719a",
+    "config_in_package": "./boot/config-6.1.115-vendor-rk3576-dshanpi-a1-cm5",
+    "config_sha256": "17473741ba2e4763c9a4fb2a097b3b0d79eec9fbe766e37b0489124a66e2cd68",
+    "config": {
+      "CONFIG_SMP": "y",
+      "CONFIG_HOTPLUG_CPU": "y",
+      "CONFIG_ARM_PSCI_FW": "y",
+      "CONFIG_KVM": "y",
+      "CONFIG_ARM64_VHE": "not-present",
+      "CONFIG_ARM_GIC": "y",
+      "CONFIG_ARM_ARCH_TIMER": "y",
+      "CONFIG_ARM_PSCI_CPUIDLE": "y",
+      "CONFIG_CPU_IDLE": "y"
+    }
+  },
+  "uboot_review": {
+    "source": "cached CM5 .config and arch/arm/lib/bootm.c",
+    "early_linux_dtb": "/boot/dtb/rockchip/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dtb",
+    "control_dtb": "rk3576-100ask-dshanpi-a1-cm5",
+    "forced_el1_config_observed": false,
+    "firmware_handoff_runtime": "NOT-RUN"
+  },
+  "collector": {
+    "path": "tools/collect-rk3576-el2-psci.sh",
+    "sha256": "8e37e06051757cd6e10b6a5c93c2a0bd187c676b6dd0380711d0cc408156f5cf",
+    "software_tests": {
+      "syntax": "PASS",
+      "help": "PASS",
+      "x86_host_guard": {
+        "exit_code": 2,
+        "output": "NOT-RUN: target must be RK3576 AArch64; current architecture=x86_64"
+      },
+      "synthetic_log_cases": [
+        {
+          "name": "el2-psci",
+          "result": "PASS"
+        },
+        {
+          "name": "el1",
+          "result": "PASS"
+        },
+        {
+          "name": "mixed",
+          "result": "PASS"
+        },
+        {
+          "name": "missing",
+          "result": "PASS"
+        },
+        {
+          "name": "psci-errors",
+          "result": "PASS"
+        },
+        {
+          "name": "dt-only",
+          "result": "PASS"
+        }
+      ],
+      "hardware_runtime": "NOT-RUN"
+    }
+  },
+  "target_access": {
+    "execution_host_arch": "x86_64",
+    "execution_host_type": "WSL2",
+    "visible_ttyUSB_or_ttyACM": [],
+    "target_ssh_or_serial": "NOT-PROVIDED",
+    "board_runtime_el_entry": "NOT-RUN",
+    "board_psci_firmware_version": "NOT-RUN",
+    "board_cpu_off_on": "NOT-RUN",
+    "device_availability": "USER-CONFIRMED-NO-DEVICE"
+  },
+  "conclusion": "Static candidate package checks passed. User confirms no device is available; actual EL2 entry, firmware PSCI and CPU_OFF/CPU_ON remain NOT-RUN."
+}

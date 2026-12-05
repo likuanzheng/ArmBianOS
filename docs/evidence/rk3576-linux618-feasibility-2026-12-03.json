@@ -1,0 +1,215 @@
+{
+  "requirement": "REQ-CM5-RT618-002",
+  "date": "2026-12-03",
+  "scope": {
+    "kernel": "6.18.65 EVL",
+    "hardware": "DShanPi CM5 RK3576 / NewBeePi A7 reference",
+    "npu_driver": "EXCLUDED",
+    "ai_algorithm_validation": "EXCLUDED",
+    "mode": "separate EVL and Jailhouse verification before co-running"
+  },
+  "kernel_commit": "666329d71c1157faacd86ca5b41f7937c10136f8",
+  "reference_sha256": "0fcc860f03d3017ab31596839d0a7e47ebc120e5226855ef25d5e2f65dad3978",
+  "software_probes": {
+    "no_npu": {
+      "kernel_commit": "666329d71c1157faacd86ca5b41f7937c10136f8",
+      "reference_sha256": "0fcc860f03d3017ab31596839d0a7e47ebc120e5226855ef25d5e2f65dad3978",
+      "scratch_source_sha256": "d0b7450e36c13ac8c210db6abebaa97f65f8a0de8f488e83e5aa9048ae56b72a",
+      "changes": [
+        "remove missing NPU include",
+        "remove rknpu and rknpu_mmu overrides; retain regulator definitions"
+      ],
+      "cpp": {
+        "command": [
+          "cpp",
+          "-nostdinc",
+          "-undef",
+          "-D__DTS__",
+          "-x",
+          "assembler-with-cpp",
+          "-I",
+          "/tmp/rk3576-evl618-feasibility-source/include",
+          "-I",
+          "/tmp/rk3576-evl618-feasibility-source/arch/arm64/boot/dts/rockchip",
+          "output/research-linux618-feasibility-20261203/a7-no-npu.dts"
+        ],
+        "exit_code": 0
+      },
+      "hardware": "NOT-RUN",
+      "dtc": {
+        "command": [
+          "dtc",
+          "-@",
+          "-I",
+          "dts",
+          "-O",
+          "dtb",
+          "-o",
+          "output/research-linux618-feasibility-20261203/a7-no-npu.dtb",
+          "output/research-linux618-feasibility-20261203/a7-no-npu.pp.dts"
+        ],
+        "exit_code": 1,
+        "error_lines": [
+          "Error: output/research-linux618-feasibility-20261203/a7-no-npu.dts:1076.1-12 Label or path pwm2_8ch_3 not found",
+          "Error: output/research-linux618-feasibility-20261203/a7-no-npu.dts:1082.1-12 Label or path pwm0_2ch_0 not found",
+          "Error: output/research-linux618-feasibility-20261203/a7-no-npu.dts:1088.1-6 Label or path vdec not found",
+          "Error: output/research-linux618-feasibility-20261203/a7-no-npu.dts:1092.1-10 Label or path vdec_mmu not found",
+          "FATAL ERROR: Syntax error parsing input tree"
+        ]
+      }
+    },
+    "minimal_diagnostic": {
+      "purpose": "diagnostic compile only; not approved as a boot/deployment DTB",
+      "additional_changes_from_no_npu": [
+        "remove override pwm2_8ch_3",
+        "remove override pwm0_2ch_0",
+        "remove override vdec",
+        "remove override vdec_mmu",
+        "remove diagnostic PWM fan node",
+        "remove six fan-only cooling maps; retain CPU thermal infrastructure"
+      ],
+      "cpp_exit": 0,
+      "kernel_commit": "666329d71c1157faacd86ca5b41f7937c10136f8",
+      "dtc_exit": 0,
+      "diagnostic_lines": 5,
+      "error_lines": [],
+      "dtb_sha256": "7410523c03359ac33ac2cea6d7525b4a6a853736606426dd96ea724d2b88246e",
+      "model": "Rockchip RK3576 NewBeePi A7 Board",
+      "nodes": {
+        "gmac0": {
+          "path": "/soc/ethernet@2a220000",
+          "status": "okay"
+        },
+        "gmac1": {
+          "path": "/soc/ethernet@2a230000",
+          "status": "okay"
+        },
+        "sdhci": {
+          "path": "/soc/mmc@2a330000",
+          "status": "okay"
+        },
+        "sdmmc": {
+          "path": "/soc/mmc@2a310000",
+          "status": "okay"
+        },
+        "uart0": {
+          "path": "/soc/serial@2ad40000",
+          "status": "okay"
+        },
+        "gic": {
+          "path": "/soc/interrupt-controller@2a701000",
+          "status": "property absent"
+        }
+      }
+    }
+  },
+  "tool_versions": {
+    "cpp": "cpp (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "dtc": "Version: DTC 1.6.1"
+  },
+  "minimal_dtc_warnings": [
+    "/tmp/rk3576-evl618-feasibility-source/arch/arm64/boot/dts/rockchip/rk3576.dtsi:434.24-444.5: Warning (interrupt_provider): /pinctrl/gpio@27320000: Missing #address-cells in interrupt provider",
+    "/tmp/rk3576-evl618-feasibility-source/arch/arm64/boot/dts/rockchip/rk3576.dtsi:446.24-456.5: Warning (interrupt_provider): /pinctrl/gpio@2ae10000: Missing #address-cells in interrupt provider",
+    "/tmp/rk3576-evl618-feasibility-source/arch/arm64/boot/dts/rockchip/rk3576.dtsi:458.24-468.5: Warning (interrupt_provider): /pinctrl/gpio@2ae20000: Missing #address-cells in interrupt provider",
+    "/tmp/rk3576-evl618-feasibility-source/arch/arm64/boot/dts/rockchip/rk3576.dtsi:470.24-480.5: Warning (interrupt_provider): /pinctrl/gpio@2ae30000: Missing #address-cells in interrupt provider",
+    "/tmp/rk3576-evl618-feasibility-source/arch/arm64/boot/dts/rockchip/rk3576.dtsi:482.24-492.5: Warning (interrupt_provider): /pinctrl/gpio@2ae40000: Missing #address-cells in interrupt provider"
+  ],
+  "host_interface_review": {
+    "jailhouse_commit": "d6e64f901e6d1e70c42201b860ca035cf44992ff",
+    "ioremap_page_range_export_in_definition_file": false,
+    "hyp_stub_vectors_export_in_definition_file": false,
+    "interpretation": "Host patch and target Module.symvers/modpost review required; module build NOT-RUN",
+    "gicv2_reference_configs": [
+      "configs/arm64/hikey.c",
+      "configs/arm64/pine64-plus.c"
+    ]
+  },
+  "uboot_review": {
+    "source_of_evidence": "current cached CM5 U-Boot .config and bootm.c, not a board runtime measurement",
+    "force_el1_config_observed": false,
+    "actual_boot_el2": "NOT-RUN",
+    "psci_cpu_off_on": "NOT-RUN"
+  },
+  "delivery_limits": [
+    "Diagnostic DTS/DTB are compilation probes only, not deployment artifacts",
+    "Thermal and PWM fan support must be resolved before target stress tests",
+    "No full kernel, DEB/headers, libevl or Jailhouse build in this assessment",
+    "No physical-board boot, real-time benchmark, DMA isolation or coexistence test"
+  ],
+  "patch_sha256": {
+    "rk3576-linux618-no-npu-probe-2026-12-03.patch": "ac50e0e73c8cc53171cc491139bf036e3c77404b6e8ff8431b7c4ec66e0753aa",
+    "rk3576-linux618-minimal-probe-2026-12-03.patch": "41adac3275d2ff0a02aa1a0ba0e6f88f82a53244d32e8e50f33d66125aa23ab7"
+  },
+  "source_sha256": {
+    "vmalloc.c": "aedd085cbdaaab961db8e838136d04bea89602a29818b97181d767d96f7e7474",
+    "hyp-stub.S": "e1bfc2a017b3807bcf7dd4b5d32dcdad268510d78692c4d9b0eb0c6a9a31b169",
+    "gpio-rockchip.c": "a67406b0c3538e1a79575d38295e988b9866fab6e8a0c77b65b4d4e2f991e15f",
+    "spi-rockchip.c": "5e93055fd21a732f78394e3bf56329a9602a67dac59be953d86cb4f44435cd88",
+    "pwm-rockchip.c": "b487d335fc01b1d5fbfc851d66be9d0a4c42f86c8de53644bb2233cf661bd5e4"
+  },
+  "base_driver_match_audit": [
+    {
+      "path": "drivers/mfd/rk8xx-i2c.c",
+      "sha256": "91fa25721d4fcec4d1c05122c36ed995134896c19ef624dd21d26668168cffe4",
+      "term": "rk806",
+      "matches": [
+        "24: static bool rk806_is_volatile_reg(struct device *dev, unsigned int reg)",
+        "27: case RK806_POWER_EN0 ... RK806_POWER_EN5:",
+        "28: case RK806_DVS_START_CTRL ... RK806_INT_MSK1:",
+        "135: static const struct regmap_config rk806_regmap_config = {",
+        "138: .max_register = RK806_BUCK_RSERVE_REG5,",
+        "140: .volatile_reg = rk806_is_volatile_reg,",
+        "172: static const struct rk8xx_i2c_platform_data rk806_data = {",
+        "173: .regmap_cfg = &rk806_regmap_config,",
+        "174: .variant = RK806_ID,",
+        "228: { .compatible = \"rockchip,rk806\", .data = &rk806_data },"
+      ]
+    },
+    {
+      "path": "drivers/mmc/host/sdhci-of-dwcmshc.c",
+      "sha256": "c2f8e9db9752a7c6c34d26e088737a055131185ff4192f6b5e0f9a8b82128bfc",
+      "term": "rk3576",
+      "matches": [
+        "782: static void dwcmshc_rk3576_postinit(struct sdhci_host *host, struct dwcmshc_priv *dwc_priv)",
+        "788: * This works around the design of the RK3576's power domains, which",
+        "790: * RK3576 is in, never come back the same way once it's run-time",
+        "1228: static const struct dwcmshc_pltfm_data sdhci_dwcmshc_rk3576_pdata = {",
+        "1237: .postinit = dwcmshc_rk3576_postinit,",
+        "1339: .compatible = \"rockchip,rk3576-dwcmshc\",",
+        "1340: .data = &sdhci_dwcmshc_rk3576_pdata,"
+      ]
+    },
+    {
+      "path": "drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c",
+      "sha256": "fd5a2ea847dc9c5be9a42094b9b58d40ccdadcdf454e126610ab5853b181316a",
+      "term": "rk3576",
+      "matches": [
+        "1026: #define RK3576_VCCIO0_1_3_IOC_CON2\t\t0X6408",
+        "1027: #define RK3576_VCCIO0_1_3_IOC_CON3\t\t0X640c",
+        "1028: #define RK3576_VCCIO0_1_3_IOC_CON4\t\t0X6410",
+        "1029: #define RK3576_VCCIO0_1_3_IOC_CON5\t\t0X6414",
+        "1031: #define RK3576_GMAC_RXCLK_DLY_ENABLE\t\tGRF_BIT(15)",
+        "1032: #define RK3576_GMAC_RXCLK_DLY_DISABLE\t\tGRF_CLR_BIT(15)",
+        "1033: #define RK3576_GMAC_TXCLK_DLY_ENABLE\t\tGRF_BIT(7)",
+        "1034: #define RK3576_GMAC_TXCLK_DLY_DISABLE\t\tGRF_CLR_BIT(7)",
+        "1036: #define RK3576_GMAC_CLK_RX_DL_CFG(val)\t\tHIWORD_UPDATE(val, 0x7F, 8)",
+        "1037: #define RK3576_GMAC_CLK_TX_DL_CFG(val)\t\tHIWORD_UPDATE(val, 0x7F, 0)",
+        "1040: #define RK3576_GRF_GMAC_CON0\t\t\t0X0020",
+        "1041: #define RK3576_GRF_GMAC_CON1\t\t\t0X0024"
+      ]
+    },
+    {
+      "path": "drivers/tty/serial/8250/8250_dw.c",
+      "sha256": "c0c56ab1bcd1bf3044f0b2b1c8d25b2ed73b0ac87c4053304930ebd269321b6d",
+      "term": "rk3576",
+      "matches": []
+    }
+  ],
+  "base_compatible_checks": {
+    "rk806_i2c": true,
+    "rk3576_emmc": true,
+    "rk3576_gmac": true,
+    "uart_generic_dw_apb": true
+  },
+  "patch_replay_check": "PASS; zero-context patches reproduce both exact diagnostic inputs"
+}
