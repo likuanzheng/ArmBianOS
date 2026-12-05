@@ -58,7 +58,9 @@ flowchart TD
 
 ## 未完成项
 
-eMMC/SD与PMIC复位模式的来源纠正及独立验证已完成，提交门禁和状态同步收尾中。
+eMMC/SD与PMIC复位模式的来源纠正及独立验证已完成，实现 `3715d9279`。
+新[测试报告](../testing/cm5-a7-config-source-validation.md)与
+[证据摘要](../evidence/cm5-a7-config-source-validation-2026-12-06.json)记录全部七份输入、DTB和原始证据归档。
 复核已确认21路regulator范围/斜率/休眠值与CM5原版一致，GMAC1原版参数一致；
 PMIC低压阈值/关断序列、关断pinctrl路径及CPU PVTM/OPP的运行行为尚未等价迁移。
 这些真实差异详见[配置来源](../cm5-a7-config-sources.md)，保持未完成，后续按原版依据继续处理。

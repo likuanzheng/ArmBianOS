@@ -1,5 +1,9 @@
 # CM5/A7 的 Linux 6.18 板级移植
 
+本页保留 `fd68764f9` 初版M1的实现和验证记录。用户随后确定按器件所在地选配置，
+当前eMMC/SD和PMIC参数调整见[配置采纳依据](cm5-a7-config-sources.md)及
+[补充记录](change-records/CR-2026-12-05-config-source-selection.md)；下文HS200、50MHz及摘要为初版历史事实。
+
 2026-12-05 · BSP-0005 / M1 · 负责人：embedded_engineer。
 内核固定为 6.18.66 `2c7bb1d0212c23234a9f85123eb7a36eecc76776`，
 M0 输入提交 `921e83205`、收尾提交 `df2ab82e1`；ArmBianOS 实现分支为

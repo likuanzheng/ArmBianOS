@@ -62,3 +62,8 @@ M1 [移植说明](cm5-a7-mainline618-port.md)、[硬件映射](hardware/cm5-a7-m
 当前接续 M2：消费 M0 精确 kernel/U-Boot/rkbin，接入 mainline618 的 Hook/配置/DTB，
 统一 ttyS0 启动链，隔离 vendor 扩展/profile，并核对 MOTORCOMM_PHY、PWM v4 与必要电源/存储
 驱动的内建或模块配套。完整内核/headers/DEB、镜像和实板功能均未随 M1 完成。
+
+用户补充的[配置采纳原则](cm5-a7-config-sources.md)适用于后续实现：核心板上的器件用CM5原版，
+核心板外用A7参考DTS。M1初版的HS200/SD50MHz是旧保守策略，现已以 `3715d9279`
+恢复来源参数并通过新的独立DTB/schema/契约检查。接续时使用最新配置归属证据，
+保留初版报告和历史输入。PMIC低压/关断和PVTM/DVFS的上游迁移差异在规则文档列为未完成。

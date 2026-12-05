@@ -3,6 +3,8 @@
 
 Requires pylibfdt from the documented dt-schema environment. Expected connections
 come from docs/hardware/cm5-a7-mainline618-mapping.md, not from the DTS under test.
+On-module configuration follows the original CM5; carrier configuration follows
+the A7 6.18 reference, as recorded in docs/cm5-a7-config-sources.md.
 The checks cover static descriptions only; electrical and runtime tests are H1.
 """
 
@@ -144,7 +146,10 @@ def check_tree(tree, suite):
         require({(0, 10, 11), (0, 11, 11)}.issubset(tree.pins(parent)), "I2C1 must use GPIO0_B2/B3 M0")
         require(tree.path(tree.reference(node, "interrupt-parent")) == gpio0
                 and tree.cells(node, "interrupts") == [6, 8], "PMIC IRQ must be GPIO0_A6, level low")
-        return tree.path(node)
+        require(tree.cells(node, "rockchip,reset-mode") == [1],
+                "On-module RK806 must preserve CM5 reset function 1 using the upstream binding")
+        require(not tree.has(node, "pmic-reset-func"), "Vendor pmic-reset-func must be converted to rockchip,reset-mode")
+        return tree.path(node) + "; on-module CM5 reset function 1"
 
     def cpu_supplies():
         cpus = [node for node in tree.nodes if tree.has(node, "device_type")
@@ -175,23 +180,34 @@ def check_tree(tree, suite):
                 "CM5 eMMC VCC must directly reference BUCK4/VCC_3V3_S3")
         require(tree.path(tree.reference(emmc_node, "vqmmc-supply")).endswith("/regulators/dcdc-reg8"),
                 "CM5 eMMC VCCQ/VCCIO0_1V8 must directly reference BUCK8/VCC_1V8_S3, not S0")
+        require(tree.cells(emmc_node, "max-frequency") == [200000000],
+                "On-module eMMC must preserve the CM5 200 MHz limit")
+        for prop in ("mmc-hs400-1_8v", "mmc-hs400-enhanced-strobe", "full-pwr-cycle-in-suspend"):
+            require(tree.has(emmc_node, prop), f"On-module eMMC must preserve CM5 {prop}")
         node = tree.node(sd)
         sd_pins = tree.pins(node)
         require((0, 7, 1) in sd_pins, "Native SD detect must use GPIO0_A7; Q11 inverts connector DET_H")
+        require((0, 14, 1) in sd_pins, "A7 SD must preserve native GPIO0_B6 PWREN pinmux")
         vmmc = tree.reference(node, "vmmc-supply")
-        gpio_property = next((name for name in ("gpio", "gpios") if tree.has(vmmc, name)), None)
-        if gpio_property:
-            require(tree.gpio(vmmc, gpio_property) == (gpio0, 14, 0)
-                    and tree.has(vmmc, "enable-active-high"), "SD GPIO power enable must be GPIO0_B6, active high")
-            require((0, 14, 1) not in sd_pins, "GPIO0_B6 must have one owner: regulator or native SD power")
-        else:
-            require((0, 14, 1) in sd_pins, "SD power must be controlled by GPIO0_B6 or native PWREN")
+        require(tree.string(vmmc, "regulator-name") == "vcc_3v3_s0"
+                and not any(tree.has(vmmc, name) for name in ("gpio", "gpios")),
+                "A7 SD VDD must reference core vcc_3v3_s0, without an extra GPIO regulator")
+        for regulator in tree.compatible("regulator-fixed"):
+            for name in ("gpio", "gpios"):
+                if tree.has(regulator, name):
+                    controller, pin, _ = tree.gpio(regulator, name)
+                    require((controller, pin) != (gpio0, 14),
+                            "Native A7 SD PWREN must not also be claimed by a GPIO regulator")
         require(not tree.has(node, "cd-inverted"), "Native SD detect is low after the CM5 Q11 inverter")
+        require(tree.cells(node, "max-frequency") == [200000000],
+                "Carrier SD must use the A7 6.18 200 MHz limit, not the old CM5 carrier limit")
+        require(tree.has(node, "sd-uhs-sdr104") and not tree.has(node, "no-1-8-v"),
+                "Carrier SD must preserve A7 SDR104 and 1.8 V signaling capability")
         rail = tree.reference(node, "vqmmc-supply")
         require(tree.path(rail).endswith("/regulators/pldo-reg5"), "SD I/O must be powered by RK806 PLDO5")
         require(tree.cells(rail, "regulator-min-microvolt")[0] <= 1800000
                 and tree.cells(rail, "regulator-max-microvolt")[0] >= 3300000, "SD I/O rail must cover 1.8/3.3 V")
-        return "4-bit SD and 8-bit eMMC, supply graph and native detect/power are preserved"
+        return "CM5 eMMC HS400/ES/full-cycle and A7 SD SDR104/native PWREN retain their 200 MHz limits"
 
     def ethernet(index):
         node = tree.node(f"/soc/ethernet@{0x2a220000 + index * 0x10000:x}")
@@ -346,6 +362,7 @@ def main():
                               "detail": "No actual Kconfig output supplied"})
     result = {"dtb": str(args.dtb), "dtb_sha256": hashlib.sha256(args.dtb.read_bytes()).hexdigest(),
               "hardware_evidence": "docs/hardware/cm5-a7-mainline618-mapping.md", "checks": suite.results,
+              "configuration_sources": "docs/cm5-a7-config-sources.md",
               "runtime_and_electrical_validation": "NOT_RUN"}
     if args.config:
         result["config_sha256"] = hashlib.sha256(args.config.read_bytes()).hexdigest()

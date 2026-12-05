@@ -1,0 +1,342 @@
+{
+  "requirement": "REQ-CM5-RT618-011",
+  "scope": "CM5/A7 configuration-source correction: eMMC modes, RK806 reset mode and A7 SD reference parameters",
+  "verified_at": "2026-12-05T23:59:25.691594+08:00",
+  "software_status": "PASS",
+  "runtime_status": "NOT_RUN",
+  "full_cm5_bsp_equivalence": "NOT_VERIFIED; known PMIC and CPU-DVFS migration gaps remain",
+  "armbian_baseline": "29eb8818ffd7f3f4f6d897e7c06bcf66dd9720ae",
+  "armbian_implementation_commit": "3715d9279bb1864e059a2c4ec34a409f44556509",
+  "kernel_commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+  "input_manifest": [
+    {
+      "path": ".gitattributes",
+      "bytes": 204,
+      "sha256": "9bdbabaf329c4420cf042ad31fdc871ea6b521d4db278e21fe282c7a736a81a3"
+    },
+    {
+      "path": "0000.patching_config.yaml",
+      "bytes": 322,
+      "sha256": "29154e227001c9fd751bdc6c9e6e0bd1dbab5385bba666723ee88408337b5fe7"
+    },
+    {
+      "path": "0001-pwm-add-rk3576-v4-continuous-output.patch",
+      "bytes": 11102,
+      "sha256": "7ff58efb782dda4d71c319157197a57b576452b91176ec0f221ac3bb801e9a03"
+    },
+    {
+      "path": "0002-dt-bindings-add-cm5-a7-board.patch",
+      "bytes": 1424,
+      "sha256": "2b17633683a4d6d6b1b3c1421b2805b9c6dafddee4280c0d1412e4c37a7dd5a0"
+    },
+    {
+      "path": "dt/rk3576-100ask-a1-cm5-newbeepi-a7.dtsi",
+      "bytes": 3692,
+      "sha256": "a240f1312b7e442aad389d0d01810ee3ed731900fdd47541f26c6de9951fcc9b"
+    },
+    {
+      "path": "dt/rk3576-100ask-a1-cm5.dtsi",
+      "bytes": 10523,
+      "sha256": "0974f1da1ca03d144e7c29f3245b43c89b32ad1ccf87d08c4a1fb3f5b8376545"
+    },
+    {
+      "path": "dt/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dts",
+      "bytes": 365,
+      "sha256": "088b9c16aeaeb0ccf966be1be4ac135c204770986dea026ed4a249adc44ecf8d"
+    }
+  ],
+  "checker": {
+    "original_path": "tools/check-cm5-mainline618-dtb.py",
+    "snapshot_path": "output/bsp-0005/config-source-validation/run-01/check-cm5-mainline618-dtb.py",
+    "sha256": "8a811fb7ae699dd50a6160d17eb15cffc7d737d2119150238cd7f0d004ffb48b"
+  },
+  "reused_local_test_config": {
+    "original_path": "output/bsp-0005/m1-validation/run-02/build/.config",
+    "copied_path": "output/bsp-0005/config-source-validation/run-01/reused-local-test.config",
+    "sha256": "cacedb6b137d920880dde0418d95b6cfc8a0a647944c5d559fe00af6f6722b63",
+    "meaning": "Previously verified local test Kconfig, not a new Armbian route or production configuration"
+  },
+  "unchanged_driver_inputs": [
+    {
+      "path": "0001-pwm-add-rk3576-v4-continuous-output.patch",
+      "same_as_previous_m1": true
+    },
+    {
+      "path": "0002-dt-bindings-add-cm5-a7-board.patch",
+      "same_as_previous_m1": true
+    }
+  ],
+  "dtb": {
+    "path": "output/bsp-0005/config-source-validation/run-01/rk3576-100ask-dshanpi-a1-cm5-newbeepi-a7.dtb",
+    "bytes": 174955,
+    "sha256": "9093d78e770d122a2f96e735121f88ff5a8f2d847b4eb0808370b2f689112f2f"
+  },
+  "observed_configurations": {
+    "pmic": {
+      "path": "/soc/i2c@2ac40000/pmic@23",
+      "rockchip,reset-mode": [
+        1
+      ],
+      "untranslated-pmic-reset-func-present": false
+    },
+    "emmc": {
+      "path": "/soc/mmc@2a330000",
+      "max-frequency": [
+        200000000
+      ],
+      "bus-width": [
+        8
+      ],
+      "vmmc-supply": "/soc/i2c@2ac40000/pmic@23/regulators/dcdc-reg4",
+      "vqmmc-supply": "/soc/i2c@2ac40000/pmic@23/regulators/dcdc-reg8",
+      "mmc-hs400-1_8v": true,
+      "mmc-hs400-enhanced-strobe": true,
+      "full-pwr-cycle-in-suspend": true,
+      "no-sd": true,
+      "no-sdio": true,
+      "non-removable": true
+    },
+    "sd": {
+      "path": "/soc/mmc@2a310000",
+      "max-frequency": [
+        200000000
+      ],
+      "bus-width": [
+        4
+      ],
+      "vmmc-supply": "vcc_3v3_s0",
+      "vqmmc-supply": "/soc/i2c@2ac40000/pmic@23/regulators/pldo-reg5",
+      "pinctrl_groups": [
+        "/pinctrl/sdmmc0/sdmmc0-clk",
+        "/pinctrl/sdmmc0/sdmmc0-cmd",
+        "/pinctrl/sdmmc0/sdmmc0-det",
+        "/pinctrl/sdmmc0/sdmmc0-bus4",
+        "/pinctrl/sdmmc0/sdmmc0-pwren"
+      ],
+      "pinctrl_pins": [
+        [
+          2,
+          5,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ],
+        [
+          0,
+          7,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          0,
+          14,
+          1
+        ]
+      ],
+      "sd-uhs-sdr104": true,
+      "no-1-8-v": false,
+      "no-mmc": true,
+      "no-sdio": true,
+      "cap-mmc-highspeed": true,
+      "cap-sd-highspeed": true,
+      "cd-inverted": false
+    }
+  },
+  "property_checks": [
+    {
+      "check": "board-identity",
+      "status": "PASS",
+      "detail": "DShanPi A1 CM5 with NewBeePi A7 carrier"
+    },
+    {
+      "check": "console-uart0-m0",
+      "status": "PASS",
+      "detail": "serial0:1500000n8"
+    },
+    {
+      "check": "stable-aliases",
+      "status": "PASS",
+      "detail": "SD/eMMC and GMAC numbering follows the hardware handoff"
+    },
+    {
+      "check": "pmic-i2c1-m0-irq",
+      "status": "PASS",
+      "detail": "/soc/i2c@2ac40000/pmic@23; on-module CM5 reset function 1"
+    },
+    {
+      "check": "cpu-supply-opp-ranges",
+      "status": "PASS",
+      "detail": "All CPU supplies resolve and cover the described OPP voltages"
+    },
+    {
+      "check": "storage-supplies-detect",
+      "status": "PASS",
+      "detail": "CM5 eMMC HS400/ES/full-cycle and A7 SD SDR104/native PWREN retain their 200 MHz limits"
+    },
+    {
+      "check": "gmac0-phy-wiring",
+      "status": "PASS",
+      "detail": "/soc/ethernet@2a220000/mdio/ethernet-phy@0; carrier connection from reference DTS"
+    },
+    {
+      "check": "gmac1-phy-wiring",
+      "status": "PASS",
+      "detail": "/soc/ethernet@2a230000/mdio/ethernet-phy@0; on-module YT8521S"
+    },
+    {
+      "check": "usb-vbus-resource-exclusion",
+      "status": "PASS",
+      "detail": "USB0 VBUS mapping and COMBPHY1 resource exclusion match the handoff"
+    },
+    {
+      "check": "fan-pwm-v4",
+      "status": "PASS",
+      "detail": "/soc/pwm@2ade3000; reference waveform and supply behavior require H1 measurement"
+    },
+    {
+      "check": "thermal-protection",
+      "status": "PASS",
+      "detail": "CPU 40/60 C fan maps, all CPU passive cooling and six upstream critical trips are present"
+    },
+    {
+      "check": "required-driver-config",
+      "status": "PASS",
+      "detail": "Required static driver selections enabled; module availability/initramfs remain M3/M5 checks"
+    }
+  ],
+  "source_regression_checks": [
+    {
+      "case": "emmc-prior-conservative-hs200",
+      "status": "PASS",
+      "expected_rejected_check": "storage-supplies-detect",
+      "checker_exit_code": 1
+    },
+    {
+      "case": "pmic-ignored-vendor-reset-property",
+      "status": "PASS",
+      "expected_rejected_check": "pmic-i2c1-m0-irq",
+      "checker_exit_code": 1
+    },
+    {
+      "case": "sd-old-cm5-carrier-rate",
+      "status": "PASS",
+      "expected_rejected_check": "storage-supplies-detect",
+      "checker_exit_code": 1
+    },
+    {
+      "case": "sd-prior-conservative-voltage-policy",
+      "status": "PASS",
+      "expected_rejected_check": "storage-supplies-detect",
+      "checker_exit_code": 1
+    },
+    {
+      "case": "sd-old-cm5-carrier-pwren-omission",
+      "status": "PASS",
+      "expected_rejected_check": "storage-supplies-detect",
+      "checker_exit_code": 1
+    }
+  ],
+  "baseline_dtc_warnings": [
+    "(interrupt_provider): /pinctrl/gpio@27320000: Missing #address-cells in interrupt provider",
+    "(interrupt_provider): /pinctrl/gpio@2ae10000: Missing #address-cells in interrupt provider",
+    "(interrupt_provider): /pinctrl/gpio@2ae20000: Missing #address-cells in interrupt provider",
+    "(interrupt_provider): /pinctrl/gpio@2ae30000: Missing #address-cells in interrupt provider",
+    "(interrupt_provider): /pinctrl/gpio@2ae40000: Missing #address-cells in interrupt provider"
+  ],
+  "target_dtc_warnings": [
+    "(interrupt_provider): /pinctrl/gpio@27320000: Missing #address-cells in interrupt provider",
+    "(interrupt_provider): /pinctrl/gpio@2ae10000: Missing #address-cells in interrupt provider",
+    "(interrupt_provider): /pinctrl/gpio@2ae20000: Missing #address-cells in interrupt provider",
+    "(interrupt_provider): /pinctrl/gpio@2ae30000: Missing #address-cells in interrupt provider",
+    "(interrupt_provider): /pinctrl/gpio@2ae40000: Missing #address-cells in interrupt provider"
+  ],
+  "new_dtc_warnings": [],
+  "schema_diagnostics": [],
+  "dt_whitespace": {
+    "status": "PASS",
+    "exit_codes": [
+      1,
+      1,
+      1
+    ],
+    "no_index_exit_interpretation": "git diff --no-index implies --exit-code; exit 1 is expected for an intentional new-file difference, not a whitespace error if diagnostics are empty. Direct source checks additionally verified each line."
+  },
+  "command_records": [
+    {
+      "path": "output/bsp-0005/config-source-validation/run-01/results.json",
+      "bytes": 12777,
+      "sha256": "714e421b608061b9515e1d60e265c02d07570feb3e774f21f9ef5f5baa56b50b"
+    },
+    {
+      "path": "output/bsp-0005/config-source-validation/run-01/properties.json",
+      "bytes": 2405,
+      "sha256": "e44e1d131fcfb737683b13fc38646b6cfed5cbc537ca46641351a2dc7b86e900"
+    },
+    {
+      "path": "output/bsp-0005/config-source-validation/run-01/source-regression-checks/results.json",
+      "bytes": 9018,
+      "sha256": "c9b1f7ec91d0381f6f7421bf7ab71ca513fc073c2eb9e1de247e6d442a699862"
+    },
+    {
+      "path": "output/bsp-0005/config-source-validation/run-01/dt-whitespace-results.json",
+      "bytes": 2574,
+      "sha256": "3ba87648bf3999e4a8fc08e53d838f85a77b158bc342df23a922ca344369a27a"
+    },
+    {
+      "path": "output/bsp-0005/config-source-validation/run-01/observed-configurations.json",
+      "bytes": 1638,
+      "sha256": "a6c56c65ceb85b9c21ad4547d1dad6754be093a6279ad78ef4fa52c0f57fa09d"
+    }
+  ],
+  "current_documents": [
+    {
+      "path": "docs/cm5-a7-config-sources.md",
+      "bytes": 5425,
+      "sha256": "dbaa912f049a4db261127d2e9625125262a1c5d204d01f94024f6b816ae85b50"
+    },
+    {
+      "path": "docs/change-records/CR-2026-12-05-config-source-selection.md",
+      "bytes": 3922,
+      "sha256": "72730b71db60a59a890b21b9f9923c286387755d48abae4d6343c9fd0babed1f"
+    }
+  ],
+  "limitations": [
+    "Only the selected corrected parameters are validated; this is not complete CM5 vendor-BSP equivalence.",
+    "PMIC low-voltage/shutdown thresholds, shutdown sequences, power-off pinctrl path and CPU PVTM/DVFS/binning/low-temperature behavior remain migration gaps.",
+    "The local test configuration is reused because driver patches did not change; it is not the M2 production route configuration.",
+    "No repeated driver object compilation, old M0 hash checks, full kernel, DEB, rootfs or image build.",
+    "HS400, SDR104, suspend/reset and all hardware electrical/runtime behavior remain NOT_RUN."
+  ],
+  "configuration_source_description_status": "PASS",
+  "core_power_dvfs_parity_status": "NOT_RUN",
+  "core_power_dvfs_parity_completion": "未完成：PMIC电源/关断与CPU PVTM/DVFS未等价迁移",
+  "evidence_archive": {
+    "path": "output/bsp-0005/config-source-evidence-3715d9279.tar.gz",
+    "bytes": 1574842,
+    "sha256": "f0d3392e705f56a7b686544caf973e3769e2233860475e4495ce1348058733e3",
+    "file_count": 77,
+    "manifest_and_source_identity_check": "PASS"
+  }
+}

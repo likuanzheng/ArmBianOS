@@ -1,6 +1,6 @@
 # 10-DShanPi 工作计划与执行状态
 
-更新时间：2026-12-05。当前目标：`CM5-A7-618-PREHW-01`。
+更新时间：2026-12-06。当前目标：`CM5-A7-618-PREHW-01`。
 状态维护源：`ArmBianOS/docs/work-plan-status.md`（随 Git 提交）。
 工作区根目录 `work-plan-status.md` 为链接重定位后的阅读副本。
 当前执行者在每轮工作开始、阶段完成、失败/中断及交接时更新维护源并同步副本。
@@ -12,7 +12,7 @@
 目标用户空间为 Ubuntu Noble arm64 CLI。NPU 和 AI 排除在验收外。
 普通 6.18 基础系统完成后，分别适配 Xenomai 4/EVL 和 Jailhouse，再评估组合运行。
 
-**当前阶段：M0、M1 已完成，M2 待开始。** 自有内核、A7 原有修改、引导固件、工具链和候选
+**当前阶段：M0完成；M1初版软件通过，新增来源规则已落实，原版PMIC/DVFS兼容项待迁移；M2待开始。** 自有内核、A7 原有修改、引导固件、工具链和候选
 revision 已固定，输入/资料/历史证据保存为 `921e83205`。2026-12-05 补齐 PDF binary 属性、
 184 项独立身份/哈希/版本检查、源码归档和 Git bundle 恢复检查，源码门禁通过。
 此前“M0 已完成”的超前结论已更正并以实际复核闭环，详见收尾记录及补充清单。
@@ -21,6 +21,13 @@ M1 实现为 `fd68764f9`：核心板/底板 DTS、PWM v4 连续输出及配套 b
 独立重放的 DTB、12 组硬件/配置契约、5 个拒绝用例、全量/定向 schema 和四对象 W=1 编译通过。
 软件验收保留 5 条上游 DTC 告警及 checkpatch 的 4 条风格提示，全部实板项目仍为 NOT-RUN。
 Armbian 接入、内核/headers 与镜像构建尚未开始。
+
+2026-12-05 新增配置采纳原则：核心板器件用 CM5 原版配置，核心板外器件用 A7 DTS 配置。
+已按此原则将eMMC恢复CM5原版HS400/ES，将SD恢复A7 6.18的200MHz/SDR104/nativePWREN，
+并补齐PMIC reset绑定迁移，实现提交 `3715d9279`；新DTB、schema、12契约和5拒绝用例通过。
+新DTB174955字节，SHA-256 `9093d78e770d122a2f96e735121f88ff5a8f2d847b4eb0808370b2f689112f2f`。
+核对还发现PMIC低压阈值/关断序列和CPU PVTM/DVFS未达到原版行为等价，保持为迁移项，
+不随DTB/schema通过关闭。历史M1完成记录保留，规则见[配置来源](cm5-a7-config-sources.md)。
 
 | 项目 | 当前记录 |
 | --- | --- |
@@ -47,6 +54,8 @@ Armbian 接入、内核/headers 与镜像构建尚未开始。
 - [M1 硬件映射](hardware/cm5-a7-mainline618-mapping.md)：真实 CM5 电路、A7 参考推断及待实测项。
 - [M1 移植交接](cm5-a7-mainline618-port.md)、[独立验证](testing/cm5-a7-mainline618-validation.md)及
   [验证摘要](evidence/cm5-a7-618-m1-validation-2026-12-05.json)：实现输入、DTB/对象哈希与 M2 要求。
+- [配置采纳原则及审计](cm5-a7-config-sources.md)：器件位置与来源、原版参数恢复及剩余迁移差异。
+- [来源修正验证](testing/cm5-a7-config-source-validation.md)与[新证据摘要](evidence/cm5-a7-config-source-validation-2026-12-06.json)：本轮选定参数的软件验证及原版行为未完成项。
 - [当前来源与准备情况](evidence/rk3576-linux618-prehardware-readiness-2026-12-04.json)：自有来源、工程输入和实际缺口。
 - [6.18 开发基线证据](evidence/rk3576-linux618-development-baseline-2026-12-04.json)：首次建立分支时的版本与检查结果。
 - [工程交接](development-handoff.md)与[交付政策](../DELIVERY_POLICY.md)：源码归属、验证和包交付要求。
@@ -58,7 +67,7 @@ Armbian 接入、内核/headers 与镜像构建尚未开始。
 | 阶段 | 状态 | 已完成/当前证据 | 剩余工作与下一步 | 完成条件 |
 | --- | --- | --- | --- | --- |
 | M0 固定输入 | 已完成 | 输入提交 `921e83205`；184 项独立复核 PASS；源码归档清单/gzip 和 bundle 恢复 PASS；PDF binary、源码门禁及记录通过 | 实现分支已从收尾 `df2ab82e1` 创建；远端 push 与异机备份未执行 | 来源可取回，清单包含精确提交、配置/补丁、固件和工具版本，必要输入有可恢复提交 |
-| M1 板级移植 | 已完成（软件） | 实现 `fd68764f9`；目标 DTB/schema、12 组契约、5 拒绝用例、四驱动对象 W=1 及隔离门禁通过；无新增 DTC 告警 | 接续 M2；GMAC0/USB/风扇底板电路及全部实板项目留待 H1 | 必需驱动/binding 配套，目标 DTB 编译与属性/schema 检查完成 |
+| M1 板级移植 | 初版软件通过；新增原版兼容项待处理 | 初版 `fd68764f9` 和来源纠正 `3715d9279` 的独立 DTB/schema/契约通过；旧四对象结果适用未变驱动 | 按CM5原版继续处理PMIC低压/关断及PVTM/DVFS差异；实际外设与最高速率留H1 | 必需驱动/binding 配套，新增原版兼容差异显式闭环，目标DTB及属性/schema检查完成 |
 | M2 Armbian 接入 | 待开始 | 目前 CM5 只支持 vendor；M1 已建立 6.18 专属板级补丁层，构建路线/内核配置尚未实现 | 实现 mainline618 Hook/config/DT 导入，处理旧扩展、服务、profile 与引导路径 | 配置导出正确；原 A1 与 CM5 vendor 隔离要求通过 |
 | M3 内核与 headers | 待开始 | 6.18 构建 NOT-RUN | 构建内核/DTB/modules/headers DEB，安装实际 headers 包并编译外部模块 | 包身份、版本、Module.symvers、build 链接及 vermagic 配套 |
 | M4 精确系统包集 | 待开始 | 外部 checkout 与候选包输入缺失 | 准备 dspi-config、BSP/profile、源/公钥、CLI 元包和精确依赖 | arm64 可安装完整包集，元包锁定本次 6.18；无跨板混装 |
@@ -71,6 +80,7 @@ Armbian 接入、内核/headers 与镜像构建尚未开始。
 
 | 顺序 | 任务 | 状态 | 输出/检查 |
 | --- | --- | --- | --- |
+| 0 | 核对原CM5的PMIC低压/关断和PVTM/DVFS机制，落实6.18对应实现 | 待处理 | 原始驱动/序列/OPP来源见配置采纳审计；不得把已有schema通过当作行为等价 |
 | 1 | 接入 mainline618，消费 M0 的精确内核/U-Boot/rkbin 输入 | 待执行 | BOARD Hook/BRANCH 选择、配置导出、自有来源与补丁/包空间 |
 | 2 | 固定普通 6.18 配置与启动依赖 | 待执行 | PWM v4、MOTORCOMM_PHY、RK806/I2C、存储/USB、cpufreq/thermal，根文件系统与 initramfs 驱动配套 |
 | 3 | 对齐 UART0 与 A7 引导路径，隔离 vendor 扩展及 profile | 待执行 | ttyS0/getty、BOOTDIR/DTB、旧多媒体/相机/AIC8800 服务及 EXTRAWIFI |
@@ -82,6 +92,7 @@ Armbian 接入、内核/headers 与镜像构建尚未开始。
 
 | 项目 | 当前情况 | 处理路径 | 影响阶段 |
 | --- | --- | --- | --- |
+| CM5原版电源/DVFS兼容 | 原版PMIC低压/关断序列、power-off状态和CPU PVTM/binning/低温机制未等价迁移 | 以原CM5配置/驱动为依据补齐目标实现并独立验证；不复制无解析入口的属性冒充支持 | M1补充、M2、H1 |
 | PWM/风扇与温控 | M1 已补连续 PWM v4、binding 与 cooling；实际风扇电路/供电未知，驱动解绑不保证保持输出 | M2 配置内建所需驱动；H1 验证波形、起转/失效状态和温控，保留所有保护 | M2、M5、H1 |
 | 串口与引导文件 | 新路线的家族默认控制台及 BOOTDIR 需核对 | 统一接线、aliases/stdout-path、SERIALCON/getty 和 DTB 加载路径 | M1、M2、M5 |
 | vendor 扩展/服务 | 无 GUI 设置仍会继承板级多媒体/相机/AIC8800 行为 | 按路线处理扩展、自动加载、蓝牙服务、EXTRAWIFI 和 profile | M2、M4 |
@@ -142,3 +153,4 @@ Armbian 接入、内核/headers 与镜像构建尚未开始。
 | 2026-12-05 | 主 Agent、测试角色 | 保存 M0 输入提交 `921e83205`，184 项独立复核通过；补齐 ArmBianOS bundle、两份源码 tar 和复核原始归档；独立恢复、清单/抽样字节及 gzip 检查通过 | M0 已完成；下一步创建实现分支并进入 M1 | [收尾清单](evidence/cm5-a7-618-m0-closeout-2026-12-05.json) |
 | 2026-12-05 | 主 Agent | M0 收尾提交 `df2ab82e1` 后创建 `bsp/cm5-a7-mainline618`，派发硬件映射、板级实现与测试准备；Git 与主状态由主 Agent 独占维护 | M1 进行中，M2–M6 未开始 | BSP-0005，硬件/源码/测试独立报告完成后汇总 |
 | 2026-12-05 | 主 Agent、硬件/嵌入式/测试角色 | 完成 M1 实现 `fd68764f9`；落实 UART0、RK806、S3 eMMC、YT8521S 和 A7 参考外设；独立 DTB/schema、12 契约、5 拒绝用例、四对象与隔离门禁通过 | M1 软件验收完成，M2 待开始；全部实板项目 NOT-RUN | [M1 验证摘要](evidence/cm5-a7-618-m1-validation-2026-12-05.json) |
+| 2026-12-05 | 用户、主Agent、嵌入式/测试角色 | 确定按器件位置采纳配置；实现 `3715d9279` 恢复CM5 eMMC HS400、A7 SD SDR104/nativePWREN和RK806 reset-mode；独立新DTB/schema/12契约/5拒绝通过 | 新规则与可对应参数已落实；PMIC低压/关断及PVTM/DVFS等价迁移仍待处理 | [配置采纳与差异](cm5-a7-config-sources.md) |
