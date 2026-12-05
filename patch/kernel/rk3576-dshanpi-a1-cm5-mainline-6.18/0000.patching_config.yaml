@@ -1,0 +1,9 @@
+config:
+  name: rk3576-dshanpi-a1-cm5-mainline-6.18
+  kind: kernel
+  type: mainline
+  branch: linux-6.18.y
+  dts-directories:
+    - { source: "dt", target: "arch/arm64/boot/dts/rockchip" }
+  auto-patch-dt-makefile:
+    - { incremental: true, directory: "arch/arm64/boot/dts/rockchip", config-var: "CONFIG_ARCH_ROCKCHIP" }

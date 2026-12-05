@@ -1,0 +1,341 @@
+Subject: [PATCH 1/2] pwm: add isolated RK3576 v4 continuous output support
+
+RK3576 PWM v4 uses a different register layout from the v1-v3 Rockchip
+controllers. Add a separate continuous-output driver and binding, plus the
+PWM2 channel 3 SoC node needed by the CM5/A7 fan. Preserve all existing
+PWM_ROCKCHIP behaviour. Register definitions and continuous-mode sequence
+are derived from rockchip-linux/kernel commit
+710b52bf89794b837e03638605067e40b9754f85, drivers/pwm/pwm-rockchip.c and
+arch/arm64/boot/dts/rockchip/rk3576.dtsi. No unverified per-channel reset is
+added: the published reset lines control the shared PWM2 controller.
+
+This local port only implements continuous edge-aligned output. Both
+clocks remain enabled while the PWM chip is registered. Firmware output
+using a non-default divider/source or another mode is explicitly rejected.
+Physical waveform and thermal response remain untested without a board.
+
+---
+diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
+--- a/drivers/pwm/Kconfig
++++ b/drivers/pwm/Kconfig
+@@ -615,6 +615,17 @@
+ 	  Generic PWM framework driver for the PWM controller found on
+ 	  Rockchip SoCs.
+ 
++config PWM_ROCKCHIP_V4
++	tristate "Rockchip PWM v4 continuous output support"
++	depends on ARCH_ROCKCHIP || COMPILE_TEST
++	depends on COMMON_CLK && OF && HAS_IOMEM
++	help
++	  Continuous PWM output for Rockchip v4 controllers, including RK3576.
++	  Capture, one-shot, wave-table and IR modes are not implemented.
++
++	  To compile this driver as a module, choose M here: the module
++	  will be called pwm-rockchip-v4.
++
+ config PWM_SAMSUNG
+ 	tristate "Samsung PWM support"
+ 	depends on PLAT_SAMSUNG || ARCH_S5PV210 || ARCH_EXYNOS || COMPILE_TEST
+diff --git a/drivers/pwm/Makefile b/drivers/pwm/Makefile
+--- a/drivers/pwm/Makefile
++++ b/drivers/pwm/Makefile
+@@ -55,6 +55,7 @@
+ obj-$(CONFIG_PWM_RENESAS_RZ_MTU3)	+= pwm-rz-mtu3.o
+ obj-$(CONFIG_PWM_RENESAS_TPU)	+= pwm-renesas-tpu.o
+ obj-$(CONFIG_PWM_ROCKCHIP)	+= pwm-rockchip.o
++obj-$(CONFIG_PWM_ROCKCHIP_V4)	+= pwm-rockchip-v4.o
+ obj-$(CONFIG_PWM_SAMSUNG)	+= pwm-samsung.o
+ obj-$(CONFIG_PWM_SIFIVE)	+= pwm-sifive.o
+ obj-$(CONFIG_PWM_SL28CPLD)	+= pwm-sl28cpld.o
+diff --git a/drivers/pwm/pwm-rockchip-v4.c b/drivers/pwm/pwm-rockchip-v4.c
+new file mode 100644
+--- /dev/null
++++ b/drivers/pwm/pwm-rockchip-v4.c
+@@ -0,0 +1,198 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Rockchip PWM v4 continuous output support.
++ *
++ * Register definitions and programming sequence derived from Rockchip's
++ * vendor pwm-rockchip.c at 710b52bf89794b837e03638605067e40b9754f85.
++ * v4 has a different register layout from the v1-v3 PWM IP.
++ */
++
++#include <linux/bitfield.h>
++#include <linux/clk.h>
++#include <linux/io.h>
++#include <linux/limits.h>
++#include <linux/math64.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/pwm.h>
++#include <linux/time.h>
++
++#define RK_PWM_V4_VERSION	0x00
++#define RK_PWM_V4_ENABLE	0x04
++#define RK_PWM_V4_CLK_CTRL	0x08
++#define RK_PWM_V4_CTRL		0x0c
++#define RK_PWM_V4_PERIOD		0x10
++#define RK_PWM_V4_DUTY		0x14
++#define RK_PWM_V4_OFFSET		0x18
++#define RK_PWM_V4_RPT		0x1c
++#define RK_PWM_V4_INT_EN		0x74
++
++#define RK_PWM_V4_MAIN_VERSION	GENMASK(31, 24)
++#define RK_PWM_V4_CLK_EN		BIT(0)
++#define RK_PWM_V4_OUTPUT_EN	BIT(1)
++#define RK_PWM_V4_UPDATE		BIT(2)
++#define RK_PWM_V4_ENABLE_MASK	(RK_PWM_V4_CLK_EN | RK_PWM_V4_OUTPUT_EN)
++#define RK_PWM_V4_CLK_CONFIG	GENMASK(15, 0)
++#define RK_PWM_V4_MODE		GENMASK(1, 0)
++#define RK_PWM_V4_CONTINUOUS	1
++#define RK_PWM_V4_DUTY_POSITIVE	BIT(2)
++#define RK_PWM_V4_INACTIVE_POSITIVE BIT(3)
++#define RK_PWM_V4_ALIGNED_INVALID	BIT(5)
++#define RK_PWM_V4_CTRL_MASK	(GENMASK(3, 0) | RK_PWM_V4_ALIGNED_INVALID)
++#define RK_PWM_V4_ONESHOT_INT_EN	BIT(2)
++
++struct rockchip_pwm_v4 {
++	void __iomem *base;
++	struct clk *clk;
++};
++
++static u32 rockchip_pwm_v4_hiword(u32 value, u32 mask)
++{
++	return (mask << 16) | (value & mask);
++}
++
++static int rockchip_pwm_v4_get_state(struct pwm_chip *chip,
++				     struct pwm_device *pwm,
++				     struct pwm_state *state)
++{
++	struct rockchip_pwm_v4 *pc = pwmchip_get_drvdata(chip);
++	unsigned long rate = clk_get_rate(pc->clk);
++	u32 ctrl = readl(pc->base + RK_PWM_V4_CTRL);
++	u32 enable = readl(pc->base + RK_PWM_V4_ENABLE);
++	u32 clock = readl(pc->base + RK_PWM_V4_CLK_CTRL);
++
++	state->enabled = (enable & RK_PWM_V4_ENABLE_MASK) == RK_PWM_V4_ENABLE_MASK;
++	state->polarity = ctrl & RK_PWM_V4_DUTY_POSITIVE ?
++		PWM_POLARITY_NORMAL : PWM_POLARITY_INVERSED;
++	state->period = 0;
++	state->duty_cycle = 0;
++
++	/* Adopt firmware's normal continuous output without resetting it. */
++	if ((clock & RK_PWM_V4_CLK_CONFIG) ||
++	    FIELD_GET(RK_PWM_V4_MODE, ctrl) != RK_PWM_V4_CONTINUOUS)
++		return state->enabled ? -EOPNOTSUPP : 0;
++
++	if (!rate)
++		return -EINVAL;
++
++	state->period = DIV_U64_ROUND_UP((u64)readl(pc->base + RK_PWM_V4_PERIOD) *
++				       NSEC_PER_SEC, rate);
++	state->duty_cycle = DIV_U64_ROUND_UP((u64)readl(pc->base + RK_PWM_V4_DUTY) *
++					   NSEC_PER_SEC, rate);
++
++	return 0;
++}
++
++static int rockchip_pwm_v4_apply(struct pwm_chip *chip, struct pwm_device *pwm,
++				 const struct pwm_state *state)
++{
++	struct rockchip_pwm_v4 *pc = pwmchip_get_drvdata(chip);
++	unsigned long rate = clk_get_rate(pc->clk);
++	u64 period, duty, max_period;
++	u32 ctrl;
++
++	if (!state->enabled) {
++		writel(rockchip_pwm_v4_hiword(0, RK_PWM_V4_ENABLE_MASK),
++		       pc->base + RK_PWM_V4_ENABLE);
++		return 0;
++	}
++
++	if (!rate)
++		return -EINVAL;
++
++	max_period = div64_u64((u64)U32_MAX * NSEC_PER_SEC, rate);
++	if (state->period > max_period)
++		return -ERANGE;
++
++	period = mul_u64_u64_div_u64(rate, state->period, NSEC_PER_SEC);
++	if (!period || period > U32_MAX)
++		return -ERANGE;
++	duty = mul_u64_u64_div_u64(rate, state->duty_cycle, NSEC_PER_SEC);
++
++	/* Select clk_pwm, bypass scaling and use continuous, edge-aligned mode. */
++	writel(rockchip_pwm_v4_hiword(0, RK_PWM_V4_CLK_CONFIG),
++	       pc->base + RK_PWM_V4_CLK_CTRL);
++	writel(period, pc->base + RK_PWM_V4_PERIOD);
++	writel(duty, pc->base + RK_PWM_V4_DUTY);
++	ctrl = RK_PWM_V4_CONTINUOUS;
++	if (state->polarity == PWM_POLARITY_NORMAL)
++		ctrl |= RK_PWM_V4_DUTY_POSITIVE;
++	else
++		ctrl |= RK_PWM_V4_INACTIVE_POSITIVE;
++	writel(rockchip_pwm_v4_hiword(ctrl, RK_PWM_V4_CTRL_MASK),
++	       pc->base + RK_PWM_V4_CTRL);
++	writel(0, pc->base + RK_PWM_V4_OFFSET);
++	writel(0, pc->base + RK_PWM_V4_RPT);
++	writel(rockchip_pwm_v4_hiword(0, RK_PWM_V4_ONESHOT_INT_EN),
++	       pc->base + RK_PWM_V4_INT_EN);
++	writel(rockchip_pwm_v4_hiword(RK_PWM_V4_UPDATE, RK_PWM_V4_UPDATE),
++	       pc->base + RK_PWM_V4_ENABLE);
++	writel(rockchip_pwm_v4_hiword(RK_PWM_V4_ENABLE_MASK, RK_PWM_V4_ENABLE_MASK),
++	       pc->base + RK_PWM_V4_ENABLE);
++
++	return 0;
++}
++
++static const struct pwm_ops rockchip_pwm_v4_ops = {
++	.apply = rockchip_pwm_v4_apply,
++	.get_state = rockchip_pwm_v4_get_state,
++};
++
++static int rockchip_pwm_v4_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct rockchip_pwm_v4 *pc;
++	struct pwm_chip *chip;
++	struct pwm_state state;
++	struct clk *pclk;
++	u32 version;
++	int ret;
++
++	chip = devm_pwmchip_alloc(dev, 1, sizeof(*pc));
++	if (IS_ERR(chip))
++		return PTR_ERR(chip);
++	pc = pwmchip_get_drvdata(chip);
++	pc->base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(pc->base))
++		return PTR_ERR(pc->base);
++
++	/* Keep both clocks on for the lifetime of the registered PWM chip. */
++	pc->clk = devm_clk_get_enabled(dev, "pwm");
++	if (IS_ERR(pc->clk))
++		return dev_err_probe(dev, PTR_ERR(pc->clk), "Cannot enable PWM clock\n");
++	pclk = devm_clk_get_enabled(dev, "pclk");
++	if (IS_ERR(pclk))
++		return dev_err_probe(dev, PTR_ERR(pclk), "Cannot enable APB clock\n");
++	if (!clk_get_rate(pc->clk))
++		return dev_err_probe(dev, -EINVAL, "PWM clock rate is zero\n");
++
++	version = readl(pc->base + RK_PWM_V4_VERSION);
++	if (FIELD_GET(RK_PWM_V4_MAIN_VERSION, version) != 4)
++		return dev_err_probe(dev, -ENODEV, "Not a PWM v4 controller\n");
++
++	ret = rockchip_pwm_v4_get_state(chip, NULL, &state);
++	if (ret)
++		return dev_err_probe(dev, ret, "Unsupported firmware PWM configuration\n");
++	chip->ops = &rockchip_pwm_v4_ops;
++
++	return devm_pwmchip_add(dev, chip);
++}
++
++static const struct of_device_id rockchip_pwm_v4_of_match[] = {
++	{ .compatible = "rockchip,rk3576-pwm" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, rockchip_pwm_v4_of_match);
++
++static struct platform_driver rockchip_pwm_v4_driver = {
++	.probe = rockchip_pwm_v4_probe,
++	.driver = {
++		.name = "rockchip-pwm-v4",
++		.of_match_table = rockchip_pwm_v4_of_match,
++	},
++};
++module_platform_driver(rockchip_pwm_v4_driver);
++
++MODULE_DESCRIPTION("Rockchip PWM v4 continuous output driver");
++MODULE_LICENSE("GPL");
+diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+new file mode 100644
+--- /dev/null
++++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+@@ -0,0 +1,63 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Rockchip RK3576 PWM v4 channel
++
++maintainers:
++  - Heiko Stuebner <heiko@sntech.de>
++
++description:
++  Each PWM v4 channel has its own register window and independent interrupt.
++  The v4 register layout is not compatible with the earlier Rockchip PWM IP.
++
++allOf:
++  - $ref: pwm.yaml#
++
++properties:
++  compatible:
++    const: rockchip,rk3576-pwm
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: PWM functional clock
++      - description: APB interface clock
++
++  clock-names:
++    items:
++      - const: pwm
++      - const: pclk
++
++  "#pwm-cells":
++    const: 3
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - "#pwm-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    pwm@2ade3000 {
++        compatible = "rockchip,rk3576-pwm";
++        reg = <0x2ade3000 0x1000>;
++        interrupts = <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH>;
++        clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>;
++        clock-names = "pwm", "pclk";
++        #pwm-cells = <3>;
++    };
+diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
+--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
+@@ -2481,6 +2481,17 @@
+ 			status = "disabled";
+ 		};
+ 
++		/* PWM2 channel 3: register window/IRQ from the RK3576 vendor SoC tree. */
++		pwm2_8ch_3: pwm@2ade3000 {
++			compatible = "rockchip,rk3576-pwm";
++			reg = <0x0 0x2ade3000 0x0 0x1000>;
++			interrupts = <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>;
++			clock-names = "pwm", "pclk";
++			#pwm-cells = <3>;
++			status = "disabled";
++		};
++
+ 		saradc: adc@2ae00000 {
+ 			compatible = "rockchip,rk3576-saradc", "rockchip,rk3588-saradc";
+ 			reg = <0x0 0x2ae00000 0x0 0x10000>;

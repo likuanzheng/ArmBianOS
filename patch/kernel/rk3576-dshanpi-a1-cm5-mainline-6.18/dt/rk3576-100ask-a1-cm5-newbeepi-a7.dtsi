@@ -1,0 +1,201 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * NewBeePi A7 carrier definitions, based on the supplied 6.1/6.18 DTS.
+ * Carrier electrical operation remains subject to board validation.
+ * Copyright (c) 2025 Rockchip Electronics Co., Ltd.
+ */
+
+#include <dt-bindings/pwm/pwm.h>
+#include <dt-bindings/thermal/thermal.h>
+
+/ {
+	aliases {
+		ethernet0 = &gmac0;
+		ethernet1 = &gmac1;
+		mmc0 = &sdmmc;
+		mmc1 = &sdhci;
+	};
+
+	chosen {
+		stdout-path = "serial0:1500000n8";
+	};
+
+	a7_fan: pwm-fan {
+		compatible = "pwm-fan";
+		#cooling-cells = <2>;
+		cooling-levels = <0 100 125 150 200 255>;
+		pwms = <&pwm2_8ch_3 0 60000 0>;
+	};
+
+	vcc3v3_sd: regulator-vcc3v3-sd {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc3v3_sd";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&gpio0 RK_PB6 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		pinctrl-names = "default";
+		pinctrl-0 = <&a7_sd_power>;
+		vin-supply = <&vcc_3v3_s0>;
+	};
+
+	vcc5v0_host: regulator-vcc5v0-host {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc5v0_host";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		gpio = <&gpio1 RK_PC1 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		pinctrl-names = "default";
+		pinctrl-0 = <&a7_usb0_power>;
+		vin-supply = <&vcc_sys>;
+	};
+};
+
+&gmac0 {
+	phy-mode = "rgmii-rxid";
+	clock_in_out = "output";
+	phy-handle = <&a7_phy0>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&eth0m0_miim &eth0m0_tx_bus2 &eth0m0_rx_bus2
+		     &eth0m0_rgmii_clk &eth0m0_rgmii_bus>;
+	tx_delay = <0x1b>;
+	status = "okay";
+};
+
+&mdio0 {
+	a7_phy0: ethernet-phy@0 {
+		compatible = "ethernet-phy-ieee802.3-c22";
+		reg = <0>;
+		interrupt-parent = <&gpio0>;
+		interrupts = <RK_PC6 IRQ_TYPE_LEVEL_LOW>;
+		reset-gpios = <&gpio0 RK_PC2 GPIO_ACTIVE_LOW>;
+		reset-assert-us = <20000>;
+		reset-deassert-us = <100000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&a7_gmac0_irq &a7_gmac0_reset>;
+	};
+};
+
+&pinctrl {
+	newbeepi-a7 {
+		a7_gmac0_irq: gmac0-irq {
+			rockchip,pins = <0 RK_PC6 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+
+		a7_gmac0_reset: gmac0-reset {
+			rockchip,pins = <0 RK_PC2 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+
+		a7_sd_power: sd-power {
+			rockchip,pins = <0 RK_PB6 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+
+		a7_usb0_power: usb0-power {
+			rockchip,pins = <1 RK_PC1 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+};
+
+&pwm2_8ch_3 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pwm2m1_ch3>;
+	status = "okay";
+};
+
+/* Native DETn already receives the CM5 transistor's active-low signal. */
+&sdmmc {
+	bus-width = <4>;
+	max-frequency = <50000000>;
+	cap-sd-highspeed;
+	no-mmc;
+	no-sdio;
+	no-1-8-v;
+	disable-wp;
+	pinctrl-names = "default";
+	pinctrl-0 = <&sdmmc0_clk &sdmmc0_cmd &sdmmc0_det &sdmmc0_bus4>;
+	vmmc-supply = <&vcc3v3_sd>;
+	vqmmc-supply = <&vccio_sd_s0>;
+	status = "okay";
+};
+
+&u2phy0 {
+	status = "okay";
+};
+
+&u2phy0_otg {
+	phy-supply = <&vcc5v0_host>;
+	status = "okay";
+};
+
+/* USB0 is the reference carrier's fixed host path. USB1/PCIe stay off. */
+&usb_drd0_dwc3 {
+	dr_mode = "host";
+	status = "okay";
+};
+
+&usbdp_phy {
+	status = "okay";
+};
+
+&bigcore_thermal {
+	polling-delay = <1000>;
+
+	trips {
+		bigcore_fan_low: bigcore-fan-low {
+			temperature = <40000>;
+			hysteresis = <2000>;
+			type = "active";
+		};
+
+		bigcore_fan_high: bigcore-fan-high {
+			temperature = <60000>;
+			hysteresis = <2000>;
+			type = "active";
+		};
+	};
+
+	cooling-maps {
+		map1 {
+			trip = <&bigcore_fan_low>;
+			cooling-device = <&a7_fan 1 4>;
+		};
+
+		map2 {
+			trip = <&bigcore_fan_high>;
+			cooling-device = <&a7_fan 5 5>;
+		};
+	};
+};
+
+&littlecore_thermal {
+	polling-delay = <1000>;
+
+	trips {
+		littlecore_fan_low: littlecore-fan-low {
+			temperature = <40000>;
+			hysteresis = <2000>;
+			type = "active";
+		};
+
+		littlecore_fan_high: littlecore-fan-high {
+			temperature = <60000>;
+			hysteresis = <2000>;
+			type = "active";
+		};
+	};
+
+	cooling-maps {
+		map1 {
+			trip = <&littlecore_fan_low>;
+			cooling-device = <&a7_fan 1 4>;
+		};
+
+		map2 {
+			trip = <&littlecore_fan_high>;
+			cooling-device = <&a7_fan 5 5>;
+		};
+	};
+};

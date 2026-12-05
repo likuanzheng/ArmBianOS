@@ -1,0 +1,35 @@
+Subject: [PATCH 2/2] dt-bindings: arm: rockchip: describe CM5 with A7 carrier
+
+Keep the CM5/A7 compatible tuple already used by the vendor board while
+adding its board schema and vendor-prefix declaration for Linux 6.18.
+The board DTS itself is imported by the dedicated Armbian patch layer.
+
+---
+diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
+--- a/Documentation/devicetree/bindings/arm/rockchip.yaml
++++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
+@@ -24,6 +24,12 @@
+         items:
+           - const: vamrs,rock960
+           - const: rockchip,rk3399
++
++      - description: DShanPi A1 CM5 module with NewBeePi A7 carrier
++        items:
++          - const: dshanpi,dshanpi-a1-cm5-newbeepi-a7
++          - const: dshanpi,dshanpi-a1-cm5
++          - const: rockchip,rk3576
+ 
+       - description: Amarula Vyasa RK3288
+         items:
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -447,6 +447,8 @@
+     description: Dream Property GmbH
+   "^ds,.*":
+     description: DaSheng, Inc.
++  "^dshanpi,.*":
++    description: DShanPi boards from Baiwen.com (100ask).
+   "^dserve,.*":
+     description: dServe Technology B.V.
+   "^dynaimage,.*":

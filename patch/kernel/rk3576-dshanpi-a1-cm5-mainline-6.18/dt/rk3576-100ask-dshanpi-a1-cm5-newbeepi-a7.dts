@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/dts-v1/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include "rk3576.dtsi"
+#include "rk3576-100ask-a1-cm5.dtsi"
+#include "rk3576-100ask-a1-cm5-newbeepi-a7.dtsi"
+
+/ {
+	model = "DShanPi A1 CM5 with NewBeePi A7 carrier";
+	compatible = "dshanpi,dshanpi-a1-cm5-newbeepi-a7",
+		     "dshanpi,dshanpi-a1-cm5", "rockchip,rk3576";
+};
