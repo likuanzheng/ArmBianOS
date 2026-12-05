@@ -27,18 +27,6 @@
 		pwms = <&pwm2_8ch_3 0 60000 0>;
 	};
 
-	vcc3v3_sd: regulator-vcc3v3-sd {
-		compatible = "regulator-fixed";
-		regulator-name = "vcc3v3_sd";
-		regulator-min-microvolt = <3300000>;
-		regulator-max-microvolt = <3300000>;
-		gpio = <&gpio0 RK_PB6 GPIO_ACTIVE_HIGH>;
-		enable-active-high;
-		pinctrl-names = "default";
-		pinctrl-0 = <&a7_sd_power>;
-		vin-supply = <&vcc_3v3_s0>;
-	};
-
 	vcc5v0_host: regulator-vcc5v0-host {
 		compatible = "regulator-fixed";
 		regulator-name = "vcc5v0_host";
@@ -89,10 +77,6 @@
 			rockchip,pins = <0 RK_PC2 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 
-		a7_sd_power: sd-power {
-			rockchip,pins = <0 RK_PB6 RK_FUNC_GPIO &pcfg_pull_none>;
-		};
-
 		a7_usb0_power: usb0-power {
 			rockchip,pins = <1 RK_PC1 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
@@ -108,15 +92,17 @@
 /* Native DETn already receives the CM5 transistor's active-low signal. */
 &sdmmc {
 	bus-width = <4>;
-	max-frequency = <50000000>;
+	max-frequency = <200000000>;
+	cap-mmc-highspeed;
 	cap-sd-highspeed;
 	no-mmc;
 	no-sdio;
-	no-1-8-v;
+	sd-uhs-sdr104;
 	disable-wp;
 	pinctrl-names = "default";
-	pinctrl-0 = <&sdmmc0_clk &sdmmc0_cmd &sdmmc0_det &sdmmc0_bus4>;
-	vmmc-supply = <&vcc3v3_sd>;
+	pinctrl-0 = <&sdmmc0_clk &sdmmc0_cmd &sdmmc0_det &sdmmc0_bus4
+		     &sdmmc0_pwren>;
+	vmmc-supply = <&vcc_3v3_s0>;
 	vqmmc-supply = <&vccio_sd_s0>;
 	status = "okay";
 };

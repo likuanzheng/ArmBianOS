@@ -107,6 +107,7 @@
 			     &rk806_dvs2_null
 			     &rk806_dvs3_null>;
 		system-power-controller;
+		rockchip,reset-mode = <1>;
 		vcc1-supply = <&vcc_sys>;
 		vcc2-supply = <&vcc_sys>;
 		vcc3-supply = <&vcc_sys>;
@@ -387,11 +388,13 @@
 
 &sdhci {
 	bus-width = <8>;
-	cap-mmc-highspeed;
-	mmc-hs200-1_8v;
 	no-sd;
 	no-sdio;
 	non-removable;
+	max-frequency = <200000000>;
+	mmc-hs400-1_8v;
+	mmc-hs400-enhanced-strobe;
+	full-pwr-cycle-in-suspend;
 	vmmc-supply = <&vcc_3v3_s3>;
 	vqmmc-supply = <&vcc_1v8_s3>;
 	status = "okay";
