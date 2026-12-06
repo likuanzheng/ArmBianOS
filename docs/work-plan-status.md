@@ -35,6 +35,10 @@ Armbian 接入、内核/headers 与镜像构建尚未开始。
 正式代码位于ArmBianOS，内核fork本身尚无板级适配提交；两仓需要配套保留。
 详见[跟踪与保存报告](cm5-a7-618-code-tracking.md)。当前继续保留M1兼容项和M2待办，不启动新构建。
 
+2026-12-06 按用户要求，ArmBianOS 从保存点 `781e83a97` 创建并切换到 `work/cm5-a7-618`，
+与独立内核开发分支同名，继承目前全部改动。后续提交使用该分支；原
+`bsp/cm5-a7-mainline618` 保留为先前保存点。ArmBianOS 新分支当前仅本地，未设置远端上游。
+
 | 项目 | 当前记录 |
 | --- | --- |
 | 目标硬件 | DShanPi A1 CM5 / RK3576 ＋ NewBeePi A7；目前无设备 |
@@ -42,7 +46,7 @@ Armbian 接入、内核/headers 与镜像构建尚未开始。
 | 开发分支 | `work/cm5-a7-618`，跟踪 `origin/work/cm5-a7-618`；本轮本地核对工作树干净 |
 | 固定内核基线 | Linux 6.18.66，`2c7bb1d0212c23234a9f85123eb7a36eecc76776` |
 | 官方来源 | `source/linux-6.18.y` 跟踪 `upstream/linux-6.18.y` |
-| ArmBianOS | 当前 `bsp/cm5-a7-mainline618`；M0 输入 `921e83205`、收尾 `df2ab82e1`；M1 实现 `fd68764f98aaad538839ff97295a4cd6b4a5e30d`；原有 A7 源码和采集器分别保留历史提交 |
+| ArmBianOS | 当前改动跟踪分支 `work/cm5-a7-618`，从保存点 `781e83a97` 创建；M0输入 `921e83205`、收尾 `df2ab82e1`；M1实现 `fd68764f9`、来源纠正 `3715d9279` 均在分支历史中 |
 | 新构建路线 | 拟新增 `BRANCH=mainline618`，尚未实现；内核 Git 分支与 Armbian 路线分别管理 |
 | 6.18 镜像 | 尚未生成；当前没有 6.18 构建 UUID 或镜像哈希 |
 | 外部包输入 | dshanpi-build、dspi-config checkout 和候选客户端/元包尚未准备 |
@@ -164,3 +168,4 @@ Armbian 接入、内核/headers 与镜像构建尚未开始。
 | 2026-12-05 | 主 Agent、硬件/嵌入式/测试角色 | 完成 M1 实现 `fd68764f9`；落实 UART0、RK806、S3 eMMC、YT8521S 和 A7 参考外设；独立 DTB/schema、12 契约、5 拒绝用例、四对象与隔离门禁通过 | M1 软件验收完成，M2 待开始；全部实板项目 NOT-RUN | [M1 验证摘要](evidence/cm5-a7-618-m1-validation-2026-12-05.json) |
 | 2026-12-05 | 用户、主Agent、嵌入式/测试角色 | 确定按器件位置采纳配置；实现 `3715d9279` 恢复CM5 eMMC HS400、A7 SD SDR104/nativePWREN和RK806 reset-mode；独立新DTB/schema/12契约/5拒绝通过 | 新规则与可对应参数已落实；PMIC低压/关断及PVTM/DVFS等价迁移仍待处理 | [配置采纳与差异](cm5-a7-config-sources.md) |
 | 2026-12-06 | 主Agent、嵌入式审计角色 | 保存进度，核对专属代码/内核工作树/临时实现；26项审计通过，补齐11份验证/审计过程源码的原样快照和文件跟踪清单 | 代码及进度本地保存；M1原版兼容项和M2正式配置/接入待处理 | [跟踪报告](cm5-a7-618-code-tracking.md) |
+| 2026-12-06 | 主Agent | 从781e83a97创建并切换ArmBianOS的work/cm5-a7-618，继承现有9个相对main的提交；与内核开发分支同名 | 后续改动在新分支提交，当前未设置远端上游/未push | [分支记录](change-records/CR-2026-12-06-development-tracking-branch.md) |
